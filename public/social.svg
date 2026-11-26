@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630"><rect width="1200" height="630" fill="#141218"/><svg x="120" y="195" width="240" height="240" viewBox="0 0 108 108">
+  <defs>
+    <linearGradient id="hot" gradientUnits="userSpaceOnUse" x1="36" y1="26" x2="84" y2="82">
+      <stop offset="0" stop-color="#FF2F7D"/>
+      <stop offset="1" stop-color="#FF8A3D"/>
+    </linearGradient>
+  </defs>
+  <rect id="background" rx="24" width="108" height="108" fill="#0B0A0E"/>
+  <g id="foreground" transform="translate(7.56 7.56) scale(0.86)">
+    <path d="M36 26 L84 54 L36 82 Z" fill="url(#hot)" stroke="url(#hot)" stroke-width="8" stroke-linejoin="round"/>
+    <path d="M36 26 L52 35.3 L52 72.7 L36 82 Z" fill="#FFFFFF" fill-opacity="0.94"/>
+    <path d="M40 44 L48 44 M40 52 L48 52 M40 60 L48 60" fill="none" stroke="#FF2F7D" stroke-width="3" stroke-linecap="round"/>
+  </g>
+</svg>
+<g font-family="DejaVu Sans,sans-serif"><text x="395" y="310" font-size="92" font-weight="bold" fill="#F3F0F5">Memoswish</text><text x="402" y="383" font-size="34" fill="#FF6FA3">Open-source micro-learning</text></g></svg>

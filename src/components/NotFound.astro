@@ -1,0 +1,48 @@
+---
+import '../styles/home.css';
+import ThemeProvider from '@astrojs/starlight/components/ThemeProvider.astro';
+import ThemeSwitch from './ThemeSwitch.astro';
+import { href, rootPath } from '../lib/site';
+const { zh } = Astro.props;
+const title = zh ? '找不到这个页面' : 'Page not found';
+---
+
+<!doctype html>
+<html lang={zh ? 'zh-CN' : 'en'}>
+  <head>
+    <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" /><title>{title} · Memoswish</title>
+    <script is:inline define:vars={{ chineseRoot: href(true) }}>
+      if (
+        document.documentElement.lang === 'en' &&
+        location.pathname.startsWith(chineseRoot) &&
+        location.pathname !== chineseRoot + '404/'
+      ) {
+        location.replace(chineseRoot + '404/');
+      }
+    </script>
+    <link rel="icon" href={rootPath + '/favicon.svg'} /><ThemeProvider />
+  </head><body class="outer">
+    <header class="container header-inner">
+      <a class="brand" href={href(zh)}
+        ><img class="mark" src={rootPath + '/favicon.svg'} alt="" />{zh ? '忆刷' : 'Memoswish'}</a
+      >
+      <a class="language-toggle" lang={zh ? 'en' : 'zh-CN'} href={href(!zh, zh ? '404.html' : '404/')}
+        >{zh ? 'English' : '简体中文'}</a
+      ><ThemeSwitch zh={zh} />
+    </header>
+    <main class="container band">
+      <p class="status">404</p><h1>{title}</h1><p class="lede">
+        {
+          zh
+            ? '这个地址没有对应的页面。可以返回首页，或在文档中继续查找。'
+            : 'There is no page at this address. Return home or find the guide in the documentation.'
+        }
+      </p>
+      <div class="hero-actions">
+        <a class="button button-primary" href={href(zh)}>{zh ? '首页' : 'Home'} →</a><a
+          class="button button-secondary"
+          href={href(zh, 'docs/')}>{zh ? '文档' : 'Docs'}</a>
+      </div>
+    </main></body>
+</html>

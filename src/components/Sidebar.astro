@@ -1,0 +1,33 @@
+---
+const { sidebar } = Astro.locals.starlightRoute;
+---
+
+{
+  sidebar.map(
+    (group) =>
+      group.type === 'group' && (
+        <section>
+          <h2>{group.label}</h2>
+          <ul>
+            {group.entries.map(
+              (item) =>
+                item.type === 'link' && (
+                  <li>
+                    <a href={item.href} aria-current={item.isCurrent ? 'page' : undefined}>
+                      <span>{item.label}</span>
+                    </a>
+                  </li>
+                ),
+            )}
+          </ul>
+        </section>
+      ),
+  )
+}
+<script>
+  const active = document.querySelector<HTMLElement>('.docs-sidebar [aria-current="page"]');
+  const sidebar = active?.closest<HTMLElement>('nav');
+  if (active && sidebar && matchMedia('(max-width: 859px)').matches) {
+    sidebar.scrollLeft = active.offsetLeft - sidebar.offsetLeft - 16;
+  }
+</script>

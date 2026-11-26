@@ -1,0 +1,77 @@
+@font-face {
+  font-family: Inter;
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('@fontsource-variable/inter/files/inter-latin-wght-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Bricolage Grotesque';
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url('@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-wght-normal.woff2')
+    format('woff2');
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 100 800;
+  font-display: swap;
+  src: url('@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2')
+    format('woff2');
+}
+:root {
+  --body: Inter, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;
+  --display: 'Bricolage Grotesque', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;
+  --mono: 'JetBrains Mono', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', monospace;
+  --stripe: linear-gradient(110deg, #ff2f7d, #ff8a3d);
+  --bg: #faf8fa;
+  --surface: #fff;
+  --sunken: #f2eef4;
+  --ink: #17141b;
+  --muted: #5e5767;
+  --line: #e6e0e8;
+  --accent: #c2185b;
+  --note: #fdf0f5;
+  color-scheme: light;
+}
+:root[data-theme='dark'] {
+  --bg: #0b0a0e;
+  --surface: #141218;
+  --sunken: #100e14;
+  --ink: #f3f0f5;
+  --muted: #a59dae;
+  --line: #2a2630;
+  --accent: #ff6fa3;
+  --note: #1e1219;
+  color-scheme: dark;
+}
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+.theme-switch {
+  font: inherit;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  padding: 0.35rem;
+  line-height: 1;
+}
+.theme-switch svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+}
+:root[data-theme='dark'] .moon,
+:root:not([data-theme='dark']) .sun {
+  display: none;
+}
+.theme-switch[hidden] {
+  display: none;
+}

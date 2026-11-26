@@ -1,0 +1,15 @@
+---
+const { hasSidebar } = Astro.locals.starlightRoute;
+---
+
+<header class="docs-bar"><slot name="header" /></header>
+<div class:list={['docs-shell', { 'no-sidebar': !hasSidebar }]}>
+  {
+    hasSidebar && (
+      <nav class="docs-sidebar" aria-label={Astro.locals.t('sidebarNav.accessibleLabel')}>
+        <slot name="sidebar" />
+      </nav>
+    )
+  }
+  <slot />
+</div>

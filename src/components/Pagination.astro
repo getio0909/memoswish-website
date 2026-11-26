@@ -1,0 +1,29 @@
+---
+const { prev, next } = Astro.locals.starlightRoute.pagination;
+---
+
+<nav
+  class="pager"
+  aria-label={Astro.locals.starlightRoute.lang === 'en' ? 'Adjacent pages' : '相邻页面'}
+>
+  {
+    prev && (
+      <a rel="prev" href={prev.href}>
+        <>
+          <small>← {Astro.locals.t('page.previousLink')}</small>
+          <strong>{prev.label}</strong>
+        </>
+      </a>
+    )
+  }
+  {
+    next && (
+      <a rel="next" href={next.href}>
+        <>
+          <small>{Astro.locals.t('page.nextLink')} →</small>
+          <strong>{next.label}</strong>
+        </>
+      </a>
+    )
+  }
+</nav>

@@ -1,0 +1,48 @@
+---
+title: "配置"
+description: "用 TOML 配置单实例服务，在重启前查看实际生效的设置。"
+---
+
+## 编写本机配置
+
+把以下内容保存为配置文件，可以放在源码目录中，也可以在启动时传入绝对路径。指定健康检查端口后，探针每次都能使用同一地址。
+
+~~~toml title="memoswishd.toml"
+mode = "single_user"
+bind = "127.0.0.1:8787"
+health_bind = "127.0.0.1:8788"
+data_dir = "data"
+
+[tts]
+default_engine = "unconfigured"
+~~~
+
+在仓库根目录运行以下命令，按实际位置调整路径。第一条会显示脱敏后的生效配置。
+
+~~~sh title="Terminal"
+./server/target/release/memoswishd --config ./memoswishd.toml config
+./server/target/release/memoswishd --config ./memoswishd.toml serve
+~~~
+
+## 常用设置
+
+<div class="doc-table" tabindex="0" role="region" aria-label="可滚动的参考表">
+
+| 键 | 内置默认值 | 作用 |
+| --- | --- | --- |
+| `bind` | `"127.0.0.1:8787"` | 客户端与 MCP 监听地址 |
+| `health_bind` | `"127.0.0.1:0"` | 健康检查，端口由系统分配 |
+| `data_dir` | `"data"` | 安装数据 |
+| `mode` | `"single_user"` | 以本机所有者身份访问 |
+| `registration_open` | `false` | 开放自助注册 |
+| `seed_demo` | `true` | 在没有卡组时写入演示内容 |
+| `tts.default_engine` | `"unconfigured"` | 语音合成 |
+| `feed.desired_retention` | `0.9` | 目标记忆保持率 |
+
+</div>
+
+:::note
+对于支持覆盖的设置，依次优先采用命令行参数、环境变量、TOML 和内置默认值。修改配置后需重启服务。
+:::
+
+[配置示例](https://github.com/getio0909/memoswish-server/blob/main/server/config/memoswishd.example.toml)还包括存储、MCP 主机名、身份提供方和语音适配器。

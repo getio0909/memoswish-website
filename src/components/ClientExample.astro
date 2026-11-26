@@ -1,0 +1,119 @@
+---
+const { zh } = Astro.props;
+const examples = [
+  {
+    title: zh ? '列出卡组' : 'List decks',
+    code: JSON.stringify(
+      { jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name: 'deck_list', arguments: {} } },
+      null,
+      2,
+    ),
+  },
+  {
+    title: zh ? '远程客户端' : 'Remote client',
+    code: JSON.stringify(
+      { mcpServers: { memoswish: { url: 'https://learn.example.org/mcp' } } },
+      null,
+      2,
+    ),
+  },
+];
+---
+
+<div class="code-panel client-example">
+  <div class="panel-toolbar">
+    <div class="example-tabs" hidden>
+      {
+        examples.map(({ title }, index) => (
+          <button type="button" aria-controls={'snippet-' + index} aria-pressed={index === 0}>
+            {title}
+          </button>
+        ))
+      }
+    </div>
+    <span class="terminal-label">MCP</span>
+  </div>
+  {
+    examples.map(({ title, code }, i) => (
+      <div class="snippet" id={'snippet-' + i}>
+        <h3>{title}</h3>
+        <pre tabindex="0"><code>{code}</code></pre>
+        <button type="button" class="copy-button" hidden data-done={zh ? '已复制' : 'Copied'}>
+          {zh ? '复制' : 'Copy'}
+        </button>
+      </div>
+    ))
+  }
+</div>
+<script>
+  const tabs = document.querySelector<HTMLElement>('.example-tabs')!;
+  const selectors = Array.from(tabs.querySelectorAll('button'));
+  const snippets = Array.from(document.querySelectorAll<HTMLElement>('.snippet'));
+  function select(index: number) {
+    selectors.forEach((button, i) => button.setAttribute('aria-pressed', String(i === index)));
+    snippets.forEach((snippet, i) => {
+      snippet.hidden = i !== index;
+    });
+  }
+  tabs.hidden = false;
+  selectors.forEach((button, i) => button.addEventListener('click', () => select(i)));
+  select(0);
+  snippets.forEach((snippet) => {
+    const button = snippet.querySelector('button')!;
+    const label = button.textContent;
+    snippet.querySelector('h3')!.hidden = true;
+    if (!navigator.clipboard) return;
+    button.hidden = false;
+    button.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(snippet.querySelector('code')!.textContent || '');
+        button.textContent = button.dataset.done!;
+        setTimeout(() => {
+          button.textContent = label;
+        }, 1400);
+      } catch {
+        const range = document.createRange();
+        range.selectNodeContents(snippet.querySelector('code')!);
+        const selection = getSelection();
+        selection?.removeAllRanges();
+        selection?.addRange(range);
+      }
+    });
+  });
+</script>
+<style>
+  .example-tabs {
+    display: flex;
+    gap: 17px;
+  }
+  .example-tabs button {
+    color: var(--muted);
+    font-size: 13px;
+    background: transparent;
+    border: 0;
+    border-bottom: 2px solid transparent;
+    padding: 12px 0;
+  }
+  .example-tabs button[aria-pressed='true'] {
+    border-color: var(--accent);
+    color: var(--ink);
+  }
+  .snippet {
+    position: relative;
+  }
+  .snippet h3 {
+    font: 500 13px var(--mono);
+    padding: 16px 20px 0;
+  }
+  .snippet .copy-button {
+    position: absolute;
+    right: 12px;
+    top: 8px;
+  }
+  .snippet pre {
+    padding-top: 32px;
+  }
+  [hidden] {
+    display: none;
+  }
+</style>

@@ -1,0 +1,34 @@
+---
+import Search from '@astrojs/starlight/components/Search.astro';
+import ThemeSwitch from './ThemeSwitch.astro';
+import { href, rootPath, nav, repo } from '../lib/site';
+const route = Astro.locals.starlightRoute;
+const zh = route.lang === 'zh-CN';
+const slug = route.entry.id.replace(/^zh-cn\//, '');
+const pair = slug === '404' ? (zh ? '404.html' : '404/') : slug + '/';
+---
+
+<div class="bar-inner">
+  <a class="wordmark" href={href(zh)}
+    ><img src={rootPath + '/favicon.svg'} alt="" width="26" height="26" />{zh ? '忆刷' : 'Memoswish'}
+    <small>pre-1.0</small></a
+  >
+  <nav class="top-links" aria-label={zh ? '网站' : 'Site'}>
+    {
+      nav.map(([path, en, cn]) => (
+        <a
+          href={href(zh, path)}
+          aria-current={path && (slug + '/').startsWith(path) ? 'location' : undefined}
+        >
+          {zh ? cn : en}
+        </a>
+      ))
+    }
+  </nav>
+  <Search />
+  <a class="locale-link" href={href(!zh, pair)} lang={zh ? 'en' : 'zh-CN'} hreflang={zh ? 'en' : 'zh-CN'}
+    >{zh ? 'EN' : '中文'}</a
+  >
+  <ThemeSwitch zh={zh} />
+  <a class="git-link" href={repo('website')}>GitHub ↗</a>
+</div>

@@ -1,0 +1,156 @@
+---
+const { zh } = Astro.props;
+---
+
+<div class="phone-stage">
+  <div
+    class="phone"
+    role="img"
+    aria-label={zh
+      ? 'Linux 命令示例卡组，演示滑动与逐词高亮'
+      : 'Illustration of a Linux commands deck with a swipe feed and timed subtitles'}
+  >
+    <div class="phone-screen">
+      <div class="phone-top" aria-hidden="true">
+        <span>9:41</span><div class="phone-island"></div><div class="phone-signals">
+          <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"
+            ><path d="M2 13V9m4 4V7m4 6V4m4 9V2"></path></svg
+          ><svg class="icon" viewBox="0 0 20 12" aria-hidden="true"
+            ><rect x="1" y="1" width="15" height="10" rx="2"></rect><path d="M19 4v4M4 4h9v4H4z"
+            ></path></svg>
+        </div>
+      </div>
+      <div class="deck-bar">
+        <span class="deck-name"
+          ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"
+            ><path d="m5 5 6 7-6 7m8 0h6"></path></svg
+          >{zh ? 'Linux 命令' : 'Linux Commands'}</span
+        ><span class="deck-progress">1 / 3</span>
+      </div>
+      <div class="phone-feed">
+        <div class="feed-track">
+          <article class="feed-card sample" lang="en">
+            <p class="card-topic">pwd · ls</p><h3>Where am I, and what is here?</h3><p class="card-hint">
+              Two commands: one prints the directory, one lists it.
+            </p><div class="back-peek">pwd<br /><span class="code-accent">$</span> ls -l</div><p
+              class="card-subtitle"
+              data-karaoke="Where am I, and what is here?"
+            >
+              Where am I, and what is here?
+            </p>
+          </article>
+          <article class="feed-card sample" lang="en" aria-hidden="true">
+            <p class="card-topic">tail</p><h3>Follow a log as new lines arrive</h3><div
+              class="back-peek command"
+            >
+              tail -F /var/log/nginx/access.log
+            </div><p class="card-subtitle" data-karaoke="Follow a log as new lines arrive">
+              Follow a log as new lines arrive
+            </p>
+          </article>
+          <article class="feed-card sample" lang="en" aria-hidden="true">
+            <p class="card-topic">find</p><h3>Find files changed in the last day</h3><div
+              class="back-peek command"
+            >
+              find / -xdev -type f -mtime -1
+            </div><p class="card-subtitle" data-karaoke="Find files changed in the last day">
+              Find files changed in the last day
+            </p>
+          </article>
+        </div>
+      </div>
+      <div class="action-rail" aria-hidden="true">
+        <div class="rail-action">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"
+            ><path
+              d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"
+            ></path></svg
+          >{zh ? '重点' : 'Focus'}
+        </div>
+        <div class="rail-action">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"
+            ><path d="M20 11a8 8 0 0 1-8 8H5l-3 3V11a9 9 0 0 1 18 0Z"></path><path d="M7 10h8m-8 4h5"
+            ></path></svg
+          >{zh ? '解析' : 'Explain'}
+        </div>
+        <div class="rail-action">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"
+            ><path d="m11 4-6 5H2v6h3l6 5V4Zm4 4a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"></path></svg
+          >{zh ? '发音' : 'Voice'}
+        </div>
+      </div>
+      <div class="phone-bottom" aria-hidden="true">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 15 6-6 6 6"></path></svg>
+      </div><div class="home-indicator" aria-hidden="true"></div>
+    </div>
+  </div>
+  <button
+    type="button"
+    class="demo-control"
+    hidden
+    data-play={zh ? '播放演示' : 'Play demo'}
+    data-pause={zh ? '暂停演示' : 'Pause demo'}></button>
+</div>
+<script>
+  const track = document.querySelector<HTMLElement>('.feed-track')!;
+  const progress = document.querySelector<HTMLElement>('.deck-progress')!;
+  const control = document.querySelector<HTMLButtonElement>('.demo-control')!;
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  const cards = Array.from(track.querySelectorAll('.feed-card'));
+  const words = cards.map((card) => {
+    const subtitle = card.querySelector('.card-subtitle')!;
+    const spans = (subtitle.textContent || '')
+      .trim()
+      .split(/\s+/)
+      .map((word) => {
+        const span = document.createElement('span');
+        span.className = 'karaoke-word';
+        span.textContent = word;
+        return span;
+      });
+    subtitle.replaceChildren(...spans.flatMap((span) => [span, ' ']));
+    return spans;
+  });
+  let card = 0,
+    beat = 0;
+  let paused = motion.matches;
+  let visible = false;
+  let timer: number | undefined;
+  function render() {
+    track.style.transform = 'translateY(-' + card * 100 + '%)';
+    progress.textContent = card + 1 + ' / ' + cards.length;
+    words.forEach((line, i) =>
+      line.forEach((word, j) =>
+        word.classList.toggle('active', i === card && j === Math.min(beat, line.length - 1)),
+      ),
+    );
+  }
+  function schedule() {
+    clearInterval(timer);
+    control.textContent = paused ? control.dataset.play! : control.dataset.pause!;
+    if (paused || document.hidden || !visible) return;
+    timer = window.setInterval(() => {
+      if (++beat >= words[card].length + 3) {
+        card = (card + 1) % cards.length;
+        beat = 0;
+      }
+      render();
+    }, 530);
+  }
+  render();
+  schedule();
+  control.hidden = false;
+  control.addEventListener('click', () => {
+    paused = !paused;
+    schedule();
+  });
+  motion.addEventListener('change', () => {
+    paused = motion.matches;
+    schedule();
+  });
+  document.addEventListener('visibilitychange', schedule);
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    schedule();
+  }).observe(track.parentElement!);
+</script>

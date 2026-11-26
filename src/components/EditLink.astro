@@ -1,0 +1,11 @@
+---
+const { editUrl, lang } = Astro.locals.starlightRoute;
+---
+
+{
+  editUrl && (
+    <a class="edit-link" href={editUrl}>
+      {lang === 'en' ? 'Edit this page on GitHub' : '在 GitHub 上编辑此页'} ↗
+    </a>
+  )
+}
