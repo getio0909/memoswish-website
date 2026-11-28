@@ -5,7 +5,7 @@ description: "服务端目录中的全部 32 个工具，以及调用时需要�
 
 ## 查阅目录
 
-名称来自服务端的[工具定义](https://github.com/getio0909/memoswish-server/blob/main/server/crates/memoswish-mcp/src/tools.rs)。向正在运行的服务请求 `tools/list` 可以获得完整输入模式，含可选字段、嵌套对象和允许的组合。横线表示没有无条件必填的顶层字段。调用仍需相应权限。
+名称来自服务端的[工具定义](https://github.com/getio0909/memoswish/blob/main/server/crates/memoswish-mcp/src/tools.rs)。向正在运行的服务请求 `tools/list` 可以获得完整输入模式，含可选字段、嵌套对象和允许的组合。横线表示没有无条件必填的顶层字段。调用仍需相应权限。
 
 ## 工具与参数
 

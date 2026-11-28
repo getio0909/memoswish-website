@@ -1,22 +1,21 @@
 ---
 title: "社区"
-description: "按项目提交改动、报告问题，或通过相应仓库联系维护者。"
+description: "参与忆刷项目，或报告项目和网站的问题。"
 ---
 
 ## 参与贡献
 
-网站文字、翻译和导航问题请提交到网站仓库。服务端或客户端的变更请在对应仓库讨论。提交修正时，请附上页面地址、所用版本和能够验证改动的示例。
+[忆刷完整仓库](https://github.com/getio0909/memoswish)包含服务端、Flutter 客户端的社区版和商业版，以及用户文档。[服务端镜像仓库](https://github.com/getio0909/memoswish-server)和[客户端镜像仓库](https://github.com/getio0909/memoswish-app)会自动同步。
 
-[网站贡献指南](https://github.com/getio0909/memoswish-website/blob/main/CONTRIBUTING.md) · [社区行为准则](https://github.com/getio0909/memoswish-website/blob/main/CODE_OF_CONDUCT.md)
+参与项目开发请参阅[项目贡献指南](https://github.com/getio0909/memoswish/blob/main/CONTRIBUTING.md)和[社区行为准则](https://github.com/getio0909/memoswish/blob/main/CODE_OF_CONDUCT.md)。修改网站文字、翻译或导航请参阅[网站贡献指南](https://github.com/getio0909/memoswish-website/blob/main/CONTRIBUTING.md)。
 
 ## 报告问题
 
-- [服务端问题](https://github.com/getio0909/memoswish-server/issues)
-- [客户端问题](https://github.com/getio0909/memoswish-app/issues)
-- [网站问题](https://github.com/getio0909/memoswish-website/issues)
+- 服务端、客户端和项目文档的问题请提交到[项目 Issue](https://github.com/getio0909/memoswish/issues)，并附上版本和复现步骤。
+- 本站的问题请提交到[网站 Issue](https://github.com/getio0909/memoswish-website/issues)，并附上出问题的页面地址。
 
 ## 私下报告安全问题
 
 在受影响仓库的 Security 页面选择 **Report a vulnerability**，通过 GitHub 私密漏洞报告说明影响和受影响版本。请勿在公开 Issue 中披露漏洞细节或凭据。
 
-[服务端安全报告](https://github.com/getio0909/memoswish-server/security/advisories/new) · [客户端安全报告](https://github.com/getio0909/memoswish-app/security/advisories/new) · [网站安全报告](https://github.com/getio0909/memoswish-website/security/advisories/new)
+[项目安全报告](https://github.com/getio0909/memoswish/security/advisories/new) · [网站安全报告](https://github.com/getio0909/memoswish-website/security/advisories/new)

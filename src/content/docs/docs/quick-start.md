@@ -8,8 +8,8 @@ description: "Run the server and review your first demo cards on a Linux desktop
 Install stable Rust, a C/C++ toolchain, CMake, Git and GNU Make. Run this in a terminal and leave it open. On first startup the default configuration creates a local SQLite database and seeds demo content if there are no decks.
 
 ~~~sh title="Terminal"
-git clone https://github.com/getio0909/memoswish-server.git
-cd memoswish-server
+git clone https://github.com/getio0909/memoswish.git
+cd memoswish
 make run-server
 ~~~
 
@@ -21,11 +21,10 @@ curl --fail http://127.0.0.1:8787/v1/server-info
 
 ## Open the feed
 
-With Flutter and its Linux desktop build tools installed, run the app in a graphical session.
+Install Flutter, the Linux desktop build tools and the libsecret development headers. In a graphical session, open a terminal in the directory where you cloned the repository.
 
 ~~~sh title="Terminal"
-git clone https://github.com/getio0909/memoswish-app.git
-cd memoswish-app
+cd memoswish/apps/mobile
 flutter pub get
 flutter run -d linux
 ~~~

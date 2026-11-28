@@ -21,4 +21,4 @@ Restart the daemon, inspect `tts_engines` through MCP, then request speech for a
 
 ## Other adapters
 
-The [example configuration](https://github.com/getio0909/memoswish-server/blob/main/server/config/memoswishd.example.toml) supports command and HTTP adapters. Command adapters can read text on stdin and return WAV on stdout. Treat a command that calls a remote service as an external transfer. External speech requires the relevant purpose consent. HTTP word boundaries may be provider-supplied or estimated. `placeholder` is an explicitly selected demo engine.
+The [example configuration](https://github.com/getio0909/memoswish/blob/main/server/config/memoswishd.example.toml) supports command and HTTP adapters. Command adapters can read text on stdin and return WAV on stdout. Treat a command that calls a remote service as an external transfer. External speech requires the relevant purpose consent. HTTP word boundaries may be provider-supplied or estimated. `placeholder` is an explicitly selected demo engine.

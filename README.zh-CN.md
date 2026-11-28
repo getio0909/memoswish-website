@@ -2,7 +2,7 @@
 
 [English](README.md) · [项目网站](https://getio0909.github.io/memoswish-website/)
 
-这是自托管微学习应用忆刷的中英文网站源码。网站包括动画首页、学习者和运维文档、MCP 工具清单，以及[服务端](https://github.com/getio0909/memoswish-server)与[客户端](https://github.com/getio0909/memoswish-app)入口。Astro 生成静态 HTML，Starlight 提供文档框架，Expressive Code 渲染代码，Pagefind 生成站内搜索索引。字体和图片随站点一起发布。
+这是自托管微学习应用忆刷的中英文网站源码。网站包括动画首页、学习者和运维文档、MCP 工具清单，以及[忆刷完整仓库](https://github.com/getio0909/memoswish)入口。Astro 生成静态 HTML，Starlight 提供文档框架，Expressive Code 渲染代码，Pagefind 生成站内搜索索引。字体和图片随站点一起发布。
 
 ## 本地开发与验证
 

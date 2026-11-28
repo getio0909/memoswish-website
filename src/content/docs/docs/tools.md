@@ -5,7 +5,7 @@ description: "All 32 tools from the server catalog, with the required top-level 
 
 ## Read the catalog
 
-Names come from the server's [tool definitions](https://github.com/getio0909/memoswish-server/blob/main/server/crates/memoswish-mcp/src/tools.rs). Request `tools/list` from the running server for the full input schemas, including optional fields, nested objects and valid combinations. A dash means no top-level field is unconditionally required. Calls still require the appropriate permissions.
+Names come from the server's [tool definitions](https://github.com/getio0909/memoswish/blob/main/server/crates/memoswish-mcp/src/tools.rs). Request `tools/list` from the running server for the full input schemas, including optional fields, nested objects and valid combinations. A dash means no top-level field is unconditionally required. Calls still require the appropriate permissions.
 
 ## Tools and inputs
 

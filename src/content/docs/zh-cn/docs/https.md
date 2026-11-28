@@ -5,7 +5,7 @@ description: "用 HTTPS 代理需要登录的实例，健康检查和管理界�
 
 ## 先在本机创建账户
 
-使用[单实例配置文件](https://github.com/getio0909/memoswish-server/tree/main/deploy/single-instance)。以 `--config deploy/single-instance/bootstrap.toml serve` 在回环地址启动服务，通过客户端注册首个账户，退出后再登录验证密码。切换配置前先停机。
+使用[单实例配置文件](https://github.com/getio0909/memoswish/tree/main/deploy/single-instance)。以 `--config deploy/single-instance/bootstrap.toml serve` 在回环地址启动服务，通过客户端注册首个账户，退出后再登录验证密码。切换配置前先停机。
 
 ## 配置公网地址
 

@@ -45,4 +45,4 @@ From the repository root, run the following with the path to your configuration.
 For settings with overrides, a CLI flag wins over the environment, which wins over TOML and then built-in defaults. Restart the daemon after changing the configuration.
 :::
 
-The [example TOML](https://github.com/getio0909/memoswish-server/blob/main/server/config/memoswishd.example.toml) also covers storage, MCP hosts, identity providers and speech adapters.
+The [example TOML](https://github.com/getio0909/memoswish/blob/main/server/config/memoswishd.example.toml) also covers storage, MCP hosts, identity providers and speech adapters.

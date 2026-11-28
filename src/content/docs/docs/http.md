@@ -29,7 +29,7 @@ For an authenticated installation use the HTTPS base and an appropriate Bearer c
 
 </div>
 
-See the [wire schemas and fixtures](https://github.com/getio0909/memoswish-server/tree/main/protocol) for request and response shapes.
+See the [wire schemas and fixtures](https://github.com/getio0909/memoswish/tree/main/protocol) for request and response shapes.
 
 ## Operator endpoints
 

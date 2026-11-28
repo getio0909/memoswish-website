@@ -45,4 +45,4 @@ default_engine = "unconfigured"
 对于支持覆盖的设置，依次优先采用命令行参数、环境变量、TOML 和内置默认值。修改配置后需重启服务。
 :::
 
-[配置示例](https://github.com/getio0909/memoswish-server/blob/main/server/config/memoswishd.example.toml)还包括存储、MCP 主机名、身份提供方和语音适配器。
+[配置示例](https://github.com/getio0909/memoswish/blob/main/server/config/memoswishd.example.toml)还包括存储、MCP 主机名、身份提供方和语音适配器。

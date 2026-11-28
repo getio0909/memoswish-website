@@ -8,8 +8,8 @@ description: "在 Linux 桌面上启动服务端，用演示卡组完成第一�
 准备稳定版 Rust、C/C++ 工具链、CMake、Git 和 GNU Make。在终端执行下列命令，保持该窗口运行。默认配置会创建 SQLite 数据库；首次启动时如果没有卡组，就写入演示内容。
 
 ~~~sh title="Terminal"
-git clone https://github.com/getio0909/memoswish-server.git
-cd memoswish-server
+git clone https://github.com/getio0909/memoswish.git
+cd memoswish
 make run-server
 ~~~
 
@@ -21,11 +21,10 @@ curl --fail http://127.0.0.1:8787/v1/server-info
 
 ## 打开信息流
 
-安装 Flutter 和 Linux 桌面构建工具后，在图形会话中运行客户端。
+安装 Flutter、Linux 桌面构建工具和 libsecret 开发头文件。在图形会话中打开终端，进入之前存放源码仓库的目录。
 
 ~~~sh title="Terminal"
-git clone https://github.com/getio0909/memoswish-app.git
-cd memoswish-app
+cd memoswish/apps/mobile
 flutter pub get
 flutter run -d linux
 ~~~

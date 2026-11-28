@@ -29,7 +29,7 @@ curl --fail http://127.0.0.1:8787/v1/decks
 
 </div>
 
-请求与响应的数据结构见[协议模式与示例数据](https://github.com/getio0909/memoswish-server/tree/main/protocol)。
+请求与响应的数据结构见[协议模式与示例数据](https://github.com/getio0909/memoswish/tree/main/protocol)。
 
 ## 运维接口
 

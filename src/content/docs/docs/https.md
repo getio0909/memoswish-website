@@ -5,7 +5,7 @@ description: "Put an authenticated installation behind HTTPS and keep its health
 
 ## Bootstrap an account on loopback
 
-Use the [single-instance files](https://github.com/getio0909/memoswish-server/tree/main/deploy/single-instance). Start the daemon privately with `--config deploy/single-instance/bootstrap.toml serve`. Register the first account in the app and verify that you can sign back in. Stop the daemon before switching configuration.
+Use the [single-instance files](https://github.com/getio0909/memoswish/tree/main/deploy/single-instance). Start the daemon privately with `--config deploy/single-instance/bootstrap.toml serve`. Register the first account in the app and verify that you can sign back in. Stop the daemon before switching configuration.
 
 ## Configure the public origin
 

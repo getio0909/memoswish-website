@@ -1,7 +1,7 @@
 ---
 import Search from '@astrojs/starlight/components/Search.astro';
 import ThemeSwitch from './ThemeSwitch.astro';
-import { href, rootPath, nav, repo } from '../lib/site';
+import { href, rootPath, nav, projectRepo } from '../lib/site';
 const route = Astro.locals.starlightRoute;
 const zh = route.lang === 'zh-CN';
 const slug = route.entry.id.replace(/^zh-cn\//, '');
@@ -30,5 +30,5 @@ const pair = slug === '404' ? (zh ? '404.html' : '404/') : slug + '/';
     >{zh ? 'EN' : '中文'}</a
   >
   <ThemeSwitch zh={zh} />
-  <a class="git-link" href={repo('website')}>GitHub ↗</a>
+  <a class="git-link" href={projectRepo}>GitHub ↗</a>
 </div>

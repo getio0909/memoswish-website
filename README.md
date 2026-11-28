@@ -2,7 +2,7 @@
 
 [简体中文](README.zh-CN.md) · [Project site](https://getio0909.github.io/memoswish-website/)
 
-The English and Simplified Chinese website for Memoswish, a self-hosted micro-learning app. It has an animated introduction, operator and learner guides, an MCP catalog, and links to the [server](https://github.com/getio0909/memoswish-server) and [app](https://github.com/getio0909/memoswish-app). Astro renders static HTML, Starlight supplies the docs, Expressive Code renders examples, and Pagefind builds local search indexes. Fonts and images are served with the site.
+The English and Simplified Chinese website for Memoswish, a self-hosted micro-learning app. It has an animated introduction, operator and learner guides, an MCP catalog, and links to the [full Memoswish repository](https://github.com/getio0909/memoswish). Astro renders static HTML, Starlight supplies the docs, Expressive Code renders examples, and Pagefind builds local search indexes. Fonts and images are served with the site.
 
 ## Develop and verify
 

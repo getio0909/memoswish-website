@@ -1,14 +1,15 @@
 ---
 title: "变更记录"
-description: "忆刷处于 1.0 之前的开发阶段。可以通过源码提交记录查看不同版本之间的变化。"
+description: "忆刷的发行记录和源码提交历史。"
 ---
+
+## 1.0.0-rc.1（2026-11-28）
+
+- [忆刷服务端 1.0.0-rc.1](https://github.com/getio0909/memoswish-server/releases/tag/v1.0.0-rc.1)是首个公开预发行版，提供 x86_64 和 aarch64 的 Linux 压缩包，以及多架构容器镜像。文件和验证命令见[下载页](../download/)。
+- [忆刷完整仓库](https://github.com/getio0909/memoswish)已公开，包含服务端、Flutter 客户端的社区版和商业版，以及用户文档。服务端和客户端的镜像仓库会自动同步。
+- 客户端安装包仍待签名，目前可以从源码构建。
 
 ## 源码历史
 
-- [服务端提交](https://github.com/getio0909/memoswish-server/commits/main/)包含存储、调度、HTTP API 和 MCP 的变更。
-- [客户端提交](https://github.com/getio0909/memoswish-app/commits/main/)记录 Flutter 客户端的变化。
-- [网站提交](https://github.com/getio0909/memoswish-website/commits/main/)记录这些指南及译文的更新。
-
-## 发行状态
-
-服务端和客户端均尚无带标签的发行版本。[下载页](../download/)提供源码构建步骤和两个发行入口。
+- [项目提交记录](https://github.com/getio0909/memoswish/commits/main/)涵盖服务端、客户端和用户文档。
+- [网站提交记录](https://github.com/getio0909/memoswish-website/commits/main/)涵盖本站及其译文。

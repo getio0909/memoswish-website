@@ -21,4 +21,4 @@ auto_detect_espeak = false
 
 ## 其他适配器
 
-[示例配置](https://github.com/getio0909/memoswish-server/blob/main/server/config/memoswishd.example.toml)支持命令行和 HTTP 适配器。命令行适配器可以从标准输入读取文本，通过标准输出返回 WAV。会调用远程服务的命令应视为外部传输。使用外部语音须获得相应用途的同意。HTTP 逐词边界可能由提供方返回，也可能是估算值。`placeholder` 仅供显式选择的演示场景使用。
+[示例配置](https://github.com/getio0909/memoswish/blob/main/server/config/memoswishd.example.toml)支持命令行和 HTTP 适配器。命令行适配器可以从标准输入读取文本，通过标准输出返回 WAV。会调用远程服务的命令应视为外部传输。使用外部语音须获得相应用途的同意。HTTP 逐词边界可能由提供方返回，也可能是估算值。`placeholder` 仅供显式选择的演示场景使用。
