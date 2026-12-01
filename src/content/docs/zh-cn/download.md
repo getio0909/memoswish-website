@@ -43,7 +43,7 @@ docker pull ghcr.io/getio0909/memoswish-server@sha256:d4f082f6feb2e341dafbc9f362
 
 ## 从源码构建
 
-[完整仓库](https://github.com/getio0909/memoswish)包含服务端、Flutter 客户端的两个版本以及用户文档。服务端镜像仓库和[客户端镜像仓库](https://github.com/getio0909/memoswish-app)会自动同步，方便只需要其中一个组件的用户。
+[完整仓库](https://github.com/getio0909/memoswish)包含服务端、Flutter 客户端的两个版本以及用户文档。服务端镜像仓库和[客户端镜像仓库](https://github.com/getio0909/memoswish-app)是从主仓库同步的只读镜像，方便只需要其中一个组件的用户。
 
 客户端安装包仍待签名，暂未发布。目前请从源码构建客户端。
 

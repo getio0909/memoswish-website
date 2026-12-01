@@ -5,7 +5,7 @@ description: "Contribute to Memoswish or report an issue with the project or web
 
 ## Contribute
 
-The [full Memoswish repository](https://github.com/getio0909/memoswish) contains the server, the community and commercial editions of the Flutter app, and the user docs. The [server mirror](https://github.com/getio0909/memoswish-server) and [app mirror](https://github.com/getio0909/memoswish-app) sync automatically.
+The [full Memoswish repository](https://github.com/getio0909/memoswish) contains the server, the community and commercial editions of the Flutter app, and the user docs. The [server mirror](https://github.com/getio0909/memoswish-server) and [app mirror](https://github.com/getio0909/memoswish-app) are read-only mirrors synced from the main repository; open all product issues and pull requests in the main repository.
 
 Follow the [project contributing guide](https://github.com/getio0909/memoswish/blob/main/CONTRIBUTING.md) and [code of conduct](https://github.com/getio0909/memoswish/blob/main/CODE_OF_CONDUCT.md). For changes to website text, translations or navigation, see the [website contributing guide](https://github.com/getio0909/memoswish-website/blob/main/CONTRIBUTING.md).
 

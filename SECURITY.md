@@ -1,5 +1,24 @@
-# Security
+# Security policy
 
-Report a website vulnerability using [GitHub private vulnerability reporting](https://github.com/getio0909/memoswish-website/security/advisories/new). Include the affected revision or page, the impact and enough information for maintainers to investigate privately. Remove credentials, tokens and personal information from attachments.
+## Supported versions
 
-For product vulnerabilities, use the [project security form](https://github.com/getio0909/memoswish/security/advisories/new). Keep vulnerability details out of public issues until maintainers coordinate disclosure.
+| Version | Supported |
+| --- | --- |
+| Latest `1.0.x` release (until `1.0.0` is final, the latest pre-release) | Yes |
+| Older releases | No |
+
+Memoswish is maintained by a single maintainer (`@getio0909`) on a best-effort basis, with no guaranteed response time and no staffed backup. The supported release line is the latest `1.0.x` release (until `1.0.0` is final, the latest pre-release).
+
+## Reporting a vulnerability
+
+Report product vulnerabilities privately through GitHub private vulnerability reporting on the canonical repository:
+
+- <https://github.com/getio0909/memoswish/security/advisories/new>
+
+For vulnerabilities affecting only this website, you may use the website repository's private advisory form:
+
+- <https://github.com/getio0909/memoswish-website/security/advisories/new>
+
+**Do not** post vulnerability details, exploit payloads, or unpatched security issues in public issues, pull requests, or discussions.
+
+Include the affected revision or page, the impact, and a minimal reproduction. Remove real credentials, tokens, personal data, and private deployment addresses before submitting. If GitHub private vulnerability reporting is unavailable, open a brief issue noting only that the private reporting form is unavailable, and keep all vulnerability details out of the public issue.

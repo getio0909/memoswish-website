@@ -5,7 +5,7 @@ description: "参与忆刷项目，或报告项目和网站的问题。"
 
 ## 参与贡献
 
-[忆刷完整仓库](https://github.com/getio0909/memoswish)包含服务端、Flutter 客户端的社区版和商业版，以及用户文档。[服务端镜像仓库](https://github.com/getio0909/memoswish-server)和[客户端镜像仓库](https://github.com/getio0909/memoswish-app)会自动同步。
+[忆刷完整仓库](https://github.com/getio0909/memoswish)包含服务端、Flutter 客户端的社区版和商业版，以及用户文档。[服务端镜像仓库](https://github.com/getio0909/memoswish-server)和[客户端镜像仓库](https://github.com/getio0909/memoswish-app)是从主仓库同步的只读镜像；产品相关的 Issue 和 Pull Request 请一律提交到主仓库。
 
 参与项目开发请参阅[项目贡献指南](https://github.com/getio0909/memoswish/blob/main/CONTRIBUTING.md)和[社区行为准则](https://github.com/getio0909/memoswish/blob/main/CODE_OF_CONDUCT.md)。修改网站文字、翻译或导航请参阅[网站贡献指南](https://github.com/getio0909/memoswish-website/blob/main/CONTRIBUTING.md)。
 

@@ -1,7 +1,7 @@
 ---
 import Search from '@astrojs/starlight/components/Search.astro';
 import ThemeSwitch from './ThemeSwitch.astro';
-import { href, rootPath, nav, projectRepo } from '../lib/site';
+import { href, rootPath, nav, projectRepo, releaseBadge } from '../lib/site';
 const route = Astro.locals.starlightRoute;
 const zh = route.lang === 'zh-CN';
 const slug = route.entry.id.replace(/^zh-cn\//, '');
@@ -11,7 +11,7 @@ const pair = slug === '404' ? (zh ? '404.html' : '404/') : slug + '/';
 <div class="bar-inner">
   <a class="wordmark" href={href(zh)}
     ><img src={rootPath + '/favicon.svg'} alt="" width="26" height="26" />{zh ? '忆刷' : 'Memoswish'}
-    <small>pre-1.0</small></a
+    <small>{releaseBadge}</small></a
   >
   <nav class="top-links" aria-label={zh ? '网站' : 'Site'}>
     {

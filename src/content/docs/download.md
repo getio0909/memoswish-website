@@ -43,7 +43,7 @@ docker pull ghcr.io/getio0909/memoswish-server@sha256:d4f082f6feb2e341dafbc9f362
 
 ## Build from source
 
-The [full repository](https://github.com/getio0909/memoswish) contains the server, both Flutter app editions and the user docs. If you need only one component, use the server mirror or [app mirror](https://github.com/getio0909/memoswish-app). Both sync automatically.
+The [full repository](https://github.com/getio0909/memoswish) contains the server, both Flutter app editions and the user docs. If you need only one component, use the server mirror or [app mirror](https://github.com/getio0909/memoswish-app); both are read-only mirrors synced from the main repository.
 
 App packages are unavailable while signing is pending. For now, build the app from source.
 

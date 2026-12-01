@@ -2,6 +2,8 @@
 
 [English](README.md) · [项目网站](https://getio0909.github.io/memoswish-website/)
 
+[![Website CI](https://github.com/getio0909/memoswish-website/actions/workflows/ci.yml/badge.svg)](https://github.com/getio0909/memoswish-website/actions/workflows/ci.yml) [![Deploy website](https://github.com/getio0909/memoswish-website/actions/workflows/deploy.yml/badge.svg)](https://github.com/getio0909/memoswish-website/actions/workflows/deploy.yml) [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
+
 这是自托管微学习应用忆刷的中英文网站源码。网站包括动画首页、学习者和运维文档、MCP 工具清单，以及[忆刷完整仓库](https://github.com/getio0909/memoswish)入口。Astro 生成静态 HTML，Starlight 提供文档框架，Expressive Code 渲染代码，Pagefind 生成站内搜索索引。字体和图片随站点一起发布。
 
 ## 本地开发与验证
@@ -13,12 +15,13 @@ npm ci
 npm run dev
 ```
 
-打开 Astro 输出的本地地址，地址里的项目子路径要保留。依次验证类型、构建结果和站内链接，之后就能在预览中测试完整的搜索索引：
+打开 Astro 输出的本地地址，地址里的项目子路径要保留。依次验证类型、构建结果、站内链接和打包资源，之后就能在预览中测试完整的搜索索引：
 
 ```sh
 npm run check
 npm run build
 npm run check:links
+npm run check:assets
 npm run preview
 ```
 
@@ -41,4 +44,4 @@ npm run preview
 
 ## 贡献与许可
 
-请参阅[贡献指南](CONTRIBUTING.md)、[社区行为准则](CODE_OF_CONDUCT.md)和[安全报告说明](SECURITY.md)。网站采用 [Apache-2.0](LICENSE) 许可。仓库中的品牌图稿同样采用该许可证。根据其第 6 条，该许可证不授予将 Memoswish 名称或标志用作商标的权利。
+请参阅[贡献指南](CONTRIBUTING.md)、[支持说明](SUPPORT.md)、[维护者说明](MAINTAINERS.md)、[社区行为准则](CODE_OF_CONDUCT.md)（[官方简体中文译本](https://www.contributor-covenant.org/zh-cn/version/2/1/code_of_conduct/)）和[安全报告说明](SECURITY.md)。网站采用 [Apache-2.0](LICENSE) 许可（第三方声明见 [third-party.txt](public/licenses/third-party.txt)）。仓库中的品牌图稿同样采用该许可证。根据其第 6 条，该许可证不授予将 Memoswish 名称或标志用作商标的权利。

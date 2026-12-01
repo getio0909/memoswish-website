@@ -2,6 +2,8 @@
 
 [简体中文](README.zh-CN.md) · [Project site](https://getio0909.github.io/memoswish-website/)
 
+[![Website CI](https://github.com/getio0909/memoswish-website/actions/workflows/ci.yml/badge.svg)](https://github.com/getio0909/memoswish-website/actions/workflows/ci.yml) [![Deploy website](https://github.com/getio0909/memoswish-website/actions/workflows/deploy.yml/badge.svg)](https://github.com/getio0909/memoswish-website/actions/workflows/deploy.yml) [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
+
 The English and Simplified Chinese website for Memoswish, a self-hosted micro-learning app. It has an animated introduction, operator and learner guides, an MCP catalog, and links to the [full Memoswish repository](https://github.com/getio0909/memoswish). Astro renders static HTML, Starlight supplies the docs, Expressive Code renders examples, and Pagefind builds local search indexes. Fonts and images are served with the site.
 
 ## Develop and verify
@@ -13,12 +15,13 @@ npm ci
 npm run dev
 ```
 
-Open the local URL printed by Astro, including the project path. To inspect the production search index and check internal links and fragments:
+Open the local URL printed by Astro, including the project path. To inspect the production search index and verify types, internal links, fragments, and bundled assets:
 
 ```sh
 npm run check
 npm run build
 npm run check:links
+npm run check:assets
 npm run preview
 ```
 
@@ -41,4 +44,4 @@ To add a guide, create a Markdown file in both language trees, with a translated
 
 ## Contributing and license
 
-See [contributing](CONTRIBUTING.md), the [code of conduct](CODE_OF_CONDUCT.md) and [security reporting](SECURITY.md). Licensed under [Apache-2.0](LICENSE). Brand artwork in this repository is under the same license. The license does not grant permission to use the Memoswish name or logo as a trademark (section 6).
+See [contributing](CONTRIBUTING.md), [support](SUPPORT.md), [maintainers](MAINTAINERS.md), the [code of conduct](CODE_OF_CONDUCT.md) and [security reporting](SECURITY.md). Licensed under [Apache-2.0](LICENSE) (see [third-party notices](public/licenses/third-party.txt)). Brand artwork in this repository is under the same license. The license does not grant permission to use the Memoswish name or logo as a trademark (section 6).

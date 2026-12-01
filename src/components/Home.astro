@@ -4,7 +4,7 @@ import Phone from './Phone.astro';
 import ClientExample from './ClientExample.astro';
 import ThemeSwitch from './ThemeSwitch.astro';
 import ThemeProvider from '@astrojs/starlight/components/ThemeProvider.astro';
-import { href, rootPath, nav, projectRepo } from '../lib/site';
+import { href, rootPath, nav, projectRepo, releaseStage } from '../lib/site';
 interface Props {
   zh: boolean;
 }
@@ -92,7 +92,7 @@ const steps = [
       <main id="main" class="container" data-pagefind-body>
         <section class="hero" aria-labelledby="hero-title">
           <div class="hero-copy">
-            <div class="status">{t('Pre-1.0 · Apache-2.0', '开发中 · Apache-2.0')}</div>
+            <div class="status">{`${releaseStage(zh)} · Apache-2.0`}</div>
             <h1 id="hero-title">
               {t('Learn in swipes.', '刷着刷着，')}<br />{t('Remember for good.', '就学会了。')}
             </h1>

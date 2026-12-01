@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Software bug or feature request (canonical repository)
+    url: https://github.com/getio0909/memoswish/issues
+    about: Report bugs or request features for the Memoswish server, Flutter app, or in-repo docs.
+  - name: Website security vulnerability (private)
+    url: https://github.com/getio0909/memoswish-website/security/advisories/new
+    about: Report a security vulnerability affecting only this website privately.
+  - name: Product security vulnerability (private)
+    url: https://github.com/getio0909/memoswish/security/advisories/new
+    about: Report a security vulnerability affecting the Memoswish server or app privately.
