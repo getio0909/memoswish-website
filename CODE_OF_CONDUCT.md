@@ -36,12 +36,12 @@ This Code of Conduct applies within all community spaces, and also applies when 
 
 ## Enforcement
 
-Instances of abusive, harassing, or otherwise unacceptable behavior may be reported privately to the project maintainer (`@getio0909`) in either of the following ways:
+Instances of abusive, harassing, or otherwise unacceptable behavior may be reported through the following routes:
 
-- Open a private report via <https://github.com/getio0909/memoswish/security/advisories/new> with the title prefixed `Code of Conduct:`.
-- Use GitHub's **Report content** feature for abusive or harmful content hosted on GitHub.
+- **To the project maintainer (`@getio0909`) privately:** Open a private report via <https://github.com/getio0909/memoswish/security/advisories/new> with the title prefixed `Code of Conduct:`.
+- **To GitHub:** For abusive or harmful content hosted on GitHub, you can also use GitHub's **Report content** feature ([GitHub documentation](https://docs.github.com/en/communities/maintaining-your-safety-on-github/reporting-abuse-or-spam)). This is a separate GitHub route that may go to GitHub Support rather than directly to the maintainer.
 
-Do not post private Code of Conduct complaints in public issues. All complaints will be reviewed and investigated promptly and fairly by the maintainer, who is obligated to respect the privacy and security of the reporter of any incident.
+Do not post private Code of Conduct complaints in public issues. Reports sent to the maintainer are reviewed on a best-effort basis by the single maintainer (`@getio0909`), with no guaranteed response time, and are handled fairly while respecting the privacy and security of the reporter of any incident.
 
 ## Enforcement Guidelines
 
