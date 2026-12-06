@@ -5,9 +5,9 @@ description: "Public server release candidate and staged 1.0.0 preview."
 
 ## 1.0.0 preview · qualification pending
 
-The staged versions are server `1.0.0`, app `1.0.0+2` (Android `versionName 1.0.0`, `versionCode 2`) and HTTP JSON protocol `2.22.0`. The community app connects to a self-hosted server. The public download is still the server RC. The signed community APK is not yet available for public download.
+The staged versions are server `1.0.0`, app `1.0.0+2` (Android `versionName 1.0.0`, `versionCode 2`) and HTTP JSON protocol `2.22.0`. Memoswish is developed continuously as one Apache-2.0 open-source product, and the app connects to a self-hosted server. The public download is still the server RC. The signed Android APK (`com.memoswish.app`) is not yet available for public download.
 
-- **Tier 1, qualification pending.** The Linux x86_64 tarball, running as a single instance with SQLite or PostgreSQL and local assets, and the signed Android community APK.
+- **Tier 1, qualification pending.** The Linux x86_64 tarball, running as a single instance with SQLite or PostgreSQL and local assets, and the signed Android APK (`com.memoswish.app`).
 - **Tier 2, best effort, outside E4 qualification.** The Linux aarch64 tarball and both GHCR platforms, `linux/amd64` and `linux/arm64`. Deployment and recovery materials follow their parent artifact.
 
 For the planned RC → 1.0.0 upgrade, stop all writers and take a cold backup with the RC tools. Keep the original secrets and binary. Once the final artifacts are public, rehearse the upgrade on an isolated restore of your backend. [Upgrade procedure](../docs/upgrading/) · [Android updates](../docs/android/)

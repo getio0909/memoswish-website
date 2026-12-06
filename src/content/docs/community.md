@@ -5,7 +5,7 @@ description: "Contribute to Memoswish or report an issue with the project or thi
 
 ## Contribute
 
-The [full Memoswish repository](https://github.com/getio0909/memoswish) contains the server, the community and commercial editions of the Flutter app, and the user docs. The [server mirror](https://github.com/getio0909/memoswish-server) and [app mirror](https://github.com/getio0909/memoswish-app) are read-only mirrors synced from the main repository. Open ordinary product issues and pull requests in the main repository.
+Memoswish is developed continuously as one Apache-2.0 open-source product with no commercial edition. The [full Memoswish repository](https://github.com/getio0909/memoswish) contains the server, the Flutter app, and the user docs. The [server mirror](https://github.com/getio0909/memoswish-server) and [app mirror](https://github.com/getio0909/memoswish-app) are read-only mirrors synced from the main repository. Open ordinary product issues and discussions in the main repository. Until the single public-upstream cutover (OPEN7), all code changes land through the single writable upstream and are synced out—do not open direct pull requests on the public code repositories before cutover. Contributions are accepted under Apache-2.0 (section 5, inbound equals outbound), with voluntary DCO sign-off and no CLA.
 
 Please follow the [project contributing guide](https://github.com/getio0909/memoswish/blob/main/CONTRIBUTING.md) and the [code of conduct](https://github.com/getio0909/memoswish/blob/main/CODE_OF_CONDUCT.md). For changes to website text, translations or navigation, see the [website contributing guide](https://github.com/getio0909/memoswish-website/blob/main/CONTRIBUTING.md).
 
@@ -25,4 +25,4 @@ Use the private report form for the affected repository. Include the affected ve
 | memoswish-app | [Report privately](https://github.com/getio0909/memoswish-app/security/advisories/new) | [SECURITY.md](https://github.com/getio0909/memoswish-app/blob/main/SECURITY.md) |
 | memoswish-website | [Report privately](https://github.com/getio0909/memoswish-website/security/advisories/new) | [SECURITY.md](https://github.com/getio0909/memoswish-website/blob/main/SECURITY.md) |
 
-The public project account `getio0909` handles reports on a best-effort basis. The public server is currently v1.0.0-rc.1. Once 1.0.0 qualifies, maintenance targets the latest 1.0.x line, with no guaranteed response time or fixed support term.
+The public project account `getio0909` handles reports on a best-effort basis as a single maintainer. The public server is currently v1.0.0-rc.1. Once 1.0.0 qualifies, maintenance targets the latest `1.x` release (moving forward with the latest `1.x` minor release, with no backport commitment, no guaranteed response time, and no fixed support term).

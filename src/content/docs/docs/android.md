@@ -1,11 +1,11 @@
 ---
 title: "Install on Android"
-description: "Build the community app today, and verify the signed APK once it is public."
+description: "Build the Android app from source today, and verify the signed APK once it is public."
 ---
 
-## Community APK availability
+## Signed APK availability
 
-The signed community APK is Tier 1, pending qualification. There is no public APK yet. For now, use the development build below with your own server. `MEMOSWISH_CLOUD_URL` applies only to the commercial reference build.
+Memoswish ships as one Apache-2.0 open-source Android app (`com.memoswish.app`) with no commercial edition or hosted commercial flavor. The signed APK is Tier 1, pending qualification, and will be distributed only through GitHub Releases (no Google Play, F-Droid, or other app stores). There is no public APK yet. For now, use the development build below with your own self-hosted server.
 
 ## Verify the signed APK after promotion
 
@@ -37,7 +37,7 @@ Require one signer, a verified APK signature scheme v2 or newer, and the signer 
 adb install -r memoswish-1.0.0-community.apk
 ~~~
 
-An in-place update needs the same package ID, the same signer and an increasing versionCode. A locally debug-signed APK cannot be updated in place with the community release signer. Older `dev.learntok` builds can stay installed alongside `com.memoswish.app`. On the old app, sync any pending feedback and confirm it reached the server. Then connect the new app to that server. Sessions, caches, backgrounds and the pending-feedback queue stay in their original sandbox.
+An in-place update needs the same package ID, the same signer and an increasing versionCode. A locally debug-signed APK cannot be updated in place with the official release signer. Older `dev.learntok` builds can stay installed alongside `com.memoswish.app`. On the old app, sync any pending feedback and confirm it reached the server. Then connect the new app to that server. Sessions, caches, backgrounds and the pending-feedback queue stay in their original sandbox.
 
 ## Prepare the toolchain
 
@@ -45,7 +45,7 @@ You need Flutter, the Android SDK and its platform tools. Check your setup with 
 
 ## Build and install
 
-Build the community debug APK from `apps/mobile` in the [full repository](https://github.com/getio0909/memoswish).
+Build the Android debug APK (`com.memoswish.app`) from `apps/mobile` in the [full repository](https://github.com/getio0909/memoswish).
 
 ~~~sh title="Terminal"
 git clone https://github.com/getio0909/memoswish.git

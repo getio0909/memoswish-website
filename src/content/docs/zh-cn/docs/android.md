@@ -1,11 +1,11 @@
 ---
 title: "安装 Android 客户端"
-description: "现在可以从源码构建社区版。签名包公开后，可以核对它的来源和证书。"
+description: "现在可以从源码构建 Android 客户端。签名包公开后，可以核对它的来源和证书。"
 ---
 
-## 社区版 APK 下载状态
+## 签名 APK 下载状态
 
-签名社区版 APK 属于 Tier 1，资格待验，尚未公开下载。目前可以按下文构建开发版，连接自己的服务端。`MEMOSWISH_CLOUD_URL` 仅适用于商业参考版。
+忆刷作为单一的 Apache-2.0 开源 Android 应用（`com.memoswish.app`）发布，不设商业版或托管商业风味。签名 APK 属于 Tier 1，资格待验，届时仅通过 GitHub Releases 分发（不上架 Google Play、F-Droid 或其他应用商店），目前尚未公开下载。现阶段可以按下文构建开发版，连接自己部署的服务端。
 
 ## 正式包公开后的校验方法
 
@@ -37,7 +37,7 @@ aapt2 dump badging "$apk"
 adb install -r memoswish-1.0.0-community.apk
 ~~~
 
-覆盖升级要求包名相同、签名者一致且 versionCode 递增。本地调试签名的 APK 无法用正式社区签名直接覆盖。旧 `dev.learntok` 系列可与 `com.memoswish.app` 并排安装。请先在旧客户端同步待提交的反馈，确认服务端已收到，再让新客户端连接原服务端。会话、缓存、背景及待同步队列都保留在原应用沙箱内。
+覆盖升级要求包名相同、签名者一致且 versionCode 递增。本地调试签名的 APK 无法用正式发布签名直接覆盖。旧 `dev.learntok` 系列可与 `com.memoswish.app` 并排安装。请先在旧客户端同步待提交的反馈，确认服务端已收到，再让新客户端连接原服务端。会话、缓存、背景及待同步队列都保留在原应用沙箱内。
 
 ## 准备工具链
 
@@ -45,7 +45,7 @@ adb install -r memoswish-1.0.0-community.apk
 
 ## 构建并安装
 
-在[完整仓库](https://github.com/getio0909/memoswish)的 `apps/mobile` 目录中构建社区版调试 APK。
+在[完整仓库](https://github.com/getio0909/memoswish)的 `apps/mobile` 目录中构建 Android 调试 APK（`com.memoswish.app`）。
 
 ~~~sh title="Terminal"
 git clone https://github.com/getio0909/memoswish.git

@@ -22,7 +22,7 @@ The tagged `bootstrap.toml` enables registration in `multi_tenant` mode. If you 
 adb reverse tcp:8787 tcp:8787
 ~~~
 
-In the community app, choose self-hosted, enter `http://127.0.0.1:8787`, and register the workspace owner. Sign out and sign back in to verify the password. Stop the foreground daemon with Ctrl+C. To move content from an earlier single-user `local` workspace, [export and import a portable DeckPack](../decks/).
+In the Memoswish app, choose self-hosted, enter `http://127.0.0.1:8787`, and register the workspace owner. Sign out and sign back in to verify the password. Stop the foreground daemon with Ctrl+C. To move content from an earlier single-user `local` workspace, [export and import a portable DeckPack](../decks/).
 
 ## Close registration and start Caddy
 

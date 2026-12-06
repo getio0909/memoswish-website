@@ -3,7 +3,7 @@ title: "Download"
 description: "Get the public server RC, then verify its files and container image."
 ---
 
-The public download is [Memoswish Server v1.0.0-rc.1](https://github.com/getio0909/memoswish-server/releases/tag/v1.0.0-rc.1). [1.0.0 is a staged preview](../changelog/) pending qualification. There is no public Android APK yet.
+Memoswish is one Apache-2.0 open-source product under continuous public development, maintained on a best-effort basis by a single maintainer for the latest `1.x` release once 1.0.0 qualifies. The public download is [Memoswish Server v1.0.0-rc.1](https://github.com/getio0909/memoswish-server/releases/tag/v1.0.0-rc.1). [1.0.0 is a staged preview](../changelog/) pending qualification. Official binaries are published only through GitHub Releases and GHCR (no Google Play, F-Droid, App Store, or other app-store distribution). There is no public Android APK yet.
 
 <div class="doc-table" tabindex="0" role="region" aria-label="Download options and support tiers">
 
@@ -12,7 +12,7 @@ The public download is [Memoswish Server v1.0.0-rc.1](https://github.com/getio09
 | [Linux x86_64 tarball](https://github.com/getio0909/memoswish-server/releases/download/v1.0.0-rc.1/memoswishd-1.0.0-rc.1-x86_64-unknown-linux-gnu.tar.gz) | Server RC available. Tier 1, qualification pending. The documented minimum for x86_64 is glibc 2.36 (Debian 12 Bookworm). |
 | [Linux aarch64 tarball](https://github.com/getio0909/memoswish-server/releases/download/v1.0.0-rc.1/memoswishd-1.0.0-rc.1-aarch64-unknown-linux-gnu.tar.gz) | Server RC available. Tier 2, best effort, outside E4 qualification. |
 | GHCR `linux/amd64` and `linux/arm64` | Both RC images are Tier 2, best effort, outside E4 qualification. |
-| [Signed Android community APK](../docs/android/) | Tier 1, qualification pending. For now, build the community client from source. |
+| [Signed Android APK (`com.memoswish.app`)](../docs/android/) | Tier 1, qualification pending. For now, build the app from source. |
 
 </div>
 
@@ -65,4 +65,4 @@ See the [Compose guide](../docs/compose/) for the Tier 2 deployment recipe. Afte
 
 ## Android and source builds
 
-The planned signed APK will be distributed through [App Releases](https://github.com/getio0909/memoswish-app/releases). After promotion, check its provenance, package identity and signer certificate SHA-256 `02d225adfd0e613904aa73a0838c281b535e87e288c7aa31575fc76a6c5a331b` before sideloading. See [Android installation and verification](../docs/android/) for the commands and the current debug build option. The [full source](https://github.com/getio0909/memoswish) also supports [building the server](../docs/install-server/#build-from-source) and [running a Linux development client](../docs/quick-start/#open-the-feed).
+The planned single signed Android APK (`com.memoswish.app`) will be distributed only through [App Releases](https://github.com/getio0909/memoswish-app/releases) (no Google Play, F-Droid, or other app stores). After promotion, check its provenance, package identity and signer certificate SHA-256 `02d225adfd0e613904aa73a0838c281b535e87e288c7aa31575fc76a6c5a331b` before sideloading. See [Android installation and verification](../docs/android/) for the commands and the current debug build option. The [full source](https://github.com/getio0909/memoswish) also supports [building the server](../docs/install-server/#build-from-source) and [running a Linux development client](../docs/quick-start/#open-the-feed).

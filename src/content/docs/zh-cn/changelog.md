@@ -5,9 +5,9 @@ description: "公开服务端候选版与暂存 1.0.0 预览版的说明。"
 
 ## 1.0.0 预览 · 资格待验
 
-暂存版本为服务端 `1.0.0`、客户端 `1.0.0+2`（Android `versionName 1.0.0`、`versionCode 2`）和 HTTP JSON 协议 `2.22.0`。社区版客户端连接自托管服务端。目前可下载服务端 RC，签名社区版 APK 尚未公开。
+暂存版本为服务端 `1.0.0`、客户端 `1.0.0+2`（Android `versionName 1.0.0`、`versionCode 2`）和 HTTP JSON 协议 `2.22.0`。忆刷作为单一的 Apache-2.0 开源产品持续公开开发，客户端连接自托管服务端。目前可下载服务端 RC，签名 Android APK（`com.memoswish.app`）尚未公开。
 
-- **Tier 1，资格待验。** Linux x86_64 压缩包（单实例 SQLite 或 PostgreSQL，配本地资产）及 Android 签名社区版 APK。
+- **Tier 1，资格待验。** Linux x86_64 压缩包（单实例 SQLite 或 PostgreSQL，配本地资产）及 Android 签名 APK（`com.memoswish.app`）。
 - **Tier 2，尽力支持，不在 E4 资格验证范围内。** Linux aarch64 压缩包，以及 GHCR 上的 `linux/amd64`、`linux/arm64` 镜像。部署和恢复工具的支持级别与对应制品一致。
 
 计划从 RC 升级到 1.0.0 时，请先停止写入，用 RC 工具做冷备份，并保留原密钥和二进制文件。正式制品公开后，先按实际使用的数据库类型恢复出一份隔离副本，在副本上演练升级。[服务端升级步骤](../docs/upgrading/) · [Android 更新](../docs/android/)

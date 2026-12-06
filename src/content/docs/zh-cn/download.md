@@ -3,7 +3,7 @@ title: "下载"
 description: "获取公开的服务端候选版，并验证下载文件和容器镜像。"
 ---
 
-目前可下载[忆刷服务端 v1.0.0-rc.1](https://github.com/getio0909/memoswish-server/releases/tag/v1.0.0-rc.1)。[1.0.0 预览版](../changelog/)已暂存，尚待资格验证。Android APK 尚未公开下载。
+忆刷作为单一的 Apache-2.0 开源产品持续公开开发，1.0.0 通过资格验证后由单维护者对最新 `1.x` 版本尽力维护。目前可下载[忆刷服务端 v1.0.0-rc.1](https://github.com/getio0909/memoswish-server/releases/tag/v1.0.0-rc.1)。[1.0.0 预览版](../changelog/)已暂存，尚待资格验证。官方制品仅通过 GitHub Releases 和 GHCR 分发（不上架 Google Play、F-Droid、App Store 或其他应用商店）。Android APK 尚未公开下载。
 
 <div class="doc-table" tabindex="0" role="region" aria-label="下载选项及支持级别">
 
@@ -12,7 +12,7 @@ description: "获取公开的服务端候选版，并验证下载文件和容器
 | [Linux x86_64 压缩包](https://github.com/getio0909/memoswish-server/releases/download/v1.0.0-rc.1/memoswishd-1.0.0-rc.1-x86_64-unknown-linux-gnu.tar.gz) | 可下载服务端 RC。Tier 1，资格待验。x86_64 的最低支持环境为 glibc 2.36（Debian 12 Bookworm）。 |
 | [Linux aarch64 压缩包](https://github.com/getio0909/memoswish-server/releases/download/v1.0.0-rc.1/memoswishd-1.0.0-rc.1-aarch64-unknown-linux-gnu.tar.gz) | 可下载服务端 RC。Tier 2，尽力支持，不在 E4 资格验证范围内。 |
 | GHCR `linux/amd64` 和 `linux/arm64` | 两个平台均提供 RC 镜像，均为 Tier 2，尽力支持，不在 E4 资格验证范围内。 |
-| [Android 签名社区版 APK](../docs/android/) | Tier 1，资格待验。目前可自行从源码构建社区版。 |
+| [Android 签名 APK（`com.memoswish.app`）](../docs/android/) | Tier 1，资格待验。目前可自行从源码构建客户端。 |
 
 </div>
 
@@ -65,4 +65,4 @@ Tier 2 镜像的部署方法见 [Compose 指南](../docs/compose/)。1.0.0 推�
 
 ## Android 与源码构建
 
-签名社区版 APK 计划通过[客户端 Releases](https://github.com/getio0909/memoswish-app/releases)分发。公开后，侧载前请核验来源、包名及签名证书 SHA-256 `02d225adfd0e613904aa73a0838c281b535e87e288c7aa31575fc76a6c5a331b`。[Android 安装指南](../docs/android/)列出了验证命令，也说明了目前如何构建调试版。你还可以使用[完整源码](https://github.com/getio0909/memoswish)[构建服务端](../docs/install-server/#从源码构建)或[运行 Linux 开发客户端](../docs/quick-start/#打开信息流)。
+计划中的单一签名 Android APK（`com.memoswish.app`）仅通过[客户端 Releases](https://github.com/getio0909/memoswish-app/releases)分发（不上架 Google Play、F-Droid 或其他应用商店）。公开后，侧载前请核验来源、包名及签名证书 SHA-256 `02d225adfd0e613904aa73a0838c281b535e87e288c7aa31575fc76a6c5a331b`。[Android 安装指南](../docs/android/)列出了验证命令，也说明了目前如何构建调试版。你还可以使用[完整源码](https://github.com/getio0909/memoswish)[构建服务端](../docs/install-server/#从源码构建)或[运行 Linux 开发客户端](../docs/quick-start/#打开信息流)。

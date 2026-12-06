@@ -22,7 +22,7 @@ cp source/deploy/single-instance/{bootstrap,public}.toml . &&
 adb reverse tcp:8787 tcp:8787
 ~~~
 
-然后在社区版客户端中选择自托管，填写 `http://127.0.0.1:8787`，注册工作区所有者。退出后重新登录，确认密码可用，再按 Ctrl+C 停止前台服务。原单用户 `local` 工作区的内容须通过[便携 DeckPack 导出和导入](../decks/)转入。
+然后在忆刷客户端中选择自托管，填写 `http://127.0.0.1:8787`，注册工作区所有者。退出后重新登录，确认密码可用，再按 Ctrl+C 停止前台服务。原单用户 `local` 工作区的内容须通过[便携 DeckPack 导出和导入](../decks/)转入。
 
 ## 关闭注册并启动 Caddy
 
