@@ -53,7 +53,7 @@ createdb --template=template0 memoswish_restore &&
 
 两种恢复命令都只写入文件，服务端仍处于停止状态。快照应加密保管，并另行保存原二进制、JWT/OIDC 原密钥、服务配置、证书及外部语音资源。恢复出的生效配置 `learntokd.toml` 含有密钥，启动前请核对其中的数据库目标和资产路径。
 
-请保持入口与外传关闭。在恢复内容重新提供访问之前，按[隐私恢复手册](https://github.com/getio0909/memoswish/blob/main/docs/privacy/recovery-runbook.md)，重放独立保存的快照之后产生的删除、撤回和撤销记录。启动时使用原二进制和恢复出的 TOML，并显式指定**新**数据目录。随后在隔离主机上验证 `/readyz`、所有者登录、已知卡组、媒体和复习历史。
+请保持入口与外传关闭。在恢复内容重新提供访问之前，按[隐私恢复手册](https://github.com/getio0909/memoswish/blob/main/docs/privacy/recovery-runbook.md)，重放独立保存的快照之后产生的删除、撤回和撤销记录。启动时使用原二进制和恢复出的 TOML，显式指定**新**数据目录，并确保未继承旧的 `MEMOSWISH_*` 或 `DATABASE_URL` 环境变量覆盖。随后在隔离主机上验证 `/readyz`、所有者登录、已知卡组、媒体和复习历史。
 
 ~~~sh title="Terminal"
 /opt/memoswish/memoswishd --config /srv/study-restored/learntokd.toml \

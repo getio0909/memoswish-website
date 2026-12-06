@@ -53,7 +53,7 @@ createdb --template=template0 memoswish_restore &&
 
 Both restore commands write files and leave the daemon stopped. Keep snapshots encrypted, and retain the original binary, original JWT/OIDC keys, service configuration, certificates and external voices separately. The restored effective configuration (`learntokd.toml`) contains secrets. Check the database target and asset paths before you start anything.
 
-Keep ingress and external transfers closed. Before serving restored content, replay independent post-snapshot deletion, withdrawal and revocation records, following the [privacy recovery runbook](https://github.com/getio0909/memoswish/blob/main/docs/privacy/recovery-runbook.md). Use the original binary, the restored TOML and an explicit **new** data directory. On the isolated host, check `/readyz`, owner login, a known deck and its media and review history.
+Keep ingress and external transfers closed. Before serving restored content, replay independent post-snapshot deletion, withdrawal and revocation records, following the [privacy recovery runbook](https://github.com/getio0909/memoswish/blob/main/docs/privacy/recovery-runbook.md). Use the original binary, the restored TOML, an explicit **new** data directory and a clean environment without inherited `MEMOSWISH_*` or `DATABASE_URL` overrides. On the isolated host, check `/readyz`, owner login, a known deck and its media and review history.
 
 ~~~sh title="Terminal"
 /opt/memoswish/memoswishd --config /srv/study-restored/learntokd.toml \

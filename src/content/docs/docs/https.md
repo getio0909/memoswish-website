@@ -8,12 +8,11 @@ description: "Create the first workspace owner on loopback, close registration, 
 After [verifying the RC](../../download/), open Bash in a new, empty installation directory next to `server-rc`. The example uses the x86_64 tarball. Keep this directory for both launches. Port 8787 serves the API and port 8788 serves private health checks. Both must be free on loopback.
 
 ~~~sh title="Terminal"
-set -e
 umask 077
-tar -xzf ../server-rc/memoswishd-1.0.0-rc.1-x86_64-unknown-linux-gnu.tar.gz
-git clone --depth 1 --branch v1.0.0-rc.1 https://github.com/getio0909/memoswish-server.git source
-test "$(git -C source rev-parse HEAD)" = 72e52241fe79c90a2c74d5d2ee88fb2a6eea5c7c
-cp source/deploy/single-instance/{bootstrap,public}.toml .
+tar -xzf ../server-rc/memoswishd-1.0.0-rc.1-x86_64-unknown-linux-gnu.tar.gz &&
+git clone --depth 1 --branch v1.0.0-rc.1 https://github.com/getio0909/memoswish-server.git source &&
+test "$(git -C source rev-parse HEAD)" = 72e52241fe79c90a2c74d5d2ee88fb2a6eea5c7c &&
+cp source/deploy/single-instance/{bootstrap,public}.toml . &&
 ./memoswishd --config ./bootstrap.toml --data-dir "$PWD/data" serve
 ~~~
 

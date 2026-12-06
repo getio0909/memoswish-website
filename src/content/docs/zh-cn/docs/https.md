@@ -8,12 +8,11 @@ description: "在本机创建首位工作区所有者，关闭注册，再验证
 按[下载页](../../download/)校验 RC，然后新建一个与 `server-rc` 同级的空安装目录，在其中打开 Bash。示例使用 x86_64 压缩包。两次启动都在这个目录中操作。请确认回环地址上的 API 端口 8787 和健康检查端口 8788 均未被占用。
 
 ~~~sh title="Terminal"
-set -e
 umask 077
-tar -xzf ../server-rc/memoswishd-1.0.0-rc.1-x86_64-unknown-linux-gnu.tar.gz
-git clone --depth 1 --branch v1.0.0-rc.1 https://github.com/getio0909/memoswish-server.git source
-test "$(git -C source rev-parse HEAD)" = 72e52241fe79c90a2c74d5d2ee88fb2a6eea5c7c
-cp source/deploy/single-instance/{bootstrap,public}.toml .
+tar -xzf ../server-rc/memoswishd-1.0.0-rc.1-x86_64-unknown-linux-gnu.tar.gz &&
+git clone --depth 1 --branch v1.0.0-rc.1 https://github.com/getio0909/memoswish-server.git source &&
+test "$(git -C source rev-parse HEAD)" = 72e52241fe79c90a2c74d5d2ee88fb2a6eea5c7c &&
+cp source/deploy/single-instance/{bootstrap,public}.toml . &&
 ./memoswishd --config ./bootstrap.toml --data-dir "$PWD/data" serve
 ~~~
 
