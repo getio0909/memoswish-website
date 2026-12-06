@@ -3,7 +3,7 @@ title: "下载"
 description: "获取公开的服务端候选版，并验证下载文件和容器镜像。"
 ---
 
-忆刷作为单一的 Apache-2.0 开源产品持续公开开发，1.0.0 通过资格验证后由单维护者对最新 `1.x` 版本尽力维护。目前可下载[忆刷服务端 v1.0.0-rc.1](https://github.com/getio0909/memoswish-server/releases/tag/v1.0.0-rc.1)。[1.0.0 预览版](../changelog/)已暂存，尚待资格验证。官方制品仅通过 GitHub Releases 和 GHCR 分发（不上架 Google Play、F-Droid、App Store 或其他应用商店）。Android APK 尚未公开下载。
+忆刷作为单一的 Apache-2.0 开源产品持续公开开发，1.0.0 通过资格验证后由单维护者对最新 `1.x` 版本尽力维护。目前可下载[忆刷服务端 v1.0.0-rc.1](https://github.com/getio0909/memoswish-server/releases/tag/v1.0.0-rc.1)。[1.0.0 预览版](../changelog/)已暂存，尚待资格验证。最终 `1.0.0` 官方二进制文件与签名 Android APK 将在资格验证并推广后仅通过 GitHub Releases 和 GHCR 分发（不上架 Google Play、F-Droid、App Store 或其他应用商店）。Android APK 尚未公开下载。
 
 <div class="doc-table" tabindex="0" role="region" aria-label="下载选项及支持级别">
 

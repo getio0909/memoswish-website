@@ -3,7 +3,7 @@ title: "Download"
 description: "Get the public server RC, then verify its files and container image."
 ---
 
-Memoswish is one Apache-2.0 open-source product under continuous public development, maintained on a best-effort basis by a single maintainer for the latest `1.x` release once 1.0.0 qualifies. The public download is [Memoswish Server v1.0.0-rc.1](https://github.com/getio0909/memoswish-server/releases/tag/v1.0.0-rc.1). [1.0.0 is a staged preview](../changelog/) pending qualification. Official binaries are published only through GitHub Releases and GHCR (no Google Play, F-Droid, App Store, or other app-store distribution). There is no public Android APK yet.
+Memoswish is one Apache-2.0 open-source product under continuous public development, maintained on a best-effort basis by a single maintainer for the latest `1.x` release once 1.0.0 qualifies. The public download is [Memoswish Server v1.0.0-rc.1](https://github.com/getio0909/memoswish-server/releases/tag/v1.0.0-rc.1). [1.0.0 is a staged preview](../changelog/) pending qualification. Final `1.0.0` binaries and the signed Android APK will be published only through GitHub Releases and GHCR after qualification and promotion (no Google Play, F-Droid, App Store, or other app-store distribution). There is no public Android APK yet.
 
 <div class="doc-table" tabindex="0" role="region" aria-label="Download options and support tiers">
 

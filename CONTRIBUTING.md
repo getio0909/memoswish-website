@@ -2,7 +2,7 @@
 
 Open a [website issue](https://github.com/getio0909/memoswish-website/issues) for a broken link, unclear step, missing translation, or site bug. Include the affected URL, expected behavior, and the source revision for product corrections.
 
-For changes, bug reports, or feature requests affecting the Memoswish server, app, or in-repo docs, use the canonical project issue tracker at <https://github.com/getio0909/memoswish/issues> (until the single public-upstream cutover (OPEN7), product code changes land through the single writable upstream rather than direct pull requests on the public code repositories; `memoswish-server` and `memoswish-app` are read-only mirrors).
+For changes, bug reports, or feature requests affecting the Memoswish server, app, or in-repo docs, use [GitHub Issues](https://github.com/getio0909/memoswish/issues) or [GitHub Discussions](https://github.com/getio0909/memoswish/discussions) on `getio0909/memoswish` (until the single public-upstream cutover (OPEN7), product code changes land through the single writable upstream rather than direct pull requests on the public code repositories; `memoswish-server` and `memoswish-app` are read-only mirrors). Website-only pull requests are welcome in this repository.
 
 For a pull request, edit both the English page and its Simplified Chinese counterpart under `src/content/docs/zh-cn/`. Keep examples runnable from the stated working directory. Check product claims against the relevant source code, configuration, or command help. Use fictional domains and omit credentials and personal data.
 
