@@ -1,11 +1,11 @@
 ---
 title: "Connect to your server"
-description: "Choose an address your device can reach and sign in to the right workspace."
+description: "Pick an address your device can reach and sign in to the right workspace."
 ---
 
 ## Local development
 
-On the server machine, check `http://127.0.0.1:8787/v1/server-info`. Enter only the base URL in the app. On a desktop running the server, use `http://127.0.0.1:8787`. A phone's loopback points to the phone itself.
+On the server machine, check `http://127.0.0.1:8787/v1/server-info`. Enter only the base URL in the app. On a desktop that runs the server, use `http://127.0.0.1:8787`. On a phone, loopback points to the phone itself.
 
 For a USB-connected Android development device, forward its loopback port to the computer running the daemon. Then enter the same loopback URL in the app.
 
@@ -17,6 +17,6 @@ To create the first workspace owner from a clean client, follow [loopback accoun
 
 ## Remote access
 
-For a remote installation use its [authenticated HTTPS origin](../https/), for example `https://learn.example.org`. Choose self-hosted mode. Sign in when prompted by a multi-tenant server. If registration is closed, use the account set up by the operator.
+For a remote installation, use its [authenticated HTTPS origin](../https/), for example `https://learn.example.org`. Choose self-hosted mode. Sign in when a multi-tenant server prompts you. If registration is closed, use the account the operator set up.
 
-If connection fails, check the API from the device's network and verify the certificate and hostname. The base URL should omit `/mcp` and `/v1`.
+If the connection fails, check the API from the device's network and verify the certificate and hostname. The base URL should omit `/mcp` and `/v1`.

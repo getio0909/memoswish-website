@@ -1,11 +1,11 @@
 ---
 title: "Configuration"
-description: "Set up a single instance with TOML and inspect the effective settings before restarting it."
+description: "Configure a single instance with TOML and check the effective settings before restarting it."
 ---
 
 ## Start with a local configuration
 
-Save this file beside the server checkout, or pass an absolute path. Fixing the health port makes the probes predictable.
+Save this file beside the server checkout, or pass an absolute path. Fixing the health port keeps the probes predictable.
 
 ~~~toml title="memoswishd.toml"
 mode = "single_user"
@@ -17,7 +17,7 @@ data_dir = "data"
 default_engine = "unconfigured"
 ~~~
 
-From the repository root, run the following with the path to your configuration. The first command prints the redacted effective settings.
+From the repository root, run the following commands, using the path to your own configuration. The first command prints the redacted effective settings.
 
 ~~~sh title="Terminal"
 ./server/target/release/memoswishd --config ./memoswishd.toml config
@@ -42,15 +42,15 @@ From the repository root, run the following with the path to your configuration.
 </div>
 
 :::note
-For settings with overrides, a CLI flag wins over the environment, which wins over TOML and then built-in defaults. Restart the daemon after changing the configuration.
+For settings that have overrides, a CLI flag wins over the environment, which wins over TOML and then the built-in defaults. Restart the daemon after you change the configuration.
 :::
 
 The [example TOML](https://github.com/getio0909/memoswish/blob/main/server/config/memoswishd.example.toml) also covers storage, MCP hosts, identity providers and speech adapters.
 
 ## Existing installations
 
-Use documented `MEMOSWISH_*` names for operator settings. Remove `LEARNTOK_*` entries from units, environment files and launcher scripts. An old name is rejected even if its value is empty or its replacement is set. Inspect the effective configuration with the installed binary before restarting.
+Use the documented `MEMOSWISH_*` names for operator settings. Remove any `LEARNTOK_*` entries from units, environment files and launcher scripts. An old name is rejected even if its value is empty or its replacement is set. Before restarting, inspect the effective configuration with the installed binary.
 
-The default SQLite file is still `learntok.db`. Keep `jwt_secret` and the existing data and asset directories to preserve authentication and stored content. The Bearer challenge uses realm `learntok`. The compatibility header `x-learntok-client-ip` and metrics `learntok_build_info`, `learntok_http_requests_total` and `learntok_tts_engines_registered` keep their wire names. Existing device storage keys stay stable within the same app sandbox.
+The default SQLite file is still `learntok.db`. To preserve authentication and stored content, keep `jwt_secret` and the existing data and asset directories. The Bearer challenge uses realm `learntok`. The compatibility header `x-learntok-client-ip` and the metrics `learntok_build_info`, `learntok_http_requests_total` and `learntok_tts_engines_registered` keep their wire names. Existing device storage keys stay stable within the same app sandbox.
 
 See [Upgrading](../upgrading/) before replacing a binary.

@@ -5,18 +5,18 @@ description: "Public server release candidate and staged 1.0.0 preview."
 
 ## 1.0.0 preview · qualification pending
 
-The staged versions are server `1.0.0`, app `1.0.0+2` (Android `versionName 1.0.0`, `versionCode 2`) and HTTP JSON protocol `2.22.0`. The community app connects to a self-hosted server. The public download remains the server RC. The signed community APK is not publicly downloadable yet.
+The staged versions are server `1.0.0`, app `1.0.0+2` (Android `versionName 1.0.0`, `versionCode 2`) and HTTP JSON protocol `2.22.0`. The community app connects to a self-hosted server. The public download is still the server RC. The signed community APK is not yet available for public download.
 
-- **Tier 1, qualification pending.** Linux x86_64 tarball on a single instance with SQLite or PostgreSQL and local assets, and the signed Android community APK.
-- **Tier 2, best effort, outside E4 qualification.** Linux aarch64 tarball and both GHCR platforms, `linux/amd64` and `linux/arm64`. Deployment and recovery materials follow their parent artifact.
+- **Tier 1, qualification pending.** The Linux x86_64 tarball, running as a single instance with SQLite or PostgreSQL and local assets, and the signed Android community APK.
+- **Tier 2, best effort, outside E4 qualification.** The Linux aarch64 tarball and both GHCR platforms, `linux/amd64` and `linux/arm64`. Deployment and recovery materials follow their parent artifact.
 
-For the planned RC → 1.0.0 upgrade, stop writers and take a cold backup with the RC tools. Retain the original secrets and binary. Once the final artifacts are public, rehearse the upgrade on an isolated restore of your backend. [Upgrade procedure](../docs/upgrading/) · [Android updates](../docs/android/)
+For the planned RC → 1.0.0 upgrade, stop all writers and take a cold backup with the RC tools. Keep the original secrets and binary. Once the final artifacts are public, rehearse the upgrade on an isolated restore of your backend. [Upgrade procedure](../docs/upgrading/) · [Android updates](../docs/android/)
 
 ### Known limits
 
-Anki import supports a subset of legacy formats, templates and media. Speech batches can partially succeed. Drafts on different devices do not merge automatically. Account exports are assembled in memory and offer no consistent snapshot across SQL and media. PostgreSQL restore publishes SQL and files in separate steps.
+Anki import supports only a subset of legacy formats, templates and media. Speech batches can partially succeed. Drafts on different devices do not merge automatically. Account exports are assembled in memory and do not give a consistent snapshot across SQL and media. PostgreSQL restore publishes SQL and files in separate steps.
 
-The preview covers self-hosting. Hosted service, payments, app stores, iOS and desktop releases, macOS/Windows server packages, S3/Redis/HA, specific identity providers and physical audio behavior are outside its scope.
+The preview covers self-hosting only. Hosted service, payments, app stores, iOS and desktop releases, macOS/Windows server packages, S3/Redis/HA, specific identity providers and physical audio behavior are outside its scope.
 
 ## 1.0.0-rc.1 (2026-11-28)
 

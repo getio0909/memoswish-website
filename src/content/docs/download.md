@@ -1,6 +1,6 @@
 ---
 title: "Download"
-description: "Get the public server RC and verify its files and container image."
+description: "Get the public server RC, then verify its files and container image."
 ---
 
 The public download is [Memoswish Server v1.0.0-rc.1](https://github.com/getio0909/memoswish-server/releases/tag/v1.0.0-rc.1). [1.0.0 is a staged preview](../changelog/) pending qualification. There is no public Android APK yet.
@@ -9,20 +9,20 @@ The public download is [Memoswish Server v1.0.0-rc.1](https://github.com/getio09
 
 | Artifact | Availability and intended 1.0.0 support |
 | --- | --- |
-| [Linux x86_64 tarball](https://github.com/getio0909/memoswish-server/releases/download/v1.0.0-rc.1/memoswishd-1.0.0-rc.1-x86_64-unknown-linux-gnu.tar.gz) | Server RC available. Tier 1, qualification pending. Documented minimum for x86_64 is glibc 2.36 (Debian 12 Bookworm). |
+| [Linux x86_64 tarball](https://github.com/getio0909/memoswish-server/releases/download/v1.0.0-rc.1/memoswishd-1.0.0-rc.1-x86_64-unknown-linux-gnu.tar.gz) | Server RC available. Tier 1, qualification pending. The documented minimum for x86_64 is glibc 2.36 (Debian 12 Bookworm). |
 | [Linux aarch64 tarball](https://github.com/getio0909/memoswish-server/releases/download/v1.0.0-rc.1/memoswishd-1.0.0-rc.1-aarch64-unknown-linux-gnu.tar.gz) | Server RC available. Tier 2, best effort, outside E4 qualification. |
 | GHCR `linux/amd64` and `linux/arm64` | Both RC images are Tier 2, best effort, outside E4 qualification. |
-| [Signed Android community APK](../docs/android/) | Tier 1, qualification pending. Build the community client from source for now. |
+| [Signed Android community APK](../docs/android/) | Tier 1, qualification pending. For now, build the community client from source. |
 
 </div>
 
 Matching deployment and recovery materials follow the tier of their server artifact.
 
-The RC also includes the [CycloneDX SBOM](https://github.com/getio0909/memoswish-server/releases/download/v1.0.0-rc.1/memoswishd-1.0.0-rc.1.cdx.json), [checksum manifest](https://github.com/getio0909/memoswish-server/releases/download/v1.0.0-rc.1/SHA256SUMS) and [Sigstore bundle](https://github.com/getio0909/memoswish-server/releases/download/v1.0.0-rc.1/memoswishd-1.0.0-rc.1.sigstore.json).
+The RC also includes the [CycloneDX SBOM](https://github.com/getio0909/memoswish-server/releases/download/v1.0.0-rc.1/memoswishd-1.0.0-rc.1.cdx.json), the [checksum manifest](https://github.com/getio0909/memoswish-server/releases/download/v1.0.0-rc.1/SHA256SUMS) and the [Sigstore bundle](https://github.com/getio0909/memoswish-server/releases/download/v1.0.0-rc.1/memoswishd-1.0.0-rc.1.sigstore.json).
 
 ## Verify the Linux download
 
-Start in an empty directory. The release assets can be downloaded anonymously. Fetch both archives and the CycloneDX SBOM so that every entry in the server checksum manifest can be checked. Keep future app downloads in a separate directory because both repositories use the filename `SHA256SUMS`.
+Start in an empty directory. The release assets can be downloaded anonymously. Fetch both archives and the CycloneDX SBOM so you can check every entry in the server checksum manifest. Keep any future app downloads in a separate directory, because both repositories use the filename `SHA256SUMS`.
 
 ~~~sh title="Terminal"
 mkdir server-rc && cd server-rc
@@ -54,14 +54,14 @@ Continue with [Install the server](../docs/install-server/) or the [loopback qui
 
 ## Verify the container image by digest
 
-Use the same `verify` function above. GitHub CLI expects registry credentials for OCI verification. Authenticate your container client to `ghcr.io` with package read access separately from GitHub CLI login. The digest identifies the RC multi-platform index.
+Use the same `verify` function as above. GitHub CLI expects registry credentials for OCI verification, so authenticate your container client to `ghcr.io` with package read access, separately from the GitHub CLI login. The digest identifies the RC multi-platform index.
 
 ~~~sh title="Terminal"
 image=ghcr.io/getio0909/memoswish-server@sha256:d4f082f6feb2e341dafbc9f3622066d0eafe7bf2a94b61ffa363583ca53e53f7
 verify "oci://$image" --bundle-from-oci && docker pull "$image"
 ~~~
 
-See the [Compose guide](../docs/compose/) for the Tier 2 deployment recipe. After 1.0.0 promotion, use a fresh directory and the final server inventory. Set `version=1.0.0`, `ref=refs/tags/v1.0.0` and `commit` to the published **server** commit before reusing `verify`. Check the final manifest with its own bundle, run `sha256sum -c SHA256SUMS` over every listed file, and verify the selected artifact directly where attested. Use the final OCI index digest and check the listed child digest for your platform.
+See the [Compose guide](../docs/compose/) for the Tier 2 deployment recipe. After 1.0.0 promotion, use a fresh directory and the final server inventory. Before reusing `verify`, set `version=1.0.0`, `ref=refs/tags/v1.0.0` and `commit` to the published **server** commit. Check the final manifest with its own bundle, run `sha256sum -c SHA256SUMS` over every listed file, and verify the selected artifact directly where attested. Use the final OCI index digest and check the listed child digest for your platform.
 
 ## Android and source builds
 

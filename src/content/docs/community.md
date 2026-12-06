@@ -1,18 +1,18 @@
 ---
 title: "Community"
-description: "Contribute to Memoswish or report an issue with the project or website."
+description: "Contribute to Memoswish or report an issue with the project or this website."
 ---
 
 ## Contribute
 
-The [full Memoswish repository](https://github.com/getio0909/memoswish) contains the server, the community and commercial editions of the Flutter app, and the user docs. The [server mirror](https://github.com/getio0909/memoswish-server) and [app mirror](https://github.com/getio0909/memoswish-app) are read-only mirrors synced from the main repository; open ordinary product issues and pull requests in the main repository.
+The [full Memoswish repository](https://github.com/getio0909/memoswish) contains the server, the community and commercial editions of the Flutter app, and the user docs. The [server mirror](https://github.com/getio0909/memoswish-server) and [app mirror](https://github.com/getio0909/memoswish-app) are read-only mirrors synced from the main repository. Open ordinary product issues and pull requests in the main repository.
 
-Follow the [project contributing guide](https://github.com/getio0909/memoswish/blob/main/CONTRIBUTING.md) and [code of conduct](https://github.com/getio0909/memoswish/blob/main/CODE_OF_CONDUCT.md). For changes to website text, translations or navigation, see the [website contributing guide](https://github.com/getio0909/memoswish-website/blob/main/CONTRIBUTING.md).
+Please follow the [project contributing guide](https://github.com/getio0909/memoswish/blob/main/CONTRIBUTING.md) and the [code of conduct](https://github.com/getio0909/memoswish/blob/main/CODE_OF_CONDUCT.md). For changes to website text, translations or navigation, see the [website contributing guide](https://github.com/getio0909/memoswish-website/blob/main/CONTRIBUTING.md).
 
 ## Report an issue
 
-- Use [project issues](https://github.com/getio0909/memoswish/issues) for the server, app and project docs. Include the version and steps to reproduce the problem.
-- Use [website issues](https://github.com/getio0909/memoswish-website/issues) for problems with this site. Include the affected page URL.
+- Use [project issues](https://github.com/getio0909/memoswish/issues) for the server, app and project docs. Include the version and the steps to reproduce the problem.
+- Use [website issues](https://github.com/getio0909/memoswish-website/issues) for problems with this site. Include the URL of the affected page.
 
 ## Report a vulnerability privately
 

@@ -1,19 +1,19 @@
 ---
 title: "Privacy and data"
-description: "Understand which data belongs to a learner, a workspace or the installation operator."
+description: "Learn which data belongs to a learner, a workspace or the installation operator."
 ---
 
 ## What the server stores
 
-A self-hosted instance keeps cards, media, accounts and learning events under the operator's control. Feedback can include dwell time, playback, flips and starring. The server uses it to update review scheduling. The app can retain cached feed content and pending feedback; offline availability depends on what was fetched earlier.
+A self-hosted instance keeps cards, media, accounts and learning events under the operator's control. Feedback can include dwell time, playback, flips and starring, and the server uses it to update review scheduling. The app can retain cached feed content and pending feedback. Offline availability depends on what was fetched earlier.
 
 ## External providers
 
-The built-in explanation engine works locally. For generated explanations the adapter accepts the official OpenAI HTTPS endpoint or a compatible service on loopback. When an operator configures external AI or speech, the relevant purpose consent gates external processing. Learners can withdraw that consent. Check the instance's privacy policy for its providers and retention practices.
+The built-in explanation engine works locally. For generated explanations, the adapter accepts the official OpenAI HTTPS endpoint or a compatible service on loopback. When an operator configures external AI or speech, the relevant purpose consent gates external processing. Learners can withdraw that consent. Check the instance's privacy policy for its providers and retention practices.
 
 ## Change an optional purpose
 
-Open **Settings → Privacy and data use**. Turn off the switch for the purpose you want to withdraw and wait for server confirmation. External AI, speech and diagnostics have separate choices. Diagnostic reports are optional. A confirmed withdrawal blocks new transfers for that purpose. A request already sent to a provider cannot be recalled. The server checks consent again before publishing a result, and may retain billing and cleanup records.
+Open **Settings → Privacy and data use**. Turn off the switch for the purpose you want to withdraw, then wait for server confirmation. External AI, speech and diagnostics have separate choices, and diagnostic reports are optional. A confirmed withdrawal blocks new transfers for that purpose. A request already sent to a provider cannot be recalled. The server checks consent again before publishing a result, and it may retain billing and cleanup records.
 
 ## Export or delete data
 
@@ -23,7 +23,7 @@ In **Settings → Manage account**, choose the action that matches the data you 
 - **Leave workspace** removes your membership and personal learning data there. An owner can **Delete workspace** to remove its shared materials for everyone. **Close account** covers your personal data across workspaces on this server. Review the affected workspaces and confirm the specific action.
 - When an erasure is accepted, check its status. Asset removal and provider cleanup can still be pending. Older backups follow the operator’s retention schedule.
 
-Account and workspace exports are built in memory and have no single snapshot across SQL and media. For disaster recovery use a [cold backup](../backup/). Operators should publish their actual providers and retention periods using the [notice template](https://github.com/getio0909/memoswish/blob/main/docs/privacy/privacy-policy-template.md) and [retention policy](https://github.com/getio0909/memoswish/blob/main/docs/privacy/retention-policy.md). Replay deletion and withdrawal records before reopening a [restored installation](https://github.com/getio0909/memoswish/blob/main/docs/privacy/recovery-runbook.md).
+Account and workspace exports are built in memory and have no single snapshot across SQL and media. For disaster recovery, use a [cold backup](../backup/). Operators should publish their actual providers and retention periods using the [notice template](https://github.com/getio0909/memoswish/blob/main/docs/privacy/privacy-policy-template.md) and [retention policy](https://github.com/getio0909/memoswish/blob/main/docs/privacy/retention-policy.md). Replay deletion and withdrawal records before reopening a [restored installation](https://github.com/getio0909/memoswish/blob/main/docs/privacy/recovery-runbook.md).
 
 This documentation site serves static pages and local search assets. It uses no analytics.
 

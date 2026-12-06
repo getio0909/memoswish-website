@@ -5,7 +5,7 @@ description: "Run the server and review your first demo cards on a Linux desktop
 
 ## Start the server RC
 
-Follow the [download and verification steps](../../download/). In the `server-rc` directory, run the commands below for Linux x86_64 (Tier 1, qualification pending). For Linux aarch64 (Tier 2, best effort, outside E4 qualification), substitute the verified aarch64 filename.
+Follow the [download and verification steps](../../download/). In the `server-rc` directory, run the commands below for Linux x86_64 (Tier 1, qualification pending). For Linux aarch64 (Tier 2, best effort, outside E4 qualification), use the verified aarch64 filename instead.
 
 ~~~sh title="Terminal"
 mkdir server && tar -xzf memoswishd-1.0.0-rc.1-x86_64-unknown-linux-gnu.tar.gz -C server
@@ -13,7 +13,7 @@ cd server
 ./memoswishd --data-dir ./data serve
 ~~~
 
-An empty `./data` gets a SQLite database and demo decks. Leave the server running. In another terminal, check for JSON and then `ok`.
+Starting with an empty `./data` creates a SQLite database and demo decks. Leave the server running. In another terminal, run the commands below. The first should return JSON and the second should return `ok`.
 
 ~~~sh title="Terminal"
 curl --fail http://127.0.0.1:8787/v1/server-info
@@ -33,7 +33,7 @@ flutter pub get
 flutter run -d linux
 ~~~
 
-Choose the self-hosted connection and enter `http://127.0.0.1:8787`. Open a deck, swipe to the next card and tap to flip. For a phone, follow the [Android build](../android/) and [connection guide](../connect/).
+Choose the self-hosted connection and enter `http://127.0.0.1:8787`. Open a deck, swipe to the next card and tap to flip it. To use a phone, follow the [Android build](../android/) and [connection guide](../connect/).
 
 :::note
 Single-user mode treats an unauthenticated caller as the local owner. Keep this server on loopback. Use the [HTTPS setup](../https/) before offering access to other people.
