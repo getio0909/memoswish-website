@@ -3,27 +3,31 @@ title: "快速开始"
 description: "在 Linux 桌面上启动服务端，用演示卡组完成第一次复习。"
 ---
 
-## 启动服务端
+## 启动服务端 RC
 
-准备稳定版 Rust、C/C++ 工具链、CMake、Git 和 GNU Make。在终端执行下列命令，保持该窗口运行。默认配置会创建 SQLite 数据库；首次启动时如果没有卡组，就写入演示内容。
+先按[下载页](../../download/)取得并校验文件。在 `server-rc` 目录中执行下列命令，示例为 Linux x86_64（Tier 1，资格待验）。Linux aarch64（Tier 2，尽力支持，不在 E4 资格验证范围内）请换成已校验的 aarch64 文件名。
 
 ~~~sh title="Terminal"
-git clone https://github.com/getio0909/memoswish.git
-cd memoswish
-make run-server
+mkdir server && tar -xzf memoswishd-1.0.0-rc.1-x86_64-unknown-linux-gnu.tar.gz -C server
+cd server
+./memoswishd --data-dir ./data serve
 ~~~
 
-另开一个终端，确认 API 返回 JSON。
+空的 `./data` 目录会写入 SQLite 数据库和演示卡组。保持服务端运行，另开终端确认依次返回 JSON 和 `ok`。
 
 ~~~sh title="Terminal"
 curl --fail http://127.0.0.1:8787/v1/server-info
+curl --fail http://127.0.0.1:8787/readyz
 ~~~
+
+容器安装见 [Compose](../compose/)。从 Rust 源码构建或配置 systemd 服务请参阅[安装服务端](../install-server/)。
 
 ## 打开信息流
 
-安装 Flutter、Linux 桌面构建工具和 libsecret 开发头文件。在图形会话中打开终端，进入之前存放源码仓库的目录。
+安装 Flutter、Linux 桌面构建工具和 libsecret 开发头文件。在图形会话中打开终端，进入准备存放客户端源码的目录。
 
 ~~~sh title="Terminal"
+git clone https://github.com/getio0909/memoswish.git
 cd memoswish/apps/mobile
 flutter pub get
 flutter run -d linux

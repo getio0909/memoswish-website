@@ -46,3 +46,11 @@ For settings with overrides, a CLI flag wins over the environment, which wins ov
 :::
 
 The [example TOML](https://github.com/getio0909/memoswish/blob/main/server/config/memoswishd.example.toml) also covers storage, MCP hosts, identity providers and speech adapters.
+
+## Existing installations
+
+Use documented `MEMOSWISH_*` names for operator settings. Remove `LEARNTOK_*` entries from units, environment files and launcher scripts. An old name is rejected even if its value is empty or its replacement is set. Inspect the effective configuration with the installed binary before restarting.
+
+The default SQLite file is still `learntok.db`. Keep `jwt_secret` and the existing data and asset directories to preserve authentication and stored content. The Bearer challenge uses realm `learntok`. The compatibility header `x-learntok-client-ip` and metrics `learntok_build_info`, `learntok_http_requests_total` and `learntok_tts_engines_registered` keep their wire names. Existing device storage keys stay stable within the same app sandbox.
+
+See [Upgrading](../upgrading/) before replacing a binary.

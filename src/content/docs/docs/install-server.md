@@ -3,13 +3,24 @@ title: "Install the server"
 description: "Run a prebuilt memoswishd or build it from source, and set a persistent data directory."
 ---
 
-## Run a prebuilt binary
+## Run the public server RC
 
-Download and verify the Linux tarball for your architecture from the [download page](../../download/). After extracting it, run the following command from the directory containing `memoswishd`.
+Follow [Download](../../download/) to verify the RC. From the resulting `server-rc` directory, extract the verified archive into a new installation directory. The files are at the root of the tarball. This example uses the x86_64 archive (Tier 1, qualification pending). On aarch64 use the aarch64 archive (Tier 2, best effort, outside E4 qualification).
 
 ~~~sh title="Terminal"
+mkdir server && tar -xzf memoswishd-1.0.0-rc.1-x86_64-unknown-linux-gnu.tar.gz -C server
+cd server
 ./memoswishd --data-dir ./data serve
 ~~~
+
+Leave the daemon running and check from a second terminal. Expect server information in JSON and `ok` for readiness once initialization finishes. The demo API listens on loopback. Single-user mode gives callers local owner access. For accounts, start a separate installation with [loopback bootstrap and HTTPS](../https/).
+
+~~~sh title="Terminal"
+curl --fail http://127.0.0.1:8787/v1/server-info
+curl --fail http://127.0.0.1:8787/readyz
+~~~
+
+Keep the working directory stable. `./data` holds `learntok.db`, the original keys and local media. For systemd, use absolute paths and give the service account read/write access. The archive includes the daemon, README, license and notices. The matching [RC source directory](https://github.com/getio0909/memoswish-server/tree/72e52241fe79c90a2c74d5d2ee88fb2a6eea5c7c/deploy/single-instance) supplies the `memoswish-self-host@.service` user unit and the local, bootstrap and public TOML templates. [Recovery scripts](../backup/) also come from the tagged source.
 
 ## Build from source
 
@@ -23,13 +34,3 @@ cargo build --locked --release --manifest-path server/Cargo.toml -p memoswishd
 ~~~
 
 The [server mirror](https://github.com/getio0909/memoswish-server) uses the same paths. If you clone it, run the build and start commands from the `memoswish-server` root.
-
-## Verify and keep the data
-
-~~~sh title="Terminal"
-curl --fail http://127.0.0.1:8787/v1/server-info
-~~~
-
-The relative data path is resolved from the working directory. For a service, use an absolute path owned by the service account. Preserve the entire directory across restarts. The default installation keeps `learntok.db` and local assets there.
-
-For systemd, see the [single-instance templates](https://github.com/getio0909/memoswish/tree/main/deploy/single-instance). Use the matching local or authenticated configuration and check the service account's read/write permissions before enabling startup.

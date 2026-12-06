@@ -9,7 +9,15 @@ description: "用卡组整理学习内容，再根据需要保留的媒体选择
 
 ## 导入 Anki 卡组
 
-从 Anki 导出 `.apkg`，勾选 **Support older Anki versions** 兼容选项。导入器读取旧版媒体映射和 `.anki2` 或 `.anki21` 集合，生成新卡组。音频省略或图片缺失会记入警告，开始复习前应查看结果。通过 MCP 上传时，解码后上限为 10 MiB。
+1. 在 Anki 中将卡组导出为 Anki Deck Package（`.apkg`），勾选 **Support older Anki versions（支持较旧的 Anki 版本）**。导入器支持旧版媒体映射和 `.anki2`、`.anki21` 集合。编码前的 APKG 原文件上限为 **10 MiB**，通过 MCP 上传时解码后的限制相同。
+2. 将文件编码成**单行** Base64，再包成 JSON。在 GNU/Linux 上，下列命令读取 `deck.apkg` 并生成可粘贴的文本。
+
+~~~sh title="Terminal"
+{ printf '{"apkg_base64":"'; base64 -w 0 deck.apkg; printf '"}\n'; } > import.json
+~~~
+
+3. 打开**我的内容 → 导入内容包**，粘贴 `import.json` 中完整的 `{"apkg_base64":"…"}` 对象。先检查卡片可选**导入为草稿**；有发布权限且要立即用于学习时，可选**导入并发布**。
+4. 导入完成后，客户端会打开新卡组并显示第一页卡片。查看报告中音频省略或图片缺失的警告。若已导入但卡片未能加载，点**重试**重新读取页面。再次导入同一文件可能会生成另一个卡组。
 
 ## 在服务器间迁移
 

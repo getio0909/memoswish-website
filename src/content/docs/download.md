@@ -1,51 +1,68 @@
 ---
 title: "Download"
-description: "Download the first Memoswish Server pre-release or build the server and app from source."
+description: "Get the public server RC and verify its files and container image."
 ---
 
-## Memoswish Server 1.0.0-rc.1
+The public download is [Memoswish Server v1.0.0-rc.1](https://github.com/getio0909/memoswish-server/releases/tag/v1.0.0-rc.1). [1.0.0 is a staged preview](../changelog/) pending qualification. There is no public Android APK yet.
 
-[The first public pre-release](https://github.com/getio0909/memoswish-server/releases/tag/v1.0.0-rc.1) was published on 2026-11-28, ahead of the final 1.0 release. The [server mirror](https://github.com/getio0909/memoswish-server) publishes the release files and container image.
+<div class="doc-table" tabindex="0" role="region" aria-label="Download options and support tiers">
 
-### Linux tarballs
+| Artifact | Availability and intended 1.0.0 support |
+| --- | --- |
+| [Linux x86_64 tarball](https://github.com/getio0909/memoswish-server/releases/download/v1.0.0-rc.1/memoswishd-1.0.0-rc.1-x86_64-unknown-linux-gnu.tar.gz) | Server RC available. Tier 1, qualification pending. Documented minimum for x86_64 is glibc 2.36 (Debian 12 Bookworm). |
+| [Linux aarch64 tarball](https://github.com/getio0909/memoswish-server/releases/download/v1.0.0-rc.1/memoswishd-1.0.0-rc.1-aarch64-unknown-linux-gnu.tar.gz) | Server RC available. Tier 2, best effort, outside E4 qualification. |
+| GHCR `linux/amd64` and `linux/arm64` | Both RC images are Tier 2, best effort, outside E4 qualification. |
+| [Signed Android community APK](../docs/android/) | Tier 1, qualification pending. Build the community client from source for now. |
 
-The `memoswishd` binaries are built on Debian 12 and need glibc 2.34 or later, so they run on Debian 12, Ubuntu 22.04 LTS, RHEL 9 and newer.
+</div>
 
-- [Linux x86_64 tarball](https://github.com/getio0909/memoswish-server/releases/download/v1.0.0-rc.1/memoswishd-1.0.0-rc.1-x86_64-unknown-linux-gnu.tar.gz)
-- [Linux aarch64 tarball](https://github.com/getio0909/memoswish-server/releases/download/v1.0.0-rc.1/memoswishd-1.0.0-rc.1-aarch64-unknown-linux-gnu.tar.gz)
-- [CycloneDX SBOM](https://github.com/getio0909/memoswish-server/releases/download/v1.0.0-rc.1/memoswishd-1.0.0-rc.1.cdx.json)
-- [SHA256SUMS](https://github.com/getio0909/memoswish-server/releases/download/v1.0.0-rc.1/SHA256SUMS) and its [Sigstore bundle](https://github.com/getio0909/memoswish-server/releases/download/v1.0.0-rc.1/memoswishd-1.0.0-rc.1.sigstore.json)
+Matching deployment and recovery materials follow the tier of their server artifact.
 
-Save both tarballs, the SBOM and `SHA256SUMS` in the same directory. Verify the checksum file with GitHub CLI, then check the downloads before extracting the tarball for your architecture.
+The RC also includes the [CycloneDX SBOM](https://github.com/getio0909/memoswish-server/releases/download/v1.0.0-rc.1/memoswishd-1.0.0-rc.1.cdx.json), [checksum manifest](https://github.com/getio0909/memoswish-server/releases/download/v1.0.0-rc.1/SHA256SUMS) and [Sigstore bundle](https://github.com/getio0909/memoswish-server/releases/download/v1.0.0-rc.1/memoswishd-1.0.0-rc.1.sigstore.json).
 
-~~~sh title="Terminal"
-gh attestation verify SHA256SUMS --repo getio0909/memoswish-server
-sha256sum -c SHA256SUMS
-~~~
+## Verify the Linux download
 
-See [Install the server](../docs/install-server/) to run the extracted binary.
-
-### Container image
-
-The image supports `linux/amd64` and `linux/arm64` and has SLSA provenance and SBOM attestations. To verify and pull the version tag, run the following commands.
+Start in an empty directory. The release assets can be downloaded anonymously. Fetch both archives and the CycloneDX SBOM so that every entry in the server checksum manifest can be checked. Keep future app downloads in a separate directory because both repositories use the filename `SHA256SUMS`.
 
 ~~~sh title="Terminal"
-gh attestation verify oci://ghcr.io/getio0909/memoswish-server:1.0.0-rc.1 --repo getio0909/memoswish-server
-docker pull ghcr.io/getio0909/memoswish-server:1.0.0-rc.1
+mkdir server-rc && cd server-rc
+version=1.0.0-rc.1
+base=https://github.com/getio0909/memoswish-server/releases/download/v$version
+for file in SHA256SUMS "memoswishd-$version.sigstore.json" "memoswishd-$version.cdx.json" \
+  "memoswishd-$version-x86_64-unknown-linux-gnu.tar.gz" "memoswishd-$version-aarch64-unknown-linux-gnu.tar.gz"; do
+  curl -q -fLsS --retry 2 -O "$base/$file" || exit 1
+done
 ~~~
 
-Use the digest from the release notes to verify and pull the exact published image.
+In the same shell, use a recent GitHub CLI with attestation support. Sign in with `gh auth login` for GitHub API access. The bundle authenticates the manifest against the release workflow, tag and immutable commit of the public server repository. Continue only if verification succeeds and every checksum reads `OK`. The final command also verifies the x86_64 archive directly; substitute the aarch64 filename if needed.
 
 ~~~sh title="Terminal"
-gh attestation verify oci://ghcr.io/getio0909/memoswish-server@sha256:d4f082f6feb2e341dafbc9f3622066d0eafe7bf2a94b61ffa363583ca53e53f7 --repo getio0909/memoswish-server --bundle-from-oci
-docker pull ghcr.io/getio0909/memoswish-server@sha256:d4f082f6feb2e341dafbc9f3622066d0eafe7bf2a94b61ffa363583ca53e53f7
+repo=getio0909/memoswish-server
+ref=refs/tags/v1.0.0-rc.1
+commit=72e52241fe79c90a2c74d5d2ee88fb2a6eea5c7c
+verify() {
+  gh attestation verify "$@" --repo "$repo" \
+    --cert-identity "https://github.com/$repo/.github/workflows/release.yml@$ref" \
+    --source-ref "$ref" --source-digest "$commit"
+}
+verify SHA256SUMS --bundle "memoswishd-$version.sigstore.json" &&
+  sha256sum -c SHA256SUMS &&
+  verify "memoswishd-$version-x86_64-unknown-linux-gnu.tar.gz" --bundle "memoswishd-$version.sigstore.json"
 ~~~
 
-## Build from source
+Continue with [Install the server](../docs/install-server/) or the [loopback quick start](../docs/quick-start/).
 
-The [full repository](https://github.com/getio0909/memoswish) contains the server, both Flutter app editions and the user docs. If you need only one component, use the server mirror or [app mirror](https://github.com/getio0909/memoswish-app); both are read-only mirrors synced from the main repository.
+## Verify the container image by digest
 
-App packages are unavailable while signing is pending. For now, build the app from source.
+Use the same `verify` function above. GitHub CLI expects registry credentials for OCI verification. Authenticate your container client to `ghcr.io` with package read access separately from GitHub CLI login. The digest identifies the RC multi-platform index.
 
-- [Build the server](../docs/install-server/#build-from-source) with Rust and Cargo.
-- [Build the Android app](../docs/android/) or [run the app on a Linux desktop](../docs/quick-start/#open-the-feed) with Flutter.
+~~~sh title="Terminal"
+image=ghcr.io/getio0909/memoswish-server@sha256:d4f082f6feb2e341dafbc9f3622066d0eafe7bf2a94b61ffa363583ca53e53f7
+verify "oci://$image" --bundle-from-oci && docker pull "$image"
+~~~
+
+See the [Compose guide](../docs/compose/) for the Tier 2 deployment recipe. After 1.0.0 promotion, use a fresh directory and the final server inventory. Set `version=1.0.0`, `ref=refs/tags/v1.0.0` and `commit` to the published **server** commit before reusing `verify`. Check the final manifest with its own bundle, run `sha256sum -c SHA256SUMS` over every listed file, and verify the selected artifact directly where attested. Use the final OCI index digest and check the listed child digest for your platform.
+
+## Android and source builds
+
+The planned signed APK will be distributed through [App Releases](https://github.com/getio0909/memoswish-app/releases). After promotion, check its provenance, package identity and signer certificate SHA-256 `02d225adfd0e613904aa73a0838c281b535e87e288c7aa31575fc76a6c5a331b` before sideloading. See [Android installation and verification](../docs/android/) for the commands and the current debug build option. The [full source](https://github.com/getio0909/memoswish) also supports [building the server](../docs/install-server/#build-from-source) and [running a Linux development client](../docs/quick-start/#open-the-feed).

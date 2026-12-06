@@ -5,7 +5,7 @@ description: "参与忆刷项目，或报告项目和网站的问题。"
 
 ## 参与贡献
 
-[忆刷完整仓库](https://github.com/getio0909/memoswish)包含服务端、Flutter 客户端的社区版和商业版，以及用户文档。[服务端镜像仓库](https://github.com/getio0909/memoswish-server)和[客户端镜像仓库](https://github.com/getio0909/memoswish-app)是从主仓库同步的只读镜像；产品相关的 Issue 和 Pull Request 请一律提交到主仓库。
+[忆刷完整仓库](https://github.com/getio0909/memoswish)包含服务端、Flutter 客户端的社区版和商业版，以及用户文档。[服务端镜像仓库](https://github.com/getio0909/memoswish-server)和[客户端镜像仓库](https://github.com/getio0909/memoswish-app)是从主仓库同步的只读镜像；普通产品问题及 Pull Request 请提交到主仓库。
 
 参与项目开发请参阅[项目贡献指南](https://github.com/getio0909/memoswish/blob/main/CONTRIBUTING.md)和[社区行为准则](https://github.com/getio0909/memoswish/blob/main/CODE_OF_CONDUCT.md)。修改网站文字、翻译或导航请参阅[网站贡献指南](https://github.com/getio0909/memoswish-website/blob/main/CONTRIBUTING.md)。
 
@@ -16,6 +16,13 @@ description: "参与忆刷项目，或报告项目和网站的问题。"
 
 ## 私下报告安全问题
 
-在受影响仓库的 Security 页面选择 **Report a vulnerability**，通过 GitHub 私密漏洞报告说明影响和受影响版本。请勿在公开 Issue 中披露漏洞细节或凭据。
+请通过受影响仓库的私密表单提交漏洞，注明受影响版本或提交及影响范围。请勿在公开 Issue 中披露漏洞细节或凭据。
 
-[项目安全报告](https://github.com/getio0909/memoswish/security/advisories/new) · [网站安全报告](https://github.com/getio0909/memoswish-website/security/advisories/new)
+| 仓库 | 私密报告 | 安全政策 |
+| --- | --- | --- |
+| memoswish | [私下报告](https://github.com/getio0909/memoswish/security/advisories/new) | [SECURITY.md](https://github.com/getio0909/memoswish/blob/main/SECURITY.md) |
+| memoswish-server | [私下报告](https://github.com/getio0909/memoswish-server/security/advisories/new) | [SECURITY.md](https://github.com/getio0909/memoswish-server/blob/main/SECURITY.md) |
+| memoswish-app | [私下报告](https://github.com/getio0909/memoswish-app/security/advisories/new) | [SECURITY.md](https://github.com/getio0909/memoswish-app/blob/main/SECURITY.md) |
+| memoswish-website | [私下报告](https://github.com/getio0909/memoswish-website/security/advisories/new) | [SECURITY.md](https://github.com/getio0909/memoswish-website/blob/main/SECURITY.md) |
+
+由公开项目账号 `getio0909` 尽力处理报告。当前公开服务端版本为 v1.0.0-rc.1。1.0.0 通过资格验证后，维护对象为最新 1.0.x 版本，不承诺响应时限或固定维护期限。

@@ -1,34 +1,61 @@
 ---
 title: "Backup and restore"
-description: "Take a cold backup of a single installation and rehearse restoring it into an isolated directory."
+description: "Take a cold backup of SQLite or PostgreSQL and restore the whole installation in isolation."
 ---
 
-## Stop writes and capture the installation
+## Get the tools for the installed binary
 
-These scripts cover Linux, local assets and either the default SQLite file or a dedicated PostgreSQL database. Use the original binary, matching scripts and migrations, Node, flock and GNU mv. SQLite needs sqlite3 with VACUUM INTO support. Stop every writer, including stdio and external database or asset writers. Use the same configuration, working directory and service environment as the daemon.
-
-Substitute your installed paths. The backup parent must exist, outside the data tree; the destination must be new.
+For v1.0.0-rc.1, keep the original verified binary and the [server source at the RC commit](https://github.com/getio0909/memoswish-server/tree/72e52241fe79c90a2c74d5d2ee88fb2a6eea5c7c). The binary tarball omits the recovery tools. Clone the tag below or reuse the `source` checkout from [HTTPS setup](../https/). Run the remaining commands from that checkout. Keep `scripts/backup-embedded`, `scripts/restore-embedded`, their shared `scripts/backup-embedded.mjs` and environment helpers, and the full `server/crates/memoswish-storage/migrations/` tree together.
 
 ~~~sh title="Terminal"
-umask 077
-scripts/backup-embedded /srv/memoswish/data /secure/backups/study-before-upgrade \
-  --memoswishd /opt/memoswish/memoswishd --config /etc/memoswish/memoswishd.toml
-(cd /secure/backups/study-before-upgrade && sha256sum --check --strict SHA256SUMS)
+git clone --depth 1 --branch v1.0.0-rc.1 https://github.com/getio0909/memoswish-server.git source
+cd source
+git rev-parse HEAD
 ~~~
 
-## Restore and verify
+Check for `72e52241fe79c90a2c74d5d2ee88fb2a6eea5c7c`. Use Node, util-linux flock and GNU mv on Linux. Stop every writer, including the daemon, stdio MCP, CLI jobs and external database or asset writers. Supply the same effective environment, configuration, keys and absolute data path used by the service. Substitute your paths below. Use a new snapshot directory in an existing private parent outside the data tree.
+
+## SQLite with local assets
+
+Install sqlite3 with `VACUUM INTO` support. Take the cold snapshot and check every checksum. Restore a trusted snapshot to a new directory on an isolated host.
 
 ~~~sh title="Terminal"
-scripts/restore-embedded /secure/backups/study-before-upgrade /srv/study-restored \
+scripts/backup-embedded /srv/memoswish/data /secure/backups/study-sqlite \
+  --memoswishd /opt/memoswish/memoswishd --config /etc/memoswish/memoswishd.toml
+(cd /secure/backups/study-sqlite && sha256sum --check --strict SHA256SUMS)
+~~~
+
+~~~sh title="Terminal"
+scripts/restore-embedded /secure/backups/study-sqlite /srv/study-restored \
   --memoswishd /opt/memoswish/memoswishd
 ~~~
 
-Restore to a new directory using the exact original binary. Before accepting traffic, check login, media and review history. Reconcile deletions, consent withdrawals and credential revocations since the snapshot against independent records.
-
-:::caution
-Snapshots include credentials and effective configuration. Store them encrypted, limit access, and only restore trusted backups. Keep the original binary and back up external voices, certificates and service configuration separately.
-:::
-
 ## PostgreSQL with local assets
 
-Supply `--database-url postgres:///memoswish` to the backup command. For restore, create a new empty database from template0 and pass its URL to the restore script. Use matching PostgreSQL major versions for clients, source and target, including pg_dump and pg_restore. Recreate roles and grants separately.
+For a dedicated PostgreSQL database, keep all writers stopped until the database dump, local files and keys have been captured together. Use `psql`, `pg_dump` and `pg_restore` of the same major as both servers. The examples use a local socket. Use peer authentication or a private `PGPASSFILE`. Recreate the required roles and grants on the isolated target.
+
+~~~sh title="Terminal"
+scripts/backup-embedded /srv/memoswish/data /secure/backups/study-pg \
+  --memoswishd /opt/memoswish/memoswishd --config /etc/memoswish/memoswishd.toml \
+  --database-url postgres:///memoswish
+(cd /secure/backups/study-pg && sha256sum --check --strict SHA256SUMS)
+~~~
+
+Create an empty target from `template0`. The restore helper rebinds the restored configuration to that database. If SQL succeeds but file publication fails, keep the partial target isolated and retry with a fresh database and directory.
+
+~~~sh title="Terminal"
+createdb --template=template0 memoswish_restore &&
+  scripts/restore-embedded /secure/backups/study-pg /srv/study-restored \
+  --memoswishd /opt/memoswish/memoswishd --database-url postgres:///memoswish_restore
+~~~
+
+## Validate before reopening
+
+Both restore commands write files and leave the daemon stopped. Keep snapshots encrypted and retain the original binary, original JWT/OIDC keys, service configuration, certificates and external voices separately. The restored effective configuration (`learntokd.toml`) contains secrets. Check the database target and asset paths before starting anything.
+
+Keep ingress and external transfers closed. Before serving restored content, replay independent post-snapshot deletion, withdrawal and revocation records per the [privacy recovery runbook](https://github.com/getio0909/memoswish/blob/main/docs/privacy/recovery-runbook.md). Use the original binary, the restored TOML and an explicit **new** data directory. On the isolated host, check `/readyz`, owner login, a known deck and its media and review history.
+
+~~~sh title="Terminal"
+/opt/memoswish/memoswishd --config /srv/study-restored/learntokd.toml \
+  --data-dir /srv/study-restored/data --bind 127.0.0.1:8787 serve
+~~~

@@ -3,27 +3,31 @@ title: "Quick start"
 description: "Run the server and review your first demo cards on a Linux desktop."
 ---
 
-## Start the server
+## Start the server RC
 
-Install stable Rust, a C/C++ toolchain, CMake, Git and GNU Make. Run this in a terminal and leave it open. On first startup the default configuration creates a local SQLite database and seeds demo content if there are no decks.
+Follow the [download and verification steps](../../download/). In the `server-rc` directory, run the commands below for Linux x86_64 (Tier 1, qualification pending). For Linux aarch64 (Tier 2, best effort, outside E4 qualification), substitute the verified aarch64 filename.
 
 ~~~sh title="Terminal"
-git clone https://github.com/getio0909/memoswish.git
-cd memoswish
-make run-server
+mkdir server && tar -xzf memoswishd-1.0.0-rc.1-x86_64-unknown-linux-gnu.tar.gz -C server
+cd server
+./memoswishd --data-dir ./data serve
 ~~~
 
-In a second terminal, check that the API responds with JSON.
+An empty `./data` gets a SQLite database and demo decks. Leave the server running. In another terminal, check for JSON and then `ok`.
 
 ~~~sh title="Terminal"
 curl --fail http://127.0.0.1:8787/v1/server-info
+curl --fail http://127.0.0.1:8787/readyz
 ~~~
+
+For a container installation, see [Compose](../compose/). For the Rust build or a systemd service, see [Install the server](../install-server/).
 
 ## Open the feed
 
-Install Flutter, the Linux desktop build tools and the libsecret development headers. In a graphical session, open a terminal in the directory where you cloned the repository.
+Install Flutter, the Linux desktop build tools and the libsecret development headers. In a graphical session, open a terminal in the directory where you want to keep the app source.
 
 ~~~sh title="Terminal"
+git clone https://github.com/getio0909/memoswish.git
 cd memoswish/apps/mobile
 flutter pub get
 flutter run -d linux

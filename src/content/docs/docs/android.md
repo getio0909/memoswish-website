@@ -1,7 +1,43 @@
 ---
 title: "Install on Android"
-description: "Build the community debug APK and install it on a development device."
+description: "Build the community app today and verify the signed APK once it is public."
 ---
+
+## Community APK availability
+
+The signed community APK is Tier 1, pending qualification. There is no public APK yet. For now, use the development build below with your own server. `MEMOSWISH_CLOUD_URL` applies only to the commercial reference build.
+
+## Verify the signed APK after promotion
+
+Once listed in [App Releases](https://github.com/getio0909/memoswish-app/releases), save the APK, its `SHA256SUMS` and Sigstore bundle together in a new `app-1.0.0` directory, separate from the server downloads. Open a shell there. Use the published inventory to confirm the filenames and set `APP_COMMIT` to the **app repository’s** immutable 40-character v1.0.0 commit. With an authenticated GitHub CLI, require both the manifest and APK to verify against the app workflow.
+
+~~~sh title="Terminal"
+repo=getio0909/memoswish-app
+ref=refs/tags/v1.0.0
+apk=memoswish-1.0.0-community.apk
+bundle=memoswish-1.0.0.sigstore.json
+verify_app() {
+  gh attestation verify "$1" --bundle "$bundle" --repo "$repo" \
+    --cert-identity "https://github.com/$repo/.github/workflows/release.yml@$ref" \
+    --source-ref "$ref" --source-digest "${APP_COMMIT:?Set APP_COMMIT to the published app commit}"
+}
+verify_app SHA256SUMS && sha256sum -c SHA256SUMS && verify_app "$apk"
+~~~
+
+With Android SDK Build Tools on your path, inspect the signed file before allowing installation.
+
+~~~sh title="Terminal"
+apksigner verify --verbose --print-certs "$apk"
+aapt2 dump badging "$apk"
+~~~
+
+Require one signer, a verified APK signature scheme v2 or newer, and signer certificate SHA-256 `02d225adfd0e613904aa73a0838c281b535e87e288c7aa31575fc76a6c5a331b`. In badging, check `com.memoswish.app`, `versionName='1.0.0'`, `versionCode='2'`, a native ABI matching the device and no `application-debuggable` flag. After all checks pass, authorize the USB device and sideload the verified file.
+
+~~~sh title="Terminal"
+adb install -r memoswish-1.0.0-community.apk
+~~~
+
+An in-place update needs the same package ID, the same signer and an increasing versionCode. A locally debug-signed APK cannot be updated in place with the community release signer. Older `dev.learntok` builds can stay installed alongside `com.memoswish.app`. On the old app, sync pending feedback and confirm it reached the server. Then connect the new app to that server. Sessions, caches, backgrounds and the pending-feedback queue stay in their original sandbox.
 
 ## Prepare the toolchain
 
@@ -19,7 +55,7 @@ flutter build apk --debug --flavor community
 adb install -r build/app/outputs/flutter-apk/app-community-debug.apk
 ~~~
 
-If you clone the [app mirror](https://github.com/getio0909/memoswish-app), run the Flutter and `adb` commands from the `memoswish-app` root. App packages are still awaiting signing, so build the debug APK locally.
+If you clone the [app mirror](https://github.com/getio0909/memoswish-app), run the Flutter and `adb` commands from the `memoswish-app` root.
 
 ## Open the app
 

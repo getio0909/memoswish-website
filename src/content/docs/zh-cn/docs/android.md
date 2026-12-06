@@ -1,7 +1,43 @@
 ---
 title: "安装 Android 客户端"
-description: "构建社区版调试 APK，并将它安装到用于测试的 Android 设备。"
+description: "现在可从源码构建社区版；签名包公开后可核对来源及证书。"
 ---
+
+## 社区版 APK 下载状态
+
+签名社区版 APK 属于 Tier 1，资格待验，尚未公开下载。目前可以按下文构建开发版，连接自己的服务端。`MEMOSWISH_CLOUD_URL` 仅适用于商业参考版。
+
+## 正式包公开后的校验方法
+
+[客户端 Releases](https://github.com/getio0909/memoswish-app/releases) 列出正式附件后，将 APK、该仓库的 `SHA256SUMS` 及 Sigstore 签名包存入新的 `app-1.0.0` 目录，与服务端下载目录分开。在其中打开终端，对照正式清单核实文件名，将 `APP_COMMIT` 设为**客户端仓库** v1.0.0 对应的 40 位固定提交。使用已登录的 GitHub CLI 分别验证清单和 APK 的客户端发布工作流来源。
+
+~~~sh title="Terminal"
+repo=getio0909/memoswish-app
+ref=refs/tags/v1.0.0
+apk=memoswish-1.0.0-community.apk
+bundle=memoswish-1.0.0.sigstore.json
+verify_app() {
+  gh attestation verify "$1" --bundle "$bundle" --repo "$repo" \
+    --cert-identity "https://github.com/$repo/.github/workflows/release.yml@$ref" \
+    --source-ref "$ref" --source-digest "${APP_COMMIT:?Set APP_COMMIT to the published app commit}"
+}
+verify_app SHA256SUMS && sha256sum -c SHA256SUMS && verify_app "$apk"
+~~~
+
+将 Android SDK Build Tools 加入 PATH，在允许安装前检查签名与包信息。
+
+~~~sh title="Terminal"
+apksigner verify --verbose --print-certs "$apk"
+aapt2 dump badging "$apk"
+~~~
+
+确认仅有一个签名者，APK 签名方案 v2 或以上验证通过，签名证书 SHA-256 为 `02d225adfd0e613904aa73a0838c281b535e87e288c7aa31575fc76a6c5a331b`。检查包名 `com.memoswish.app`、`versionName='1.0.0'`、`versionCode='2'`，确认原生 ABI 与设备匹配，且没有 `application-debuggable` 标记。全部通过后授权 USB 设备，再侧载该文件。
+
+~~~sh title="Terminal"
+adb install -r memoswish-1.0.0-community.apk
+~~~
+
+覆盖升级要求包名相同、签名者一致且 versionCode 递增。本地调试签名的 APK 无法用正式社区签名直接覆盖。旧 `dev.learntok` 系列可与 `com.memoswish.app` 并排安装。先在旧客户端同步待提交反馈，确认服务端已收到，再让新客户端连接原服务端。会话、缓存、背景及待同步队列都保留在原应用沙箱内。
 
 ## 准备工具链
 
@@ -19,7 +55,7 @@ flutter build apk --debug --flavor community
 adb install -r build/app/outputs/flutter-apk/app-community-debug.apk
 ~~~
 
-如果克隆的是[客户端镜像仓库](https://github.com/getio0909/memoswish-app)，请在 `memoswish-app` 根目录运行 Flutter 和 `adb` 命令。客户端安装包仍待签名，目前请在本地构建调试 APK。
+如果克隆的是[客户端镜像仓库](https://github.com/getio0909/memoswish-app)，请在 `memoswish-app` 根目录运行 Flutter 和 `adb` 命令。
 
 ## 打开客户端
 

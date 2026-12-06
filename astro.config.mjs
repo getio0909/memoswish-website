@@ -39,6 +39,7 @@ export default defineConfig({
           '自托管',
           [
             'install-server',
+            'compose',
             'configuration',
             'postgresql',
             'https',

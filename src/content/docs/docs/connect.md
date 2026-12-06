@@ -13,6 +13,8 @@ For a USB-connected Android development device, forward its loopback port to the
 adb reverse tcp:8787 tcp:8787
 ~~~
 
+To create the first workspace owner from a clean client, follow [loopback account setup](../https/) before switching to your public origin.
+
 ## Remote access
 
 For a remote installation use its [authenticated HTTPS origin](../https/), for example `https://learn.example.org`. Choose self-hosted mode. Sign in when prompted by a multi-tenant server. If registration is closed, use the account set up by the operator.

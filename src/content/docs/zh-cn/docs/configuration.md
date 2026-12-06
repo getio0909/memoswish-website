@@ -46,3 +46,11 @@ default_engine = "unconfigured"
 :::
 
 [配置示例](https://github.com/getio0909/memoswish/blob/main/server/config/memoswishd.example.toml)还包括存储、MCP 主机名、身份提供方和语音适配器。
+
+## 已有安装
+
+部署配置使用文档列出的 `MEMOSWISH_*` 名称。请从服务单元、环境文件和启动脚本中移除 `LEARNTOK_*`。即使值为空或同时设置了新名称，服务端也会拒绝旧名称。重启前用所安装的二进制检查生效配置。
+
+默认 SQLite 文件仍为 `learntok.db`。请保留 `jwt_secret`、原数据目录和资产目录，以延续认证和已保存的内容。Bearer 认证域仍为 `learntok`，兼容请求头 `x-learntok-client-ip` 及指标 `learntok_build_info`、`learntok_http_requests_total`、`learntok_tts_engines_registered` 也沿用原名。同一应用沙箱内，已有设备存储键保持兼容。
+
+替换二进制前请参阅[升级步骤](../upgrading/)。
