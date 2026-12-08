@@ -1,6 +1,6 @@
 ---
 title: "MCP 工具参考"
-description: "服务端目录中的全部 32 个工具，以及调用时需要提供的顶层参数。"
+description: "开发版服务端目录中的工具，以及调用时需要提供的顶层参数。"
 ---
 
 ## 查阅目录
@@ -16,6 +16,9 @@ description: "服务端目录中的全部 32 个工具，以及调用时需要�
 | `card_save` | 保存草稿，可显式发布 | `card` |
 | `card_publish` | 发布或撤回私有卡片 | `card_id`, `expected_revision`, `publish` |
 | `card_report` | 报告指定修订版的问题 | `card_id`, `observed_revision`, `text` |
+| `community_publish_propose` | 提交公开卡组快照供审批 | `target`, `source_deck_id`, `source_deck_revision`, `cards`, `title`, `description`, `tags`, `language`, `pseudonym`, `credits`, `sources`, `rights_statement`, `modification_note` |
+| `community_publication_status` | 查询自己的提案状态 | `proposal_id` |
+| `community_owner_card_reports` | 列出自己发布的卡组中待处理的逐卡报告 | — |
 | `deck_list` | 列出卡组和张数 | — |
 | `deck_create` | 创建卡组 | `title`, `language` |
 | `deck_delete` | 永久删除卡组及其卡片 | `deck_id` |
@@ -27,7 +30,7 @@ description: "服务端目录中的全部 32 个工具，以及调用时需要�
 | `tts_engines` | 列出语音引擎和音色 | — |
 | `tts_submit` | 提交持久语音合成任务 | `request_id`, `card_ids` |
 | `tts_submission_status` | 读取逐项合成回执 | `request_id` |
-| `tts_synthesize` | 合成发音并关联卡片 | `card_ids` |
+| `tts_synthesize` | 合成朗读语音并关联卡片 | `card_ids` |
 | `bgm_list` | 列出可用背景音乐 | — |
 | `bgm_match` | 按标签、能量和节奏匹配音乐 | — |
 | `bgm_assign` | 给卡片或卡组分配音乐 | `assignment` |

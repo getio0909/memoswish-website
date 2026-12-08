@@ -13,8 +13,8 @@ const t = (en: string, cn: string) => (zh ? cn : en);
 const url = (path = '') => href(zh, path);
 const title = t('Memoswish — open-source micro-learning', '忆刷 Memoswish · 开源微学习');
 const description = t(
-  'Swipe through a deck, listen to speaking cards and review with FSRS-6. Self-host the Rust server and connect the Flutter app.',
-  '上下滑动复习卡片，听朗读、看字幕，让 FSRS-6 安排下次复习。自行部署 Rust 服务端，连接 Flutter 客户端。',
+  'Swipe through a deck and review with FSRS-6. Browse the public community or connect the app to your own server.',
+  '上下滑动复习卡片，让 FSRS-6 安排下次复习。可以浏览公共社区，也可以连接自己部署的服务器。',
 );
 const steps = [
   [
@@ -111,6 +111,9 @@ const steps = [
               <a class="button button-secondary" href={projectRepo}
                 >{t('View on GitHub', '在 GitHub 查看')} <span aria-hidden="true">↗</span></a
               >
+              <a class="text-link" href={url('community/')}
+                >{t('Explore the community', '了解社区')} <span aria-hidden="true">→</span></a
+              >
             </div>
             <a class="download" href={url('docs/android/')}
               ><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"
@@ -189,8 +192,8 @@ const steps = [
             <h2>{t('Built for AI agents', '用 MCP 制作学习材料')}</h2><p class="section-copy">
               {
                 t(
-                  'Connect an MCP client over stdio or Streamable HTTP. Its 32 tools can turn notes into drafts, write up to 200 cards per batch with card_upsert, add speech and export portable decks.',
-                  '通过 stdio 或 Streamable HTTP 连接 MCP 客户端。32 个工具可以将笔记拆成草稿，用 card_upsert 每批最多写入 200 张卡片，添加语音或导出便携卡组。',
+                  'Connect an MCP client over stdio or Streamable HTTP to turn notes into drafts, write up to 200 cards per batch with card_upsert, add speech and export portable decks.',
+                  '通过 stdio 或 Streamable HTTP 连接 MCP 客户端，可以将笔记拆成草稿，用 card_upsert 每批最多写入 200 张卡片，添加语音或导出便携卡组。',
                 )
               }
             </p>
@@ -312,8 +315,8 @@ const steps = [
                 <li>
                   {
                     t(
-                      'Build the open-source Flutter app and connect it to your own self-hosted server.',
-                      '构建开源 Flutter 客户端，连接你自托管的服务端。',
+                      'The app can open the public community by default. You can also build it from source and connect it to your own server.',
+                      '客户端可以默认打开公共社区。你也可以从源码构建客户端，连接自己部署的服务器。',
                     )
                   }
                 </li><li>

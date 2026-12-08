@@ -1,6 +1,6 @@
 ---
 title: "MCP tool reference"
-description: "All 32 tools from the server catalog, with the required top-level inputs for each call."
+description: "Tools from the development server catalog, with the required top-level inputs for each call."
 ---
 
 ## Read the catalog
@@ -16,6 +16,9 @@ Names come from the server's [tool definitions](https://github.com/getio0909/mem
 | `card_save` | Save private card | `card` |
 | `card_publish` | Publish or withdraw private card | `card_id`, `expected_revision`, `publish` |
 | `card_report` | Report a revision | `card_id`, `observed_revision`, `text` |
+| `community_publish_propose` | Propose a public deck snapshot for approval | `target`, `source_deck_id`, `source_deck_revision`, `cards`, `title`, `description`, `tags`, `language`, `pseudonym`, `credits`, `sources`, `rights_statement`, `modification_note` |
+| `community_publication_status` | Read the status of your proposal | `proposal_id` |
+| `community_owner_card_reports` | List open card reports on your published decks | — |
 | `deck_list` | List decks | — |
 | `deck_create` | Create deck | `title`, `language` |
 | `deck_delete` | Delete deck | `deck_id` |
@@ -25,9 +28,9 @@ Names come from the server's [tool definitions](https://github.com/getio0909/mem
 | `card_delete` | Delete card | `card_id` |
 | `material_slice` | Slice learning material | `deck_id`, `text` |
 | `tts_engines` | List TTS engines | — |
-| `tts_submit` | Submit durable pronunciation | `request_id`, `card_ids` |
-| `tts_submission_status` | Read pronunciation receipts | `request_id` |
-| `tts_synthesize` | Synthesize pronunciation | `card_ids` |
+| `tts_submit` | Submit a durable speech synthesis job | `request_id`, `card_ids` |
+| `tts_submission_status` | Read speech synthesis receipts | `request_id` |
+| `tts_synthesize` | Synthesize speech | `card_ids` |
 | `bgm_list` | List BGM | — |
 | `bgm_match` | Match BGM | — |
 | `bgm_assign` | Assign BGM | `assignment` |

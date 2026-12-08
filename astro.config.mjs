@@ -51,7 +51,7 @@ export default defineConfig({
         group(
           'Using the app',
           '使用客户端',
-          ['android', 'connect', 'decks', 'scheduling'].map((s) => 'docs/' + s),
+          ['android', 'connect', 'study', 'decks', 'scheduling'].map((s) => 'docs/' + s),
         ),
         group(
           'AI agents',

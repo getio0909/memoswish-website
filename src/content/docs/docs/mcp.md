@@ -3,6 +3,10 @@ title: "MCP overview"
 description: "Connect a Model Context Protocol client to create study material, add media or inspect a review feed."
 ---
 
+## Connect your community account
+
+After signing in, open **My → AI agents / MCP**. Copy the MCP endpoint shown in the app into your MCP client. Complete the browser authorization, checking the workspace and permissions before you approve. Each account can authorize its own clients and revoke their access. MCP lets a client you choose work with your cards within the permissions you grant.
+
 ## Choose a transport
 
 For a trusted local client, launch `memoswishd mcp-stdio`. Without a token the process acts as the local owner. Use an absolute binary path and an explicit data directory. The embedded installation lock allows only one writer; stop the HTTP server first or connect through its HTTP endpoint instead.

@@ -9,6 +9,8 @@ The Flutter app presents the front of a card, plays available audio and lets you
 
 ## Choose a starting point
 
+- [Browse the public community](../community/) and try a deck as a guest.
+- [Learn the Study gestures and controls](study/).
 - [Try the demo deck](quick-start/) on a local server.
 - [Install the Android app from source](android/) and [connect it](connect/).
 - [Import a deck](decks/) or use an [MCP client](mcp/) to write cards.

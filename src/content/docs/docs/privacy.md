@@ -9,7 +9,9 @@ A self-hosted instance keeps cards, media, accounts and learning events under th
 
 ## External providers
 
-The built-in explanation engine works locally. For generated explanations, the adapter accepts the official OpenAI HTTPS endpoint or a compatible service on loopback. When an operator configures external AI or speech, the relevant purpose consent gates external processing. Learners can withdraw that consent. Check the instance's privacy policy for its providers and retention practices.
+Card explanations can use a built-in engine on the server. An operator can configure a shared model and provider credential for generated explanations through the official OpenAI HTTPS endpoint or a compatible loopback service. External requests require the learner’s current external AI consent, a permitted role and a valid budget. The server accounts for spending against monthly workspace, deployment and provider-account limits. Without a valid budget, it uses the local explanation engine. The public community setup calls for local explanations.
+
+External speech has its own consent setting. Check the instance’s privacy policy for its providers and retention practices.
 
 ## Change an optional purpose
 

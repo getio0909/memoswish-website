@@ -1,7 +1,36 @@
 ---
 title: "Community"
-description: "Contribute to Memoswish or report an issue with the project or this website."
+description: "Find and try community decks, or take part in the Memoswish project."
 ---
+
+## Browse the public community
+
+If the app’s build includes the community server, the app opens the public community by default. You can browse the public feed and search as a guest. When you’re ready to join a deck, follow it or publish, sign in or register. The public instance supports self-service registration without an invitation, subject to capacity. You can also [connect to your own server](../docs/connect/).
+
+Once signed in, you can hide community previews from Study by opening **My → Settings → Learning preferences** and turning on **Only my own knowledge**. This setting is saved to your account. You can [authorize an MCP client](../docs/mcp/) for your own workspace.
+
+## Search and try a deck
+
+In **Community**, search for a command such as `git log`, a topic or text from a card, including text from an answer. Results can show how many cards matched, along with snippets of the matching text or code. Search works before you sign in.
+
+Open a deck and check the outcome line to see what you’ll learn. **Try 3 cards** shows up to three samples. Swipe across them or use Previous and Next, and tap to flip. Trying the samples leaves your learning progress unchanged, even if you join afterward. Open **Source & licence** for the full description, source, credit and version notes. **More** holds actions such as following the deck, copying its link and reporting the version.
+
+On a server that supports card reports, open the card’s menu and choose **Report a problem with this card**. Sign in to submit the report. It refers to that exact card in the published deck version you saw. If you add a note, it goes to the instance moderators.
+
+## Join a deck or update your copy
+
+**Start learning** adds a private copy to your workspace. Before joining, the app can warn you if you already have a copy from the same source or a deck with substantial overlap. The check only compares decks that belong to your account in the workspace you selected. You can open an existing deck, cancel or choose **Join anyway**.
+
+When the publisher releases a new version, a workspace owner can use **Update** on a supported server to update the existing copy and keep review history. Before confirming, review which cards will be added, edited, archived or kept as they are. For edited cards, the preview shows before-and-after text or code and changes to language or tags. Archived cards leave Study and keep their history. Eligible admins and editors can add the new version as a separate copy.
+
+## Community decks
+
+**Linux 速记** covers common Linux commands. The files and directories material includes recognising file types, listing directories and finding files. For example, `find . -type f` lists regular files below the current directory.
+
+**Coming soon**
+
+- English decks on high-frequency words with IPA and on sentence patterns.
+- A Chinese HSK 1 deck.
 
 ## Contribute
 
