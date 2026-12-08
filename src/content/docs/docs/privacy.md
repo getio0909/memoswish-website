@@ -17,7 +17,7 @@ Card explanations can use a built-in engine on the server. An operator can confi
 
 ### Phone-direct AI
 
-The **AI assistant** is off by default. If you enable it and consent, your phone sends the relevant card text and your input directly to the OpenAI-compatible provider you configured. The API key stays in your device’s secure storage. The provider’s privacy and billing terms apply to those requests. In **Settings → AI assistant**, withdraw consent to turn it off or delete the key and settings from the device.
+The **AI assistant** is off by default. If you enable it and consent, your phone sends the relevant card text and your input directly to the OpenAI-compatible provider you configured. The API key stays in your device’s secure storage. The provider’s privacy and billing terms apply to those requests. In **Settings → AI assistant**, you can withdraw consent to turn it off. You can also delete the key and settings from the device.
 
 ### Server speech
 

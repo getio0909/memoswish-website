@@ -5,11 +5,11 @@ description: "Find and try community decks, or take part in the Memoswish projec
 
 ## Browse the public community
 
-The signed community Android app opens the public instance by default. You can browse the public feed and search as a guest. To join, follow or publish a deck, sign in or [sign up](https://www.nextarete.com/memoswish/signup). When hosted registration is open, you can sign up on the web or in the app. You confirm the privacy notice, the terms, and that you are an adult in a supported region. These confirmations are saved together with your account. You can also [connect to your own server](../docs/connect/).
+The signed community Android app opens the public instance by default. You can browse the public feed and search as a guest. To join, follow or publish a deck, sign in or [sign up](https://www.nextarete.com/memoswish/signup). When the hosted instance opens registration, you can create an account on the web or in the app. Signing up asks you to acknowledge the privacy notice, accept the terms of service and confirm that you’re an adult in a supported region. These confirmations are saved with your account. You can also [connect to your own server](../docs/connect/).
 
 ## See community cards in Study
 
-Once you sign in, community previews can appear between your own cards in Study. They use the same layout and offer actions to join a deck, keep studying a deck you’ve joined or update your copy. New recommendations prefer your current app language, with other eligible decks also available.
+Once you sign in, community previews can appear between your own cards in Study. They use the same layout and let you join a deck, keep studying a deck you’ve joined or update your copy. New recommendations show decks in your current app language first. Other public decks available to you can appear too.
 
 To hide community previews, open **My → Settings → Learning preferences** and turn on **Only my own knowledge**. This setting is saved to your account. You can [authorize an MCP client](../docs/mcp/) for your own workspace.
 

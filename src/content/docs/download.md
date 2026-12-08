@@ -5,9 +5,9 @@ description: "Find the signed Android APK and self-hosted server releases, and v
 
 ## Android
 
-Check [App Releases](https://github.com/getio0909/memoswish-app/releases/latest) for the signed community APK (`com.memoswish.app`). The release page lists the files available to download.
+Check [App Releases](https://github.com/getio0909/memoswish-app/releases/latest) for the signed community APK (`com.memoswish.app`).
 
-The community Android app opens the public instance by default. [Sign up](https://www.nextarete.com/memoswish/signup) on the web, or register in the app when registration is open. You can also [host your own server](../docs/install-server/) and connect the app to it.
+The community Android app opens the public instance by default. When registration is open, [sign up](https://www.nextarete.com/memoswish/signup) on the web or in the app. You can also [host your own server](../docs/install-server/) and connect the app to it.
 
 ### Verify the APK
 
@@ -18,7 +18,7 @@ gh attestation verify SHA256SUMS --repo getio0909/memoswish-app &&
   sha256sum -c SHA256SUMS
 ~~~
 
-Check the signer certificate SHA-256 `02d225adfd0e613904aa73a0838c281b535e87e288c7aa31575fc76a6c5a331b`. The [Android guide](../docs/android/) has the signing and package checks, installation steps and source build instructions.
+The signer certificate SHA-256 must be `02d225adfd0e613904aa73a0838c281b535e87e288c7aa31575fc76a6c5a331b`. The [Android guide](../docs/android/) has the signing and package checks, installation steps and source build instructions.
 
 ## Self-hosted server
 

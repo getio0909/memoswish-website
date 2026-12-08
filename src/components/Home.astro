@@ -164,7 +164,7 @@ const steps = [
               {
                 t(
                   'Study can mix community previews into your reviews. The app follows your system language by default, with Chinese and English overrides and a separate card text size setting.',
-                  '复习时，学习流可以穿插社区卡片。界面语言默认跟随系统，也可以手动选中文或英文，卡片字号可单独调整。',
+                  '复习时，学习流可以穿插社区预览。界面语言默认跟随系统，也可以手动选中文或英文，卡片字号可单独调整。',
                 )
               }
             </li>
@@ -172,7 +172,7 @@ const steps = [
               {
                 t(
                   'Turn on the optional AI assistant to ask for an explanation, get more examples or check a sentence. Your phone talks directly to the provider you configure.',
-                  '可选的 AI 助手可以解释卡片、给出更多例句或检查句子。开启后，手机会直接请求你配置的服务。',
+                  '可选的 AI 助手可以解释卡片、给出更多例句或检查句子。开启后，手机会直接连接你配置的服务。',
                 )
               }
               <a class="text-link" href={url('docs/study/')}>{t('Study guide', '刷卡学习指南')} →</a>
@@ -275,8 +275,8 @@ const steps = [
             <p>
               {
                 t(
-                  'External server AI and speech each require consent. If you configure a provider on your phone, its API key stays in the device’s secure storage.',
-                  '服务端使用外部 AI 和语音服务时需要分别授权。自带 AI 服务的 API 密钥保存在手机的安全存储中。',
+                  'When the server uses external AI or speech services, each needs your separate consent. If you configure a provider on your phone, its API key stays in the device’s secure storage.',
+                  '服务端使用外部 AI 或语音服务时，每项都需要你单独授权。如果你在手机上配置自己的服务，API 密钥会保存在设备的安全存储中。',
                 )
               }
             </p>
@@ -324,8 +324,8 @@ const steps = [
                 <li>
                   {
                     t(
-                      'The signed community Android app opens the public instance by default. You can browse as a guest, sign up on the web or in the app when registration is open, or connect to your own server.',
-                      'Android 社区签名版默认打开公共实例。你可以先以访客身份浏览，开放注册时可在网页或客户端开户，也可以连接自己部署的服务器。',
+                      'The signed community Android app opens the public instance by default. You can browse as a guest or connect to your own server. When registration is open, you can sign up on the web or in the app.',
+                      'Android 社区签名版默认打开公共实例。你可以以访客身份浏览，也可以连接自己部署的服务器。开放注册时，可以在网页或客户端注册。',
                     )
                   }
                 </li><li>

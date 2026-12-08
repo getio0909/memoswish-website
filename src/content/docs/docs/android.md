@@ -5,7 +5,7 @@ description: "Verify and install the signed Android APK, or build the app from s
 
 ## Signed APK availability
 
-Check [App Releases](https://github.com/getio0909/memoswish-app/releases/latest) for the signed community APK (`com.memoswish.app`). Memoswish is an Apache-2.0 open-source app. You can also build it from source using the steps below.
+Check [App Releases](https://github.com/getio0909/memoswish-app/releases/latest) for the signed community APK (`com.memoswish.app`). You can also build the app from source using the steps below.
 
 ## Verify the signed APK
 
@@ -59,6 +59,6 @@ If you clone the [app mirror](https://github.com/getio0909/memoswish-app) instea
 
 ## Open the app
 
-The signed community app opens the public instance by default. Browse as a guest or sign up on the web or in the app when registration is open. To use your own instance, choose the self-hosted connection and enter the address from [Connect to your server](../connect/).
+The signed community app opens the public instance by default. You can browse as a guest. When registration is open, you can sign up on the web or in the app. To use your own instance, choose the self-hosted connection and enter the address from [Connect to your server](../connect/).
 
 The [Study guide](../study/) covers interface language and card text size, pronunciation, and the optional AI assistant. During development, start the app on an attached Android device with `flutter run --flavor community` from the app directory.

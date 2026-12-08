@@ -5,7 +5,7 @@ description: "验证并安装 Android 签名 APK，或从源码构建客户端�
 
 ## 签名 APK 下载状态
 
-请到[客户端 Releases](https://github.com/getio0909/memoswish-app/releases/latest) 查看社区签名 APK（`com.memoswish.app`）。忆刷采用 Apache-2.0 开源许可，也可以按下文从源码构建客户端。
+请到[客户端 Releases](https://github.com/getio0909/memoswish-app/releases/latest) 查看社区签名 APK（`com.memoswish.app`）。也可以按下文从源码构建客户端。
 
 ## 验证签名 APK
 
@@ -59,6 +59,6 @@ adb install -r build/app/outputs/flutter-apk/app-community-debug.apk
 
 ## 打开客户端
 
-社区签名版默认打开公共实例。你可以先以访客身份浏览，开放注册时也可以通过网页或客户端开户。如果自行部署，请选择自托管连接，并按[连接服务端](../connect/)中的说明输入地址。
+社区签名版默认打开公共实例。你可以先以访客身份浏览。开放注册时，可以在网页或客户端注册。如果自行部署，请选择自托管连接，并按[连接服务端](../connect/)中的说明输入地址。
 
 [刷卡学习指南](../study/)介绍了界面语言、卡片字号、发音和可选的 AI 助手。开发时，可以在客户端目录运行 `flutter run --flavor community`，直接在已连接的 Android 设备上启动应用。

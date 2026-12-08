@@ -5,7 +5,7 @@ description: "查找 Android 签名 APK 和自托管服务端的发行版本，�
 
 ## Android
 
-请到[客户端 Releases](https://github.com/getio0909/memoswish-app/releases/latest) 查看社区签名 APK（`com.memoswish.app`）。可下载的文件以发行页所列附件为准。
+请到[客户端 Releases](https://github.com/getio0909/memoswish-app/releases/latest) 查看社区签名 APK（`com.memoswish.app`）。
 
 Android 社区版默认打开公共实例。开放注册时，可以在网页[注册](https://www.nextarete.com/memoswish/signup)，也可以在客户端注册。你也可以[自行部署服务端](../docs/install-server/)，然后让客户端连接自己的服务器。
 
@@ -18,7 +18,7 @@ gh attestation verify SHA256SUMS --repo getio0909/memoswish-app &&
   sha256sum -c SHA256SUMS
 ~~~
 
-请核对签名证书 SHA-256 `02d225adfd0e613904aa73a0838c281b535e87e288c7aa31575fc76a6c5a331b`。[Android 指南](../docs/android/)列出了签名和包信息检查、安装步骤及源码构建方法。
+签名证书 SHA-256 应为 `02d225adfd0e613904aa73a0838c281b535e87e288c7aa31575fc76a6c5a331b`。[Android 指南](../docs/android/)列出了签名和包信息检查、安装步骤及源码构建方法。
 
 ## 自托管服务端
 
@@ -37,9 +37,9 @@ gh attestation verify SHA256SUMS --repo getio0909/memoswish-app &&
 
 部署及恢复工具的支持级别与配套的服务端制品一致。升级说明见 [1.0.0 发行说明](../changelog/)。
 
-## 上一版服务端候选版
+## 此前的服务端候选版
 
-上一版[服务端候选版 v1.0.0-rc.1](https://github.com/getio0909/memoswish-server/releases/tag/v1.0.0-rc.1) 提供 Linux 压缩包、[CycloneDX SBOM](https://github.com/getio0909/memoswish-server/releases/download/v1.0.0-rc.1/memoswishd-1.0.0-rc.1.cdx.json)、[校验清单](https://github.com/getio0909/memoswish-server/releases/download/v1.0.0-rc.1/SHA256SUMS)和 [Sigstore 签名包](https://github.com/getio0909/memoswish-server/releases/download/v1.0.0-rc.1/memoswishd-1.0.0-rc.1.sigstore.json)。
+此前的[服务端候选版 v1.0.0-rc.1](https://github.com/getio0909/memoswish-server/releases/tag/v1.0.0-rc.1) 提供 Linux 压缩包、[CycloneDX SBOM](https://github.com/getio0909/memoswish-server/releases/download/v1.0.0-rc.1/memoswishd-1.0.0-rc.1.cdx.json)、[校验清单](https://github.com/getio0909/memoswish-server/releases/download/v1.0.0-rc.1/SHA256SUMS)和 [Sigstore 签名包](https://github.com/getio0909/memoswish-server/releases/download/v1.0.0-rc.1/memoswishd-1.0.0-rc.1.sigstore.json)。
 
 ### 验证上一版 Linux 候选文件
 

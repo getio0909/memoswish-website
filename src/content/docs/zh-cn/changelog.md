@@ -61,7 +61,7 @@ Anki 导入只支持部分旧格式、模板和媒体。批量语音任务可能
 
 ## 1.0.0-rc.1（2026-11-28）
 
-[首个公开服务端 RC](https://github.com/getio0909/memoswish-server/releases/tag/v1.0.0-rc.1) 提供两种架构的 Linux 压缩包、SBOM、校验清单和来源证明。[上一版服务端候选版](../download/#上一版服务端候选版)一节列出了容器索引的固定摘要。
+[首个公开服务端 RC](https://github.com/getio0909/memoswish-server/releases/tag/v1.0.0-rc.1) 提供两种架构的 Linux 压缩包、SBOM、校验清单和来源证明。[上一版服务端候选版](../download/#此前的服务端候选版)一节列出了容器索引的固定摘要。
 
 ## 源码历史
 

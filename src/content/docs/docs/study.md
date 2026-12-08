@@ -15,7 +15,7 @@ If Study has a usable cached card for your current account and workspace, it can
 
 ## Language and text size
 
-The app follows your system language by default. To choose **中文** or **English** manually, open **My → Settings → Appearance → Language**. Go to **Learning preferences → Card text size** to adjust card text independently. Community, My, Settings and deck previews use a more compact layout.
+The app follows your system language by default. To choose **中文** or **English** manually, open **My → Settings → Appearance → Language**. Go to **Learning preferences → Card text size** to adjust card text independently.
 
 ## Hear a word or sentence
 
@@ -23,4 +23,4 @@ Tap a title, text passage or quote with pronunciation enabled. The app tries the
 
 ## Use your own AI provider
 
-**Settings → AI assistant** is off by default. To use it, configure an OpenAI-compatible provider and consent to sending card text to it. From the card’s **More** menu, open the explanation to explain the card, get more examples or check a sentence you write. The phone contacts your provider directly and keeps the API key in its secure storage. See [what is sent and how to withdraw consent](../privacy/#phone-direct-ai).
+**Settings → AI assistant** is off by default. To use it, configure an OpenAI-compatible provider and consent to sending card text to it. From the card’s **More** menu, open the explanation view, where you can ask about the card, get more examples or check a sentence you write. The phone contacts your provider directly and keeps the API key in its secure storage. See [what is sent and how to withdraw consent](../privacy/#phone-direct-ai).
