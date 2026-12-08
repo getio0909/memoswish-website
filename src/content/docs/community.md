@@ -5,9 +5,13 @@ description: "Find and try community decks, or take part in the Memoswish projec
 
 ## Browse the public community
 
-If the app’s build includes the community server, the app opens the public community by default. You can browse the public feed and search as a guest. When you’re ready to join a deck, follow it or publish, sign in or register. The public instance supports self-service registration without an invitation, subject to capacity. You can also [connect to your own server](../docs/connect/).
+The signed community Android app opens the public instance by default. You can browse the public feed and search as a guest. To join, follow or publish a deck, sign in or [sign up](https://www.nextarete.com/memoswish/signup). When hosted registration is open, you can sign up on the web or in the app. You confirm the privacy notice, the terms, and that you are an adult in a supported region. These confirmations are saved together with your account. You can also [connect to your own server](../docs/connect/).
 
-Once signed in, you can hide community previews from Study by opening **My → Settings → Learning preferences** and turning on **Only my own knowledge**. This setting is saved to your account. You can [authorize an MCP client](../docs/mcp/) for your own workspace.
+## See community cards in Study
+
+Once you sign in, community previews can appear between your own cards in Study. They use the same layout and offer actions to join a deck, keep studying a deck you’ve joined or update your copy. New recommendations prefer your current app language, with other eligible decks also available.
+
+To hide community previews, open **My → Settings → Learning preferences** and turn on **Only my own knowledge**. This setting is saved to your account. You can [authorize an MCP client](../docs/mcp/) for your own workspace.
 
 ## Search and try a deck
 
@@ -26,11 +30,6 @@ When the publisher releases a new version, a workspace owner can use **Update** 
 ## Community decks
 
 **Linux 速记** covers common Linux commands. The files and directories material includes recognising file types, listing directories and finding files. For example, `find . -type f` lists regular files below the current directory.
-
-**Coming soon**
-
-- English decks on high-frequency words with IPA and on sentence patterns.
-- A Chinese HSK 1 deck.
 
 ## Contribute
 
@@ -55,4 +54,4 @@ Use the private report form for the affected repository. Include the affected ve
 | memoswish-app | [Report privately](https://github.com/getio0909/memoswish-app/security/advisories/new) | [SECURITY.md](https://github.com/getio0909/memoswish-app/blob/main/SECURITY.md) |
 | memoswish-website | [Report privately](https://github.com/getio0909/memoswish-website/security/advisories/new) | [SECURITY.md](https://github.com/getio0909/memoswish-website/blob/main/SECURITY.md) |
 
-The public project account `getio0909` handles reports on a best-effort basis as a single maintainer. The public server is currently v1.0.0-rc.1. Once 1.0.0 qualifies, maintenance targets the latest `1.x` release (moving forward with the latest `1.x` minor release, with no backport commitment, no guaranteed response time, and no fixed support term).
+The public project account `getio0909` handles reports and maintains the latest `1.x` release on a best-effort basis.

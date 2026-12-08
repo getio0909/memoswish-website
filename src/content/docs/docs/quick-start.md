@@ -3,9 +3,9 @@ title: "Quick start"
 description: "Run the server and review your first demo cards on a Linux desktop."
 ---
 
-## Start the server RC
+## Start the previous server RC
 
-Follow the [download and verification steps](../../download/). In the `server-rc` directory, run the commands below for Linux x86_64 (Tier 1, qualification pending). For Linux aarch64 (Tier 2, best effort, outside E4 qualification), use the verified aarch64 filename instead.
+Follow the [download and verification steps for v1.0.0-rc.1](../../download/#previous-server-release-candidate). In the `server-rc` directory, run the commands below for Linux x86_64. For Linux aarch64, use the verified aarch64 filename instead. For the latest release, follow [Install the server](../install-server/).
 
 ~~~sh title="Terminal"
 mkdir server && tar -xzf memoswishd-1.0.0-rc.1-x86_64-unknown-linux-gnu.tar.gz -C server

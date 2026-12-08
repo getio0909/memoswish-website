@@ -4,7 +4,7 @@ import Phone from './Phone.astro';
 import ClientExample from './ClientExample.astro';
 import ThemeSwitch from './ThemeSwitch.astro';
 import ThemeProvider from '@astrojs/starlight/components/ThemeProvider.astro';
-import { href, rootPath, nav, projectRepo, releaseStage } from '../lib/site';
+import { href, rootPath, nav, projectRepo, releaseBadge, publicSignupUrl } from '../lib/site';
 interface Props {
   zh: boolean;
 }
@@ -92,7 +92,7 @@ const steps = [
       <main id="main" class="container" data-pagefind-body>
         <section class="hero" aria-labelledby="hero-title">
           <div class="hero-copy">
-            <div class="status">{`${releaseStage(zh)} · Apache-2.0`}</div>
+            <div class="status">{`${releaseBadge} · Apache-2.0`}</div>
             <h1 id="hero-title">
               {t('Learn in swipes.', '刷着刷着，')}<br />{t('Remember for good.', '就学会了。')}
             </h1>
@@ -105,20 +105,20 @@ const steps = [
               }
             </p>
             <div class="hero-actions">
-              <a class="button button-primary" href={url('docs/quick-start/')}
-                >{t('Self-host it', '自己部署')} <span aria-hidden="true">→</span></a
+              <a class="button button-primary" href={publicSignupUrl}
+                >{t('Sign up', '注册')} <span aria-hidden="true">↗</span></a
               >
-              <a class="button button-secondary" href={projectRepo}
-                >{t('View on GitHub', '在 GitHub 查看')} <span aria-hidden="true">↗</span></a
+              <a class="button button-secondary" href={url('docs/install-server/')}
+                >{t('Self-host it', '自己部署')} <span aria-hidden="true">→</span></a
               >
               <a class="text-link" href={url('community/')}
                 >{t('Explore the community', '了解社区')} <span aria-hidden="true">→</span></a
               >
             </div>
-            <a class="download" href={url('docs/android/')}
+            <a class="download" href={url('download/')}
               ><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"
                 ><path d="M12 3v12m-4-4 4 4 4-4M5 16v4h14v-4"></path></svg
-              >{t('Build the Android app', '构建 Android 客户端')}</a
+              >{t('Android downloads', 'Android 下载')}</a
             >
             <p class="facts">
               {
@@ -147,26 +147,35 @@ const steps = [
             <li>
               {
                 t(
-                  'Flip a card for its answer. The back has room for a worked example, code, formulas or a table.',
-                  '翻面就能看答案。背面可以放一道例题、一段代码、公式或表格。',
+                  'Favorite, Flip and More sit at the bottom of both card faces in portrait mode. Read the full answer in one scrolling view, with your reading progress at the top.',
+                  '竖屏时，卡片正反两面共用底部的「重点 · 翻转 · 更多」操作栏。卡背可滚动阅读完整答案，顶部会显示阅读进度。',
                 )
               }
             </li>
             <li>
               {
                 t(
-                  'With a speech track, subtitles highlight the current word. Background music ducks while the voice plays. Enable a speech engine on your server to generate new tracks.',
-                  '卡片有语音轨时，字幕会跟着朗读逐词高亮，背景音乐会降低音量。配置服务端语音引擎后即可生成新的朗读音轨。',
+                  'Tap a word or sentence marked for pronunciation to hear a recording or use your device’s speech engine. An operator can also enable server speech for approved public cards.',
+                  '点按带发音标记的词句，可以听录音或用本机语音朗读。运营者也可以为审核通过的公开卡片启用服务端语音。',
                 )
               }
             </li>
             <li>
               {
                 t(
-                  'Dwell time, replays and flips help the server infer a review rating. Set a retention target and return to due cards in the feed.',
-                  '停留时间、重播和翻面等行为帮助服务端推断复习评分。设置目标保持率，就能在信息流中继续复习到期的卡片。',
+                  'Study can mix community previews into your reviews. The app follows your system language by default, with Chinese and English overrides and a separate card text size setting.',
+                  '复习时，学习流可以穿插社区卡片。界面语言默认跟随系统，也可以手动选中文或英文，卡片字号可单独调整。',
                 )
               }
+            </li>
+            <li>
+              {
+                t(
+                  'Turn on the optional AI assistant to ask for an explanation, get more examples or check a sentence. Your phone talks directly to the provider you configure.',
+                  '可选的 AI 助手可以解释卡片、给出更多例句或检查句子。开启后，手机会直接请求你配置的服务。',
+                )
+              }
+              <a class="text-link" href={url('docs/study/')}>{t('Study guide', '刷卡学习指南')} →</a>
             </li>
           </ul>
         </section>
@@ -266,8 +275,8 @@ const steps = [
             <p>
               {
                 t(
-                  'External AI and speech use separate purpose consents. You can withdraw them.',
-                  '外部 AI 解析和语音服务按用途分别授权，你可以撤回同意。',
+                  'External server AI and speech each require consent. If you configure a provider on your phone, its API key stays in the device’s secure storage.',
+                  '服务端使用外部 AI 和语音服务时需要分别授权。自带 AI 服务的 API 密钥保存在手机的安全存储中。',
                 )
               }
             </p>
@@ -315,8 +324,8 @@ const steps = [
                 <li>
                   {
                     t(
-                      'The app can open the public community by default. You can also build it from source and connect it to your own server.',
-                      '客户端可以默认打开公共社区。你也可以从源码构建客户端，连接自己部署的服务器。',
+                      'The signed community Android app opens the public instance by default. You can browse as a guest, sign up on the web or in the app when registration is open, or connect to your own server.',
+                      'Android 社区签名版默认打开公共实例。你可以先以访客身份浏览，开放注册时可在网页或客户端开户，也可以连接自己部署的服务器。',
                     )
                   }
                 </li><li>
@@ -330,15 +339,15 @@ const steps = [
               </ul><div class="project-links">
                 <a class="text-link" href={projectRepo + '/tree/main/apps/mobile'}>GitHub ↗</a><a
                   class="text-link"
-                  href={url('download/')}>{t('Build from source', '从源码构建')} →</a>
+                  href={url('docs/android/')}>{t('Install or build the app', '安装或构建客户端')} →</a>
               </div>
             </div>
           </div>
           <p class="edition-note">
             {
               t(
-                'One Apache-2.0 open-source product under continuous public development. The current public server download is v1.0.0-rc.1 and there is no public Android APK yet. Final 1.0.0 binaries (Linux x86_64 and signed Android APK: Tier 1, qualification pending; Linux aarch64 and GHCR images: Tier 2, best effort) will be published only through GitHub Releases and GHCR after qualification and promotion, with no app-store distribution; a single maintainer supports the latest 1.x release on a best-effort basis.',
-                '单一 Apache-2.0 开源产品，持续公开开发。当前公开的服务端下载为 v1.0.0-rc.1，尚无公开 Android APK。最终 1.0.0 制品（Linux x86_64 与签名 Android APK：Tier 1，资格待验；Linux aarch64 与 GHCR 镜像：Tier 2，尽力支持）将在资格验证并推广后仅通过 GitHub Releases 和 GHCR 发布，不上架应用商店；由单维护者对最新 1.x 版本尽力维护。',
+                'Memoswish is developed in public under Apache-2.0. Check GitHub Releases for the signed Android APK and server packages.',
+                '忆刷采用 Apache-2.0 许可，持续公开开发。签名 Android APK 和服务端安装包请到 GitHub Releases 查看。',
               )
             }
           </p>

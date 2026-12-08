@@ -65,23 +65,20 @@ const { zh } = Astro.props;
             ><path
               d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"
             ></path></svg
-          >{zh ? '重点' : 'Focus'}
+          >{zh ? '重点' : 'Favorite'}
         </div>
         <div class="rail-action">
           <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"
-            ><path d="M20 11a8 8 0 0 1-8 8H5l-3 3V11a9 9 0 0 1 18 0Z"></path><path d="M7 10h8m-8 4h5"
-            ></path></svg
-          >{zh ? '解析' : 'Explain'}
+            ><path d="M4 8h16m-4-4 4 4-4 4M20 16H4m4-4-4 4 4 4"></path></svg
+          >{zh ? '翻转' : 'Flip'}
         </div>
         <div class="rail-action">
           <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"
-            ><path d="m11 4-6 5H2v6h3l6 5V4Zm4 4a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"></path></svg
-          >{zh ? '发音' : 'Voice'}
+            ><circle cx="5" cy="12" r="1"></circle><circle cx="12" cy="12" r="1"></circle><circle cx="19" cy="12" r="1"></circle></svg
+          >{zh ? '更多' : 'More'}
         </div>
       </div>
-      <div class="phone-bottom" aria-hidden="true">
-        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 15 6-6 6 6"></path></svg>
-      </div><div class="home-indicator" aria-hidden="true"></div>
+      <div class="home-indicator" aria-hidden="true"></div>
     </div>
   </div>
   <button

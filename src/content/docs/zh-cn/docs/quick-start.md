@@ -3,9 +3,9 @@ title: "快速开始"
 description: "在 Linux 桌面上启动服务端，并用演示卡组完成第一次复习。"
 ---
 
-## 启动服务端 RC
+## 启动上一版服务端候选版
 
-先按[下载页](../../download/)取得并校验文件。在 `server-rc` 目录中执行下列命令。示例适用于 Linux x86_64（Tier 1，资格待验）。如果使用 Linux aarch64（Tier 2，尽力支持，不在 E4 资格验证范围内），请把文件名换成已校验的 aarch64 文件名。
+先按 [v1.0.0-rc.1 的下载与验证步骤](../../download/#上一版服务端候选版)取得并校验文件。在 `server-rc` 目录中执行下列命令，示例适用于 Linux x86_64。使用 Linux aarch64 时，请换成已校验的 aarch64 文件名。安装最新版请参见[安装服务端](../install-server/)。
 
 ~~~sh title="Terminal"
 mkdir server && tar -xzf memoswishd-1.0.0-rc.1-x86_64-unknown-linux-gnu.tar.gz -C server

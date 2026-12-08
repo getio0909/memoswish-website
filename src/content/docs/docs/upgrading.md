@@ -1,11 +1,11 @@
 ---
 title: "Upgrading"
-description: "Prepare the RC installation for the staged 1.0.0 server, then rehearse the upgrade and rollback."
+description: "Prepare the server RC installation for 1.0.0 and rehearse the upgrade and rollback."
 ---
 
-## From v1.0.0-rc.1 to the 1.0.0 preview
+## From v1.0.0-rc.1 to 1.0.0
 
-The starting point is the [public server RC](https://github.com/getio0909/memoswish-server/releases/tag/v1.0.0-rc.1). The final binary and matching recovery materials are still pending qualification. Once they are promoted, get the new tarball and matching tools from [Server Releases](https://github.com/getio0909/memoswish-server/releases), and verify the exact component commit, checksum and provenance listed on [Download](../../download/). Keep the RC binary even if its version output reads `1.0.0`. Its file digest identifies the executable you can restore with.
+The starting point is the [previous server RC](https://github.com/getio0909/memoswish-server/releases/tag/v1.0.0-rc.1). When 1.0.0 is listed on [Server Releases](https://github.com/getio0909/memoswish-server/releases/latest), get its tarball and matching recovery tools there. Verify the downloads using the release’s checksums and provenance. Keep the RC binary even if its version output reads `1.0.0`. Its file digest identifies the executable you can restore with.
 
 ## Prepare the existing installation
 

@@ -7,11 +7,21 @@ description: "Learn which data belongs to a learner, a workspace or the installa
 
 A self-hosted instance keeps cards, media, accounts and learning events under the operator's control. Feedback can include dwell time, playback, flips and starring, and the server uses it to update review scheduling. The app can retain cached feed content and pending feedback. Offline availability depends on what was fetched earlier.
 
+## Hosted registration
+
+When a hosted instance opens registration, you can sign up in a browser or in the app. Read the current privacy notice, accept the terms, and confirm you are an adult in a supported region. The server saves all three confirmations and the account in one transaction. Optional uses such as external speech have their own consent settings.
+
 ## External providers
 
 Card explanations can use a built-in engine on the server. An operator can configure a shared model and provider credential for generated explanations through the official OpenAI HTTPS endpoint or a compatible loopback service. External requests require the learner’s current external AI consent, a permitted role and a valid budget. The server accounts for spending against monthly workspace, deployment and provider-account limits. Without a valid budget, it uses the local explanation engine. The public community setup calls for local explanations.
 
-External speech has its own consent setting. Check the instance’s privacy policy for its providers and retention practices.
+### Phone-direct AI
+
+The **AI assistant** is off by default. If you enable it and consent, your phone sends the relevant card text and your input directly to the OpenAI-compatible provider you configured. The API key stays in your device’s secure storage. The provider’s privacy and billing terms apply to those requests. In **Settings → AI assistant**, withdraw consent to turn it off or delete the key and settings from the device.
+
+### Server speech
+
+An operator can enable ElevenLabs for pronunciation of approved public card content. New synthesis requires the learner’s separate external-speech consent and is subject to a monthly character cap for the instance and a daily cap per account. Check your instance’s privacy notice for its providers and retention practices.
 
 ## Change an optional purpose
 

@@ -324,7 +324,7 @@ html[lang='zh-CN'] h1 {
 .feed-card {
   height: 100%;
   position: relative;
-  padding: 31px 53px 20px 20px;
+  padding: 31px 20px 20px;
   display: flex;
   flex-direction: column;
 }
@@ -385,11 +385,11 @@ html[lang='zh-CN'] h1 {
 .action-rail {
   position: absolute;
   z-index: 3;
-  top: 209px;
-  right: 12px;
-  display: flex;
-  flex-direction: column;
-  gap: 22px;
+  inset: auto 17px 25px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  padding-top: 8px;
+  border-top: 1px solid var(--phone-line);
   text-align: center;
 }
 .rail-action {
@@ -405,19 +405,6 @@ html[lang='zh-CN'] h1 {
   width: 23px;
   height: 23px;
   color: var(--phone-ink);
-}
-.phone-bottom {
-  position: absolute;
-  inset: auto 17px 25px;
-  border-top: 1px solid var(--phone-line);
-  padding-top: 13px;
-  display: flex;
-  justify-content: center;
-}
-.phone-bottom .icon {
-  width: 17px;
-  height: 17px;
-  color: var(--phone-muted);
 }
 .home-indicator {
   position: absolute;

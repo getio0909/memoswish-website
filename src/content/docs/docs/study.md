@@ -1,13 +1,13 @@
 ---
 title: "Study with the swipe feed"
-description: "Page through cards, read longer answers and change the app’s interface language."
+description: "Read and review cards, adjust the display, and use pronunciation or your own AI provider."
 ---
 
 ## Move between cards
 
 Swipe up for the next card or down for the previous one. A short, light flick can move one card. If you start inside a scrollable card back, the answer scrolls first, and once you reach its end, you can keep swiping to move on. Tap the face or use **Flip** to switch sides. When you return to a card that is still in the loaded feed, Study restores the face and reading position where you left it.
 
-**Flip**, **Favorite** and **More** sit together on the action rail. Mark cards as favorites to find them later. To select text or read examples beyond the card preview, choose **Read full content** in **More**.
+In portrait mode, **Favorite · Flip · More** appear at the bottom on both sides. Mark a card as a favorite to find it again later. On the back, the title and reading progress stay at the top. The full answer and examples share one scroll area, with attribution at the end when available. The thin scrollbar hides when you stop scrolling.
 
 ## Pick up where you left off
 
@@ -15,4 +15,12 @@ If Study has a usable cached card for your current account and workspace, it can
 
 ## Language and text size
 
-Open **My → Settings → Appearance → Language** to switch the interface language between **中文** and **English**. Card text follows your device’s text scaling.
+The app follows your system language by default. To choose **中文** or **English** manually, open **My → Settings → Appearance → Language**. Go to **Learning preferences → Card text size** to adjust card text independently. Community, My, Settings and deck previews use a more compact layout.
+
+## Hear a word or sentence
+
+Tap a title, text passage or quote with pronunciation enabled. The app tries the recording first, then your device’s text-to-speech, then server speech if the instance offers it. In Android Study, you can turn on **Listen mode** to hear marked text as you review. It’s off by default. See [how server speech uses consent and limits](../privacy/#server-speech).
+
+## Use your own AI provider
+
+**Settings → AI assistant** is off by default. To use it, configure an OpenAI-compatible provider and consent to sending card text to it. From the card’s **More** menu, open the explanation to explain the card, get more examples or check a sentence you write. The phone contacts your provider directly and keeps the API key in its secure storage. See [what is sent and how to withdraw consent](../privacy/#phone-direct-ai).
