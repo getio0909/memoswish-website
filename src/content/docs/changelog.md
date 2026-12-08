@@ -5,7 +5,7 @@ description: "Community and Study updates, protocol changes, and public release 
 
 ## 1.0.0
 
-Memoswish is an Apache-2.0 card learning app with a public community and a self-hosted server. The signed community Android app opens the public instance by default, and you can connect it to your own server.
+Memoswish is an Apache-2.0 card learning app with a public community and a self-hosted server. The signed community Android app opens the public instance by default, and you can also connect it to your own server.
 
 | Component | Version |
 | --- | --- |
@@ -17,18 +17,18 @@ See the [App Releases](https://github.com/getio0909/memoswish-app/releases/lates
 
 ### Study and the app
 
-- The interface follows the system language by default, with manual Chinese and English options. Community, My, Settings and deck previews are more compact. You can set the card text size in Learning preferences.
-- In portrait mode, both card faces share the bottom Favorite, Flip and More controls. The back shows the title and reading progress, with the full answer in one scroll area and attribution at the end. The thin scrollbar hides when you stop scrolling. Study supports light flicks and remembers the face and reading position of cards still loaded in the feed.
+- The interface follows the system language by default, and you can switch to Chinese or English manually. Community, My, Settings and deck previews are more compact. You can set the card text size in Learning preferences.
+- In portrait mode, both card faces share the Favorite, Flip and More controls at the bottom. The back shows the title and reading progress, with the full answer in one scroll area and attribution at the end. The thin scrollbar hides when you stop scrolling. Study supports light flicks and remembers the face and reading position of cards still loaded in the feed.
 - Pronunciation uses recordings first, then device text-to-speech. Operators can enable ElevenLabs as a server fallback for approved public content, subject to learner consent and character caps.
-- The optional AI assistant uses an OpenAI-compatible provider configured on your phone to explain a card, give more examples or check a sentence. It is off by default, and the API key stays in the device’s secure storage.
+- The optional AI assistant can explain a card, give more examples or check a sentence, using an OpenAI-compatible provider that you configure on your phone. It is off by default, and the API key stays in the device’s secure storage.
 
 See the [Study guide](../docs/study/) and [privacy guide](../docs/privacy/).
 
 ### Community and sign-up
 
 - Browse, search and try decks as a guest. Signed-in learners can see community cards in the mixed Study feed. New recommendations prefer the app’s current language.
-- Report a specific card in a published version, check for overlap before joining, and preview individual card changes before updating an existing copy. Matching cards keep their review history.
-- When a hosted instance opens registration, sign up on the web or in the app. You confirm the current privacy notice, the terms, and that you are an adult in a supported region. The server saves these confirmations and your account in a single transaction.
+- You can report a specific card in a published version, check for overlap before joining, and preview individual card changes before updating an existing copy. Matching cards keep their review history.
+- When a hosted instance opens registration, you can sign up on the web or in the app. You confirm the current privacy notice, the terms, and that you are an adult in a supported region. The server saves these confirmations and your account in a single transaction.
 
 See the [Community guide](../community/).
 
