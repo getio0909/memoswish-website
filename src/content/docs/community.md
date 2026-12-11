@@ -29,6 +29,8 @@ When the publisher releases a new version, a workspace owner can use **Update** 
 
 ## Community decks
 
+The public instance has 20 English vocabulary decks and 3 English sentence-pattern decks, plus 10 HSK 1 decks with recorded pronunciation.
+
 **Linux 速记** covers common Linux commands. The files and directories material includes recognising file types, listing directories and finding files. For example, `find . -type f` lists regular files below the current directory.
 
 ## Contribute

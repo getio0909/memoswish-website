@@ -19,7 +19,7 @@ The app follows your system language by default. To choose **中文** or **Engli
 
 ## Hear a word or sentence
 
-Tap a title, text passage or quote with pronunciation enabled. The app tries the recording first, then your device’s text-to-speech, then server speech if the instance offers it. In Android Study, you can turn on **Listen mode** to hear marked text as you review. It’s off by default. See [how server speech uses consent and limits](../privacy/#server-speech).
+Tap a title, text passage or quote with pronunciation enabled. On the public instance, the app plays the deck recording when available and otherwise tries your device’s text-to-speech. On a self-hosted instance with server speech enabled, the app can also fall back to server speech. In Android Study, you can turn on **Listen mode** to hear marked text as you review. It’s off by default. See [how server speech uses consent and limits](../privacy/#server-speech).
 
 ## Use your own AI provider
 

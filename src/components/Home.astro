@@ -115,6 +115,14 @@ const steps = [
                 >{t('Explore the community', '了解社区')} <span aria-hidden="true">→</span></a
               >
             </div>
+            <p>
+              {
+                t(
+                  'The public instance has 20 English vocabulary decks and 3 English sentence-pattern decks, plus 10 HSK 1 decks with recorded pronunciation.',
+                  '公共实例现有 20 套英语词汇卡组、3 套英语句型卡组，以及 10 套带发音录音的 HSK 一级卡组。',
+                )
+              }
+            </p>
             <a class="download" href={url('download/')}
               ><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"
                 ><path d="M12 3v12m-4-4 4 4 4-4M5 16v4h14v-4"></path></svg
@@ -155,8 +163,8 @@ const steps = [
             <li>
               {
                 t(
-                  'Tap a word or sentence marked for pronunciation to hear a recording or use your device’s speech engine. An operator can also enable server speech for approved public cards.',
-                  '点按带发音标记的词句，可以听录音或用本机语音朗读。运营者也可以为审核通过的公开卡片启用服务端语音。',
+                  'Tap a word or sentence marked for pronunciation to hear the deck recording or use your device’s text-to-speech.',
+                  '点按带发音标记的词句，可以听卡组自带的录音，或使用本机文字转语音。',
                 )
               }
             </li>

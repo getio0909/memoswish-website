@@ -1,11 +1,11 @@
 ---
 title: "升级"
-description: "为服务端从 RC 升级到 1.0.0 做好准备，并演练升级和回滚。"
+description: "为服务端从 RC 升级到 1.0.1 做好准备，并演练升级和回滚。"
 ---
 
-## 从 v1.0.0-rc.1 升级到 1.0.0
+## 从 v1.0.0-rc.1 升级到 1.0.1
 
-升级的起点是[上一版服务端 RC](https://github.com/getio0909/memoswish-server/releases/tag/v1.0.0-rc.1)。[服务端 Releases](https://github.com/getio0909/memoswish-server/releases/latest) 列出 1.0.0 后，请从那里取得压缩包和配套恢复工具，并按该版的校验和及来源证明核验文件。即使 RC 的版本输出同样是 `1.0.0`，也应保留原二进制。恢复工具会按文件摘要识别它。
+升级的起点是[上一版服务端 RC](https://github.com/getio0909/memoswish-server/releases/tag/v1.0.0-rc.1)。[服务端 Releases](https://github.com/getio0909/memoswish-server/releases/latest) 列出 1.0.1 后，请从那里取得压缩包和配套恢复工具，并按该版的校验和及来源证明核验文件。即使 RC 的版本输出是 `1.0.0`，也应保留原二进制。恢复工具会按文件摘要识别它。
 
 ## 准备现有安装
 

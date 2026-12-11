@@ -3,14 +3,16 @@ title: "变更记录"
 description: "社区与学习功能更新、协议变更和公开发行说明。"
 ---
 
-## 1.0.0
+## 1.0.1
+
+1.0.1 是首个稳定版。安全公告 RUSTSEC-2026-0665 至 RUSTSEC-2026-0669 在 1.0.0 打标签后公布，涉及当时锁定的邮件库 `lettre 0.11.24`。1.0.0 从未公开发布。1.0.1 将 `lettre` 升级到 `0.11.26`，并换用未被撤回的 `ecdsa` 和 `serde` 版本。
 
 忆刷是一款开源卡片学习应用，采用 Apache-2.0 许可，有公共社区，也支持自托管。Android 社区签名版默认打开公共实例，也可以连接自己部署的服务端。
 
 | 组件 | 版本 |
 | --- | --- |
-| 服务端（`memoswishd`） | `1.0.0` |
-| Android（`com.memoswish.app`） | `versionName 1.0.0`、`versionCode 4`（Flutter `1.0.0+4`） |
+| 服务端（`memoswishd`） | `1.0.1` |
+| Android（`com.memoswish.app`） | `versionName 1.0.1`、`versionCode 5`（Flutter `1.0.1+5`） |
 | HTTP JSON 协议 | `2.35.0` |
 
 发布日期和校验和见[客户端 Releases](https://github.com/getio0909/memoswish-app/releases/latest)及[服务端 Releases](https://github.com/getio0909/memoswish-server/releases/latest)。
@@ -19,7 +21,7 @@ description: "社区与学习功能更新、协议变更和公开发行说明。
 
 - 界面语言默认跟随系统，也可手动选择中文或英文。社区、我的、设置和卡组预览的布局更紧凑，卡片字号可在学习偏好中单独调整。
 - 竖屏时，卡片正反面共用底部的「重点 · 翻转 · 更多」操作栏。卡背顶部显示标题和阅读进度，完整答案在同一个滚动区内，署名放在末尾。停止滚动后，细滚动条会自动隐藏。轻扫即可换卡；回看仍在已加载信息流中的卡片时，会恢复卡面和阅读位置。
-- 发音优先播放录音，其次尝试本机文字转语音。运营者可以启用 ElevenLabs，为审核通过的公开内容提供服务端语音；使用时需要学习者授权，并受字符上限限制。
+- 公共实例首发时使用卡组录音和本机文字转语音，ElevenLabs 未启用。自托管运营者可以为审核通过的公开内容启用 ElevenLabs，使用时需要学习者同意，并受字符上限限制。
 - 可选的 AI 助手支持在手机上配置 OpenAI 兼容服务，用来解释卡片、提供更多例句或检查句子。该功能默认关闭，API 密钥保存在设备的安全存储中。
 
 详见[刷卡学习指南](../docs/study/)和[隐私指南](../docs/privacy/)。
@@ -34,7 +36,7 @@ description: "社区与学习功能更新、协议变更和公开发行说明。
 
 ### 下载与升级
 
-1.0.0 的 Tier 1 支持范围包括 Android 签名 APK、Linux x86_64 服务端压缩包，以及使用 SQLite 或 PostgreSQL 配本地资产的单实例部署。Linux aarch64 压缩包和 GHCR 上的 `linux/amd64`、`linux/arm64` 镜像属于 Tier 2，尽力支持。参见[下载与验证](../download/)。
+1.0.1 的 Tier 1 支持范围包括 Android 签名 APK、Linux x86_64 服务端压缩包，以及使用 SQLite 或 PostgreSQL 配本地资产的单实例部署。Linux aarch64 压缩包和 GHCR 上的 `linux/amd64`、`linux/arm64` 镜像属于 Tier 2，尽力支持。参见[下载与验证](../download/)。
 
 从 rc.1 升级前，请停止所有写入，用配套的 RC 工具做冷备份，并保留原密钥、配置和二进制文件。先在隔离恢复的副本上演练，通过后再升级实际安装。更换 Android 旧版前，请先同步待提交的学习反馈。覆盖升级要求包名和签名一致，且 versionCode 递增。参见[服务端升级](../docs/upgrading/)和 [Android 更新](../docs/android/)。
 

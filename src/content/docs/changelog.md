@@ -3,14 +3,16 @@ title: "Changelog"
 description: "Community and Study updates, protocol changes, and public release notes."
 ---
 
-## 1.0.0
+## 1.0.1
+
+1.0.1 is the first stable release. After the 1.0.0 tags were cut, RUSTSEC-2026-0665 through RUSTSEC-2026-0669 were published against the locked mail library, `lettre 0.11.24`. The 1.0.0 releases were never published. Version 1.0.1 ships `lettre 0.11.26` and replaces the yanked versions of `ecdsa` and `serde`.
 
 Memoswish is an Apache-2.0 card learning app with a public community and a self-hosted server. The signed community Android app opens the public instance by default, and you can also connect it to your own server.
 
 | Component | Version |
 | --- | --- |
-| Server (`memoswishd`) | `1.0.0` |
-| Android (`com.memoswish.app`) | `versionName 1.0.0`, `versionCode 4` (Flutter `1.0.0+4`) |
+| Server (`memoswishd`) | `1.0.1` |
+| Android (`com.memoswish.app`) | `versionName 1.0.1`, `versionCode 5` (Flutter `1.0.1+5`) |
 | HTTP JSON protocol | `2.35.0` |
 
 See the [App Releases](https://github.com/getio0909/memoswish-app/releases/latest) and [Server Releases](https://github.com/getio0909/memoswish-server/releases/latest) pages for the release date and checksums.
@@ -19,7 +21,7 @@ See the [App Releases](https://github.com/getio0909/memoswish-app/releases/lates
 
 - The interface follows the system language by default, and you can switch to Chinese or English manually. Community, My, Settings and deck previews are more compact. You can set the card text size in Learning preferences.
 - In portrait mode, both card faces share the Favorite, Flip and More controls at the bottom. The back shows the title and reading progress, with the full answer in one scroll area and attribution at the end. The thin scrollbar hides when you stop scrolling. Study supports light flicks and remembers the face and reading position of cards still loaded in the feed.
-- Pronunciation uses recordings first, then device text-to-speech. Operators can enable ElevenLabs as a server fallback for approved public content, subject to learner consent and character caps.
+- At launch, the public instance uses deck recordings and device text-to-speech for pronunciation, with ElevenLabs disabled. Self-hosting operators can enable ElevenLabs for approved public content, subject to learner consent and character limits.
 - The optional AI assistant can explain a card, give more examples or check a sentence, using an OpenAI-compatible provider that you configure on your phone. It is off by default, and the API key stays in the device’s secure storage.
 
 See the [Study guide](../docs/study/) and [privacy guide](../docs/privacy/).
@@ -34,7 +36,7 @@ See the [Community guide](../community/).
 
 ### Downloads and upgrades
 
-The 1.0.0 release scope covers the signed Android APK and the Linux x86_64 server tarball (Tier 1), with SQLite or PostgreSQL and local assets for single-instance deployments. The Linux aarch64 tarball and GHCR images for `linux/amd64` and `linux/arm64` have best-effort Tier 2 support. See [downloads and verification](../download/).
+The 1.0.1 release scope covers the signed Android APK and the Linux x86_64 server tarball (Tier 1), with SQLite or PostgreSQL and local assets for single-instance deployments. The Linux aarch64 tarball and GHCR images for `linux/amd64` and `linux/arm64` have best-effort Tier 2 support. See [downloads and verification](../download/).
 
 Before upgrading from rc.1, stop all writers, take a cold backup with the matching RC tools, and keep your original keys, configuration and binary. Verify the upgrade on an isolated restore before switching your live installation. On Android, sync pending study feedback before replacing an earlier app. An in-place update requires the same package ID and signer and a higher version code. See [server upgrades](../docs/upgrading/) and [Android updates](../docs/android/).
 

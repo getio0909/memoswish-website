@@ -21,7 +21,7 @@ The **AI assistant** is off by default. If you enable it and consent, your phone
 
 ### Server speech
 
-An operator can enable ElevenLabs for pronunciation of approved public card content. New synthesis requires the learner’s separate external-speech consent and is subject to a monthly character cap for the instance and a daily cap per account. Check your instance’s privacy notice for its providers and retention practices.
+ElevenLabs is disabled on the public instance at launch. Self-hosting operators can enable ElevenLabs for pronunciation of approved public card content. New synthesis requires the learner’s separate external-speech consent and is subject to a monthly character cap for the instance and a daily cap per account. Check your instance’s privacy notice for its providers and retention practices.
 
 ## Change an optional purpose
 

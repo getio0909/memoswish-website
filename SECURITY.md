@@ -4,10 +4,10 @@
 
 | Version | Supported |
 | --- | --- |
-| Latest `1.x` release (until `1.0.0` is final, the latest pre-release) | Yes |
+| Latest `1.x` release | Yes |
 | Older releases (no backport commitment to older minors) | No |
 
-Memoswish is maintained as one Apache-2.0 open-source product (with no separate commercial security tier) by a single maintainer (`@getio0909`) on a best-effort basis, with no guaranteed response time and no staffed backup. The supported release line is the latest `1.x` release (moving forward with the latest `1.x` minor release; until `1.0.0` is final, the latest pre-release).
+Memoswish is maintained as one Apache-2.0 open-source product (with no separate commercial security tier) by a single maintainer (`@getio0909`) on a best-effort basis, with no guaranteed response time and no staffed backup. Support follows the latest `1.x` minor release.
 
 ## Reporting a vulnerability
 

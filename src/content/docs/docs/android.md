@@ -9,11 +9,11 @@ Check [App Releases](https://github.com/getio0909/memoswish-app/releases/latest)
 
 ## Verify the signed APK
 
-Download the APK, `SHA256SUMS` and Sigstore bundle listed for 1.0.0 into a new directory, separate from server downloads. Open a shell there. Set `APK` and `BUNDLE` to the published filenames and `APP_COMMIT` to the **app repository’s** 40-character v1.0.0 commit. Use an authenticated GitHub CLI to verify the manifest and APK against the app workflow.
+Download the APK, `SHA256SUMS` and Sigstore bundle listed for 1.0.1 into a new directory, separate from server downloads. Open a shell there. Set `APK` and `BUNDLE` to the published filenames and `APP_COMMIT` to the **app repository’s** 40-character v1.0.1 commit. Use an authenticated GitHub CLI to verify the manifest and APK against the app workflow.
 
 ~~~sh title="Terminal"
 repo=getio0909/memoswish-app
-ref=refs/tags/v1.0.0
+ref=refs/tags/v1.0.1
 apk=${APK:?Set APK to the published APK filename}
 bundle=${BUNDLE:?Set BUNDLE to the published Sigstore bundle filename}
 verify_app() {
@@ -31,7 +31,7 @@ apksigner verify --verbose --print-certs "$apk"
 aapt2 dump badging "$apk"
 ~~~
 
-The output must show one signer, a verified APK signature scheme v2 or newer, and the signer certificate SHA-256 `02d225adfd0e613904aa73a0838c281b535e87e288c7aa31575fc76a6c5a331b`. In the badging output, check for `com.memoswish.app`, `versionName='1.0.0'`, `versionCode='4'`, a native ABI that matches the device, and no `application-debuggable` flag. After all checks pass, authorize the USB device and sideload the verified file.
+The output must show one signer, a verified APK signature scheme v2 or newer, and the signer certificate SHA-256 `02d225adfd0e613904aa73a0838c281b535e87e288c7aa31575fc76a6c5a331b`. In the badging output, check for `com.memoswish.app`, `versionName='1.0.1'`, `versionCode='5'`, a native ABI that matches the device, and no `application-debuggable` flag. After all checks pass, authorize the USB device and sideload the verified file.
 
 ~~~sh title="Terminal"
 adb install -r "$apk"
