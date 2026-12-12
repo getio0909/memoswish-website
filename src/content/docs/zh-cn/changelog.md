@@ -3,18 +3,18 @@ title: "变更记录"
 description: "社区与学习功能更新、协议变更和公开发行说明。"
 ---
 
-## 1.0.2
+## 1.0.3
 
-1.0.2 是首个稳定版。安全公告 RUSTSEC-2026-0665 至 RUSTSEC-2026-0669 在 1.0.0 打标签后公布，涉及当时锁定的邮件库 `lettre 0.11.24`。1.0.1 候选在另一台手机上试用时，新用户首屏、登录和注册页面在不同屏幕尺寸和字号下出现错位。1.0.0 和 1.0.1 都未公开发布。
+1.0.3 是首个稳定版。安全公告 RUSTSEC-2026-0665 至 RUSTSEC-2026-0669 在 1.0.0 打标签后公布，涉及当时锁定的邮件库 `lettre 0.11.24`。1.0.1 候选在另一台手机上试用时，新用户首屏、登录和注册页面在不同屏幕尺寸和字号下出现错位。1.0.2 通过验收后，维护者决定以 1.0.3 发布相同源码。1.0.0、1.0.1 和 1.0.2 都未公开发布。
 
-1.0.2 将 `lettre` 升级到 `0.11.26`，并换用未被撤回的 `ecdsa` 和 `serde` 版本。新用户首次使用的体验也重新整理过：未登录时，社区卡片使用与学习页相同的「加入 · 翻转 · 更多」操作栏，浏览的社区卡组优先显示界面语言。登录和注册表单在不同屏幕尺寸和字号下保持对齐，提交前会在本机检查邮箱、密码长度和显示名称，出错时说明原因。
+1.0.3 将 `lettre` 升级到 `0.11.26`，并换用未被撤回的 `ecdsa` 和 `serde` 版本。新用户首次使用的体验也重新整理过：未登录时，社区卡片使用与学习页相同的「加入 · 翻转 · 更多」操作栏，浏览的社区卡组优先显示界面语言。登录和注册表单在不同屏幕尺寸和字号下保持对齐，提交前会在本机检查邮箱、密码长度和显示名称，出错时说明原因。
 
 忆刷是一款开源卡片学习应用，采用 Apache-2.0 许可，有公共社区，也支持自托管。Android 社区签名版默认打开公共实例，也可以连接自己部署的服务端。
 
 | 组件 | 版本 |
 | --- | --- |
-| 服务端（`memoswishd`） | `1.0.2` |
-| Android（`com.memoswish.app`） | `versionName 1.0.2`、`versionCode 6`（Flutter `1.0.2+6`） |
+| 服务端（`memoswishd`） | `1.0.3` |
+| Android（`com.memoswish.app`） | `versionName 1.0.3`、`versionCode 7`（Flutter `1.0.3+7`） |
 | HTTP JSON 协议 | `2.36.0` |
 
 发布日期和校验和见[客户端 Releases](https://github.com/getio0909/memoswish-app/releases/latest)及[服务端 Releases](https://github.com/getio0909/memoswish-server/releases/latest)。
@@ -38,7 +38,7 @@ description: "社区与学习功能更新、协议变更和公开发行说明。
 
 ### 下载与升级
 
-1.0.2 的 Tier 1 支持范围包括 Android 签名 APK、Linux x86_64 服务端压缩包，以及使用 SQLite 或 PostgreSQL 配本地资产的单实例部署。Linux aarch64 压缩包和 GHCR 上的 `linux/amd64`、`linux/arm64` 镜像属于 Tier 2，尽力支持。参见[下载与验证](../download/)。
+1.0.3 的 Tier 1 支持范围包括 Android 签名 APK、Linux x86_64 服务端压缩包，以及使用 SQLite 或 PostgreSQL 配本地资产的单实例部署。Linux aarch64 压缩包和 GHCR 上的 `linux/amd64`、`linux/arm64` 镜像属于 Tier 2，尽力支持。参见[下载与验证](../download/)。
 
 从 rc.1 升级前，请停止所有写入，用配套的 RC 工具做冷备份，并保留原密钥、配置和二进制文件。先在隔离恢复的副本上演练，通过后再升级实际安装。更换 Android 旧版前，请先同步待提交的学习反馈。覆盖升级要求包名和签名一致，且 versionCode 递增。参见[服务端升级](../docs/upgrading/)和 [Android 更新](../docs/android/)。
 

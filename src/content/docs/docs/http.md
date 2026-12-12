@@ -16,7 +16,7 @@ For an authenticated installation use the HTTPS base and an appropriate Bearer c
 
 ## App endpoints
 
-Memoswish 1.0.2 uses HTTP JSON protocol `2.36.0`. Read the version advertised by the server you connect to through `GET /v1/server-info`. See the [protocol changes](../../changelog/#http-json-protocol).
+Memoswish 1.0.3 uses HTTP JSON protocol `2.36.0`. Read the version advertised by the server you connect to through `GET /v1/server-info`. See the [protocol changes](../../changelog/#http-json-protocol).
 
 <div class="doc-table" tabindex="0" role="region" aria-label="Scrollable reference table">
 

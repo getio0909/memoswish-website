@@ -9,11 +9,11 @@ description: "验证并安装 Android 签名 APK，或从源码构建客户端�
 
 ## 验证签名 APK
 
-将 1.0.2 发行页上的 APK、`SHA256SUMS` 和 Sigstore 签名包存入新目录，与服务端下载目录分开。在该目录中打开终端，将 `APK` 和 `BUNDLE` 设为已公布的文件名，将 `APP_COMMIT` 设为**客户端仓库** v1.0.2 对应的 40 位提交。使用已登录的 GitHub CLI，验证清单和 APK 是否来自客户端的发布工作流。
+将 1.0.3 发行页上的 APK、`SHA256SUMS` 和 Sigstore 签名包存入新目录，与服务端下载目录分开。在该目录中打开终端，将 `APK` 和 `BUNDLE` 设为已公布的文件名，将 `APP_COMMIT` 设为**客户端仓库** v1.0.3 对应的 40 位提交。使用已登录的 GitHub CLI，验证清单和 APK 是否来自客户端的发布工作流。
 
 ~~~sh title="Terminal"
 repo=getio0909/memoswish-app
-ref=refs/tags/v1.0.2
+ref=refs/tags/v1.0.3
 apk=${APK:?Set APK to the published APK filename}
 bundle=${BUNDLE:?Set BUNDLE to the published Sigstore bundle filename}
 verify_app() {
@@ -31,7 +31,7 @@ apksigner verify --verbose --print-certs "$apk"
 aapt2 dump badging "$apk"
 ~~~
 
-确认只有一个签名者，APK 签名方案 v2 或以上验证通过，签名证书 SHA-256 为 `02d225adfd0e613904aa73a0838c281b535e87e288c7aa31575fc76a6c5a331b`。检查包名 `com.memoswish.app`、`versionName='1.0.2'` 和 `versionCode='5'`，确认原生 ABI 与设备匹配，且没有 `application-debuggable` 标记。全部通过后，授权 USB 设备，再侧载该文件。
+确认只有一个签名者，APK 签名方案 v2 或以上验证通过，签名证书 SHA-256 为 `02d225adfd0e613904aa73a0838c281b535e87e288c7aa31575fc76a6c5a331b`。检查包名 `com.memoswish.app`、`versionName='1.0.3'` 和 `versionCode='5'`，确认原生 ABI 与设备匹配，且没有 `application-debuggable` 标记。全部通过后，授权 USB 设备，再侧载该文件。
 
 ~~~sh title="Terminal"
 adb install -r "$apk"
