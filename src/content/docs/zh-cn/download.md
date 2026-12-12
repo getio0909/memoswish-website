@@ -5,7 +5,7 @@ description: "查找 Android 签名 APK 和自托管服务端的发行版本，�
 
 ## Android
 
-请到[客户端 Releases](https://github.com/getio0909/memoswish-app/releases/latest) 下载 1.0.1 的社区签名 APK `memoswish-1.0.1-community.apk`（`com.memoswish.app`）、`SHA256SUMS` 和来源证明包 `memoswish-1.0.1.sigstore.json`。
+请到[客户端 Releases](https://github.com/getio0909/memoswish-app/releases/latest) 下载 1.0.2 的社区签名 APK `memoswish-1.0.2-community.apk`（`com.memoswish.app`）、`SHA256SUMS` 和来源证明包 `memoswish-1.0.2.sigstore.json`。
 
 Android 社区版默认打开公共实例。开放注册时，可以在网页[注册](https://www.nextarete.com/memoswish/signup)，也可以在客户端注册。你也可以[自行部署服务端](../docs/install-server/)，然后让客户端连接自己的服务器。
 
@@ -22,11 +22,11 @@ gh attestation verify SHA256SUMS --repo getio0909/memoswish-app &&
 
 ## 自托管服务端
 
-请到[服务端 Releases](https://github.com/getio0909/memoswish-server/releases/latest) 查找 1.0.1 的 Linux 压缩包 `memoswishd-1.0.1-x86_64-unknown-linux-gnu.tar.gz` 和 `memoswishd-1.0.1-aarch64-unknown-linux-gnu.tar.gz`，以及配套的部署及恢复工具、校验和、CycloneDX SBOM 和来源证明。请按对应版本的清单核验文件。客户端和服务端的文件请分开存放，因为两边的校验清单都叫 `SHA256SUMS`。
+请到[服务端 Releases](https://github.com/getio0909/memoswish-server/releases/latest) 查找 1.0.2 的 Linux 压缩包 `memoswishd-1.0.2-x86_64-unknown-linux-gnu.tar.gz` 和 `memoswishd-1.0.2-aarch64-unknown-linux-gnu.tar.gz`，以及配套的部署及恢复工具、校验和、CycloneDX SBOM 和来源证明。请按对应版本的清单核验文件。客户端和服务端的文件请分开存放，因为两边的校验清单都叫 `SHA256SUMS`。
 
-<div class="doc-table" tabindex="0" role="region" aria-label="1.0.1 支持级别">
+<div class="doc-table" tabindex="0" role="region" aria-label="1.0.2 支持级别">
 
-| 制品 | 1.0.1 支持范围 |
+| 制品 | 1.0.2 支持范围 |
 | --- | --- |
 | Linux x86_64 压缩包 | Tier 1，适用于 SQLite 或 PostgreSQL 配本地资产的单实例部署。 |
 | Linux aarch64 压缩包 | Tier 2，尽力支持。 |
@@ -35,7 +35,7 @@ gh attestation verify SHA256SUMS --repo getio0909/memoswish-app &&
 
 </div>
 
-部署及恢复工具的支持级别与配套的服务端制品一致。升级说明见 [1.0.1 发行说明](../changelog/)。
+部署及恢复工具的支持级别与配套的服务端制品一致。升级说明见 [1.0.2 发行说明](../changelog/)。
 
 ## 此前的服务端候选版
 

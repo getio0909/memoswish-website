@@ -5,7 +5,7 @@ description: "Find the signed Android APK and self-hosted server releases, and v
 
 ## Android
 
-Find the 1.0.1 signed community APK `memoswish-1.0.1-community.apk` (`com.memoswish.app`), `SHA256SUMS` and the provenance bundle `memoswish-1.0.1.sigstore.json` on [App Releases](https://github.com/getio0909/memoswish-app/releases/latest).
+Find the 1.0.2 signed community APK `memoswish-1.0.2-community.apk` (`com.memoswish.app`), `SHA256SUMS` and the provenance bundle `memoswish-1.0.2.sigstore.json` on [App Releases](https://github.com/getio0909/memoswish-app/releases/latest).
 
 The community Android app opens the public instance by default. When registration is open, [sign up](https://www.nextarete.com/memoswish/signup) on the web or in the app. You can also [host your own server](../docs/install-server/) and connect the app to it.
 
@@ -22,11 +22,11 @@ The signer certificate SHA-256 must be `02d225adfd0e613904aa73a0838c281b535e87e2
 
 ## Self-hosted server
 
-Find the 1.0.1 Linux tarballs `memoswishd-1.0.1-x86_64-unknown-linux-gnu.tar.gz` and `memoswishd-1.0.1-aarch64-unknown-linux-gnu.tar.gz` on [Server Releases](https://github.com/getio0909/memoswish-server/releases/latest), along with matching deployment and recovery tools, checksums, CycloneDX SBOMs and provenance. Use the release’s own inventory to verify the matching files. Keep the app and server in separate download directories, since both use a manifest named `SHA256SUMS`.
+Find the 1.0.2 Linux tarballs `memoswishd-1.0.2-x86_64-unknown-linux-gnu.tar.gz` and `memoswishd-1.0.2-aarch64-unknown-linux-gnu.tar.gz` on [Server Releases](https://github.com/getio0909/memoswish-server/releases/latest), along with matching deployment and recovery tools, checksums, CycloneDX SBOMs and provenance. Use the release’s own inventory to verify the matching files. Keep the app and server in separate download directories, since both use a manifest named `SHA256SUMS`.
 
-<div class="doc-table" tabindex="0" role="region" aria-label="1.0.1 support tiers">
+<div class="doc-table" tabindex="0" role="region" aria-label="1.0.2 support tiers">
 
-| Artifact | 1.0.1 support scope |
+| Artifact | 1.0.2 support scope |
 | --- | --- |
 | Linux x86_64 tarball | Tier 1 for a single instance with SQLite or PostgreSQL and local assets. |
 | Linux aarch64 tarball | Tier 2, best effort. |
@@ -35,7 +35,7 @@ Find the 1.0.1 Linux tarballs `memoswishd-1.0.1-x86_64-unknown-linux-gnu.tar.gz`
 
 </div>
 
-Deployment and recovery materials follow the support tier of their server artifact. See the [1.0.1 release notes](../changelog/) for upgrade information.
+Deployment and recovery materials follow the support tier of their server artifact. See the [1.0.2 release notes](../changelog/) for upgrade information.
 
 ## Previous server release candidate
 

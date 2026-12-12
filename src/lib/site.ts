@@ -1,7 +1,7 @@
 export const rootPath = import.meta.env.BASE_URL.replace(/\/$/, '');
 export const href = (zh: boolean, path = '') => rootPath + '/' + (zh ? 'zh-cn/' : '') + path;
 export const projectRepo = 'https://github.com/getio0909/memoswish';
-export const releaseBadge = '1.0.1';
+export const releaseBadge = '1.0.2';
 export const publicSignupUrl = 'https://www.nextarete.com/memoswish/signup';
 export const nav = [
   ['', 'Home', '首页'],

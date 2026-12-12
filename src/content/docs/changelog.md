@@ -3,17 +3,19 @@ title: "Changelog"
 description: "Community and Study updates, protocol changes, and public release notes."
 ---
 
-## 1.0.1
+## 1.0.2
 
-1.0.1 is the first stable release. After the 1.0.0 tags were cut, RUSTSEC-2026-0665 through RUSTSEC-2026-0669 were published against the locked mail library, `lettre 0.11.24`. The 1.0.0 releases were never published. Version 1.0.1 ships `lettre 0.11.26` and replaces the yanked versions of `ecdsa` and `serde`.
+1.0.2 is the first stable release. After the 1.0.0 tags were cut, RUSTSEC-2026-0665 through RUSTSEC-2026-0669 were published against the locked mail library, `lettre 0.11.24`. When the 1.0.1 candidate was tried on another phone, the first-run, sign-in and registration screens were misaligned at other screen sizes and font scales. Neither 1.0.0 nor 1.0.1 was published.
+
+Version 1.0.2 ships `lettre 0.11.26` and replaces the yanked versions of `ecdsa` and `serde`. The first-run screens were also reworked. When you are signed out, Community cards use the same Join, Flip and More bar as the study feed, and community decks in your interface language come first. The sign-in and registration forms stay aligned across screen sizes and font scales. Before sending, the app checks your email, password length and display name on the device, and it explains what went wrong.
 
 Memoswish is an Apache-2.0 card learning app with a public community and a self-hosted server. The signed community Android app opens the public instance by default, and you can also connect it to your own server.
 
 | Component | Version |
 | --- | --- |
-| Server (`memoswishd`) | `1.0.1` |
-| Android (`com.memoswish.app`) | `versionName 1.0.1`, `versionCode 5` (Flutter `1.0.1+5`) |
-| HTTP JSON protocol | `2.35.0` |
+| Server (`memoswishd`) | `1.0.2` |
+| Android (`com.memoswish.app`) | `versionName 1.0.2`, `versionCode 6` (Flutter `1.0.2+6`) |
+| HTTP JSON protocol | `2.36.0` |
 
 See the [App Releases](https://github.com/getio0909/memoswish-app/releases/latest) and [Server Releases](https://github.com/getio0909/memoswish-server/releases/latest) pages for the release date and checksums.
 
@@ -36,7 +38,7 @@ See the [Community guide](../community/).
 
 ### Downloads and upgrades
 
-The 1.0.1 release scope covers the signed Android APK and the Linux x86_64 server tarball (Tier 1), with SQLite or PostgreSQL and local assets for single-instance deployments. The Linux aarch64 tarball and GHCR images for `linux/amd64` and `linux/arm64` have best-effort Tier 2 support. See [downloads and verification](../download/).
+The 1.0.2 release scope covers the signed Android APK and the Linux x86_64 server tarball (Tier 1), with SQLite or PostgreSQL and local assets for single-instance deployments. The Linux aarch64 tarball and GHCR images for `linux/amd64` and `linux/arm64` have best-effort Tier 2 support. See [downloads and verification](../download/).
 
 Before upgrading from rc.1, stop all writers, take a cold backup with the matching RC tools, and keep your original keys, configuration and binary. Verify the upgrade on an isolated restore before switching your live installation. On Android, sync pending study feedback before replacing an earlier app. An in-place update requires the same package ID and signer and a higher version code. See [server upgrades](../docs/upgrading/) and [Android updates](../docs/android/).
 
@@ -48,6 +50,7 @@ Anki import supports a subset of legacy formats, templates and media. Speech bat
 
 | Version | Change |
 | --- | --- |
+| `2.36.0` | The guest community feed accepts the interface language and lists decks in that language first. |
 | `2.35.0` | Adds optional consent details to password registration. In hosted mode the account and required confirmations are committed together. |
 | `2.34.0` | The signed-in mixed Study feed accepts an optional preferred language for community previews. |
 | `2.33.0` | Adds server pronunciation capabilities, visible-card references, cached audio delivery and character-limit errors. |
