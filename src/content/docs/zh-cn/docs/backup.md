@@ -5,7 +5,14 @@ description: "对 SQLite 或 PostgreSQL 做冷备份，并在隔离环境中恢�
 
 ## 取得与二进制配套的工具
 
-对于 v1.0.0-rc.1，请保存已校验的原二进制，以及 [RC 提交对应的服务端源码](https://github.com/getio0909/memoswish-server/tree/72e52241fe79c90a2c74d5d2ee88fb2a6eea5c7c)。二进制压缩包不含恢复工具。请按下例克隆标签，或沿用 [HTTPS 指南](../https/)中的 `source` 目录。后续命令均在配套源码根目录执行。请一并保留 `scripts/backup-embedded`、`scripts/restore-embedded`、共用的 `scripts/backup-embedded.mjs`、环境检查脚本，以及完整的 `server/crates/memoswish-storage/migrations/` 目录。
+对于 1.0.3，请在 `server-1.0.3` 所在的目录中，把[同一发行版](../../download/#验证服务端下载)中已校验的 `memoswish-deployment-helpers.tar.gz` 解压到新的 `helpers` 目录，后续命令均在该目录执行。工具包含 `scripts/backup-embedded`、`scripts/restore-embedded`、共用脚本以及完整的迁移目录。
+
+~~~sh title="Terminal"
+mkdir helpers && tar -xzf server-1.0.3/memoswish-deployment-helpers.tar.gz -C helpers
+cd helpers
+~~~
+
+仍在使用 v1.0.0-rc.1 的安装，请保存已校验的原二进制，以及 [RC 提交对应的服务端源码](https://github.com/getio0909/memoswish-server/tree/72e52241fe79c90a2c74d5d2ee88fb2a6eea5c7c)。二进制压缩包不含恢复工具。请按下例克隆标签。后续命令均在配套源码根目录执行。请一并保留 `scripts/backup-embedded`、`scripts/restore-embedded`、共用的 `scripts/backup-embedded.mjs`、环境检查脚本，以及完整的 `server/crates/memoswish-storage/migrations/` 目录。
 
 ~~~sh title="Terminal"
 git clone --depth 1 --branch v1.0.0-rc.1 https://github.com/getio0909/memoswish-server.git source

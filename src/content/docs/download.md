@@ -37,6 +37,46 @@ Find the 1.0.3 Linux tarballs `memoswishd-1.0.3-x86_64-unknown-linux-gnu.tar.gz`
 
 Deployment and recovery materials follow the support tier of their server artifact. See the [1.0.3 release notes](../changelog/) for upgrade information.
 
+### Verify the server download
+
+Start in an empty directory. The release assets can be downloaded anonymously. The example fetches the x86_64 archive and the deployment helpers; substitute the aarch64 filename if needed.
+
+~~~sh title="Terminal"
+mkdir server-1.0.3 && cd server-1.0.3
+version=1.0.3
+base=https://github.com/getio0909/memoswish-server/releases/download/v$version
+for file in SHA256SUMS provenance.sigstore.json "memoswishd-$version-x86_64-unknown-linux-gnu.tar.gz" \
+  memoswish-deployment-helpers.tar.gz; do
+  curl -q -fLsS --retry 2 -O "$base/$file" || exit 1
+done
+~~~
+
+In the same shell, use a recent GitHub CLI with attestation support and sign in with `gh auth login`. The bundle authenticates the manifest against the release workflow, tag and commit of the public server repository. `--ignore-missing` skips manifest entries you did not download. Continue only if verification succeeds and every downloaded file reads `OK`.
+
+~~~sh title="Terminal"
+repo=getio0909/memoswish-server
+ref=refs/tags/v1.0.3
+commit=06ae481e3a80d5f7bca03f95d21e118d86f3666e
+verify() {
+  gh attestation verify "$@" --repo "$repo" \
+    --cert-identity "https://github.com/$repo/.github/workflows/release.yml@$ref" \
+    --source-ref "$ref" --source-digest "$commit"
+}
+verify SHA256SUMS --bundle provenance.sigstore.json &&
+  sha256sum -c --ignore-missing SHA256SUMS
+~~~
+
+Continue with [Install the server](../docs/install-server/) or the [loopback quick start](../docs/quick-start/).
+
+### Verify the container image by digest
+
+Use the same `verify` function as above. Authenticate your container client to `ghcr.io` with package read access, separately from the GitHub CLI login. The digest identifies the 1.0.3 multi-platform index.
+
+~~~sh title="Terminal"
+image=ghcr.io/getio0909/memoswish-server@sha256:4a241e216c82d44b4fa3938188fb57b1d5eedb7edd50c57947947fe46f74ba11
+verify "oci://$image" --bundle-from-oci && docker pull "$image"
+~~~
+
 ## Previous server release candidate
 
 The previous [v1.0.0-rc.1 server release](https://github.com/getio0909/memoswish-server/releases/tag/v1.0.0-rc.1) includes the Linux archives, [CycloneDX SBOM](https://github.com/getio0909/memoswish-server/releases/download/v1.0.0-rc.1/memoswishd-1.0.0-rc.1.cdx.json), [checksum manifest](https://github.com/getio0909/memoswish-server/releases/download/v1.0.0-rc.1/SHA256SUMS) and [Sigstore bundle](https://github.com/getio0909/memoswish-server/releases/download/v1.0.0-rc.1/memoswishd-1.0.0-rc.1.sigstore.json).
@@ -71,7 +111,7 @@ verify SHA256SUMS --bundle "memoswishd-$version.sigstore.json" &&
   verify "memoswishd-$version-x86_64-unknown-linux-gnu.tar.gz" --bundle "memoswishd-$version.sigstore.json"
 ~~~
 
-Continue with [Install the server](../docs/install-server/) or the [loopback quick start](../docs/quick-start/).
+Use these steps only to check an existing RC installation before [upgrading](../docs/upgrading/).
 
 ### Verify the previous RC container image by digest
 

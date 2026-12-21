@@ -5,14 +5,13 @@ description: "Create the first workspace owner on loopback, close registration, 
 
 ## Create the first owner on loopback
 
-After [verifying the RC](../../download/), open Bash in a new, empty installation directory next to `server-rc`. The example uses the x86_64 tarball. Keep this directory for both launches. Port 8787 serves the API and port 8788 serves private health checks. Both must be free on loopback.
+After [verifying the 1.0.3 download](../../download/#verify-the-server-download), open Bash in a new, empty installation directory next to `server-1.0.3`. The deployment helpers archive holds the matching templates, Caddy wrapper and recovery tools. The example uses the x86_64 tarball. Keep this directory for both launches. Port 8787 serves the API and port 8788 serves private health checks. Both must be free on loopback.
 
 ~~~sh title="Terminal"
 umask 077
-tar -xzf ../server-rc/memoswishd-1.0.0-rc.1-x86_64-unknown-linux-gnu.tar.gz &&
-git clone --depth 1 --branch v1.0.0-rc.1 https://github.com/getio0909/memoswish-server.git source &&
-test "$(git -C source rev-parse HEAD)" = 72e52241fe79c90a2c74d5d2ee88fb2a6eea5c7c &&
-cp source/deploy/single-instance/{bootstrap,public}.toml . &&
+tar -xzf ../server-1.0.3/memoswishd-1.0.3-x86_64-unknown-linux-gnu.tar.gz &&
+mkdir helpers && tar -xzf ../server-1.0.3/memoswish-deployment-helpers.tar.gz -C helpers &&
+cp helpers/deploy/single-instance/{bootstrap,public}.toml . &&
 ./memoswishd --config ./bootstrap.toml --data-dir "$PWD/data" serve
 ~~~
 
@@ -35,7 +34,7 @@ Edit the installation copy of `public.toml`. Keep `mode = "multi_tenant"`, `regi
 Point the public DNS A record (and AAAA, if reachable) to Caddy, and allow inbound TCP 80/443. Install Caddy (the tagged template specifies 2.11.9), and give its service account permission to bind those ports and write its persistent certificate storage. In a separate shell in the installation directory, set your real hostname below. Run the tagged wrapper with its sibling `legacy-environment.sh` present. The Caddyfile imports `tls-acme.caddy` from the same directory.
 
 ~~~sh title="Terminal"
-cd source/deploy/single-instance
+cd helpers/deploy/single-instance
 export MEMOSWISH_DOMAIN=learn.example.com
 ../../scripts/run-caddy caddy validate --config Caddyfile --adapter caddyfile &&
   ../../scripts/run-caddy caddy run --config Caddyfile --adapter caddyfile
