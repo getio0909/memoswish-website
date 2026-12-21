@@ -37,6 +37,46 @@ gh attestation verify SHA256SUMS --repo getio0909/memoswish-app &&
 
 部署及恢复工具的支持级别与配套的服务端制品一致。升级说明见 [1.0.3 发行说明](../changelog/)。
 
+### 验证服务端下载
+
+请在空目录中操作。发布附件可匿名下载。示例下载 x86_64 压缩包和部署工具包；使用 aarch64 时，请替换文件名。
+
+~~~sh title="Terminal"
+mkdir server-1.0.3 && cd server-1.0.3
+version=1.0.3
+base=https://github.com/getio0909/memoswish-server/releases/download/v$version
+for file in SHA256SUMS provenance.sigstore.json "memoswishd-$version-x86_64-unknown-linux-gnu.tar.gz" \
+  memoswish-deployment-helpers.tar.gz; do
+  curl -q -fLsS --retry 2 -O "$base/$file" || exit 1
+done
+~~~
+
+请在同一个终端中使用支持来源证明的新版 GitHub CLI，并先用 `gh auth login` 登录。下列命令会把清单的签名证书限定到公开服务端仓库的发布工作流、标签和提交。`--ignore-missing` 会跳过未下载的清单条目。确认来源验证成功、已下载的文件均为 `OK` 后再继续。
+
+~~~sh title="Terminal"
+repo=getio0909/memoswish-server
+ref=refs/tags/v1.0.3
+commit=06ae481e3a80d5f7bca03f95d21e118d86f3666e
+verify() {
+  gh attestation verify "$@" --repo "$repo" \
+    --cert-identity "https://github.com/$repo/.github/workflows/release.yml@$ref" \
+    --source-ref "$ref" --source-digest "$commit"
+}
+verify SHA256SUMS --bundle provenance.sigstore.json &&
+  sha256sum -c --ignore-missing SHA256SUMS
+~~~
+
+接下来可以[安装服务端](../docs/install-server/)，或跟随[快速开始](../docs/quick-start/)在本机试用。
+
+### 按摘要验证容器镜像
+
+请沿用上面的 `verify` 函数。除了登录 GitHub CLI，还需用有软件包读取权限的凭据在容器客户端登录 `ghcr.io`。下面的摘要对应 1.0.3 多架构镜像索引。
+
+~~~sh title="Terminal"
+image=ghcr.io/getio0909/memoswish-server@sha256:4a241e216c82d44b4fa3938188fb57b1d5eedb7edd50c57947947fe46f74ba11
+verify "oci://$image" --bundle-from-oci && docker pull "$image"
+~~~
+
 ## 此前的服务端候选版
 
 此前的[服务端候选版 v1.0.0-rc.1](https://github.com/getio0909/memoswish-server/releases/tag/v1.0.0-rc.1) 提供 Linux 压缩包、[CycloneDX SBOM](https://github.com/getio0909/memoswish-server/releases/download/v1.0.0-rc.1/memoswishd-1.0.0-rc.1.cdx.json)、[校验清单](https://github.com/getio0909/memoswish-server/releases/download/v1.0.0-rc.1/SHA256SUMS)和 [Sigstore 签名包](https://github.com/getio0909/memoswish-server/releases/download/v1.0.0-rc.1/memoswishd-1.0.0-rc.1.sigstore.json)。
@@ -71,7 +111,7 @@ verify SHA256SUMS --bundle "memoswishd-$version.sigstore.json" &&
   verify "memoswishd-$version-x86_64-unknown-linux-gnu.tar.gz" --bundle "memoswishd-$version.sigstore.json"
 ~~~
 
-接下来可以[安装服务端](../docs/install-server/)，或跟随[快速开始](../docs/quick-start/)在本机试用。
+这些步骤仅用于在[升级](../docs/upgrading/)前核对已有的 RC 安装。
 
 ### 按摘要验证上一版 RC 容器镜像
 

@@ -5,7 +5,14 @@ description: "Take a cold backup of SQLite or PostgreSQL, then restore the whole
 
 ## Get the tools for the installed binary
 
-For v1.0.0-rc.1, keep the original verified binary and the [server source at the RC commit](https://github.com/getio0909/memoswish-server/tree/72e52241fe79c90a2c74d5d2ee88fb2a6eea5c7c). The binary tarball omits the recovery tools, so either clone the tag below or reuse the `source` checkout from [HTTPS setup](../https/). Run the remaining commands from that checkout. Keep `scripts/backup-embedded`, `scripts/restore-embedded`, their shared `scripts/backup-embedded.mjs` and environment helpers, and the full `server/crates/memoswish-storage/migrations/` tree together.
+For 1.0.3, from the directory that holds `server-1.0.3`, extract the verified `memoswish-deployment-helpers.tar.gz` from the [same release](../../download/#verify-the-server-download) into a new `helpers` directory and run the remaining commands from there. It contains `scripts/backup-embedded`, `scripts/restore-embedded`, their shared helpers and the full migrations tree.
+
+~~~sh title="Terminal"
+mkdir helpers && tar -xzf server-1.0.3/memoswish-deployment-helpers.tar.gz -C helpers
+cd helpers
+~~~
+
+For an installation still on v1.0.0-rc.1, keep the original verified binary and the [server source at the RC commit](https://github.com/getio0909/memoswish-server/tree/72e52241fe79c90a2c74d5d2ee88fb2a6eea5c7c). The binary tarball omits the recovery tools, so clone the tag below. Run the remaining commands from that checkout. Keep `scripts/backup-embedded`, `scripts/restore-embedded`, their shared `scripts/backup-embedded.mjs` and environment helpers, and the full `server/crates/memoswish-storage/migrations/` tree together.
 
 ~~~sh title="Terminal"
 git clone --depth 1 --branch v1.0.0-rc.1 https://github.com/getio0909/memoswish-server.git source
