@@ -5,7 +5,7 @@ description: "为服务端从 RC 升级到 1.0.3 做好准备，并演练升级�
 
 ## 从 v1.0.0-rc.1 升级到 1.0.3
 
-升级的起点是[上一版服务端 RC](https://github.com/getio0909/memoswish-server/releases/tag/v1.0.0-rc.1)。[服务端 Releases](https://github.com/getio0909/memoswish-server/releases/latest) 列出 1.0.3 后，请从那里取得压缩包和配套恢复工具，并按该版的校验和及来源证明核验文件。请保留 RC 的原二进制。它的版本输出是 `1.0.0`，恢复工具会按文件摘要识别它。
+升级的起点是[上一版服务端 RC](https://github.com/getio0909/memoswish-server/releases/tag/v1.0.0-rc.1)。请从[服务端 Releases](https://github.com/getio0909/memoswish-server/releases/tag/v1.0.3) 取得 1.0.3 压缩包和 `memoswish-deployment-helpers.tar.gz`，并按该版的校验和及来源证明核验文件。请保留 RC 的原二进制。它的版本输出是 `1.0.0`，恢复工具会按文件摘要识别它。
 
 ## 准备现有安装
 

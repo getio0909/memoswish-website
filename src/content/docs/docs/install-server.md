@@ -21,7 +21,7 @@ curl --fail http://127.0.0.1:8787/v1/server-info
 curl --fail http://127.0.0.1:8787/readyz
 ~~~
 
-Keep the working directory stable. `./data` holds `learntok.db`, the original keys and local media. For systemd, use absolute paths and give the service account read/write access. The archive includes the daemon, README, license and notices. Use the deployment and recovery tools that match the installed server. For the previous RC, the [matching source directory](https://github.com/getio0909/memoswish-server/tree/72e52241fe79c90a2c74d5d2ee88fb2a6eea5c7c/deploy/single-instance) has the `memoswish-self-host@.service` unit and TOML templates. The [RC recovery scripts](../backup/) also come from that source.
+Keep the working directory stable. `./data` holds `learntok.db`, the original keys and local media. For systemd, use absolute paths and give the service account read/write access. The archive includes the daemon, README, license and notices. Use the deployment and recovery tools that match the installed server. For 1.0.3, `memoswish-deployment-helpers.tar.gz` on the same release has the `memoswish-self-host@.service` unit and TOML templates under `deploy/single-instance/`, and the [recovery scripts](../backup/) under `scripts/`.
 
 ## Build from source
 

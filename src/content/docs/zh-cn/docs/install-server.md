@@ -21,7 +21,7 @@ curl --fail http://127.0.0.1:8787/v1/server-info
 curl --fail http://127.0.0.1:8787/readyz
 ~~~
 
-请保持工作目录固定。`./data` 中保存着 `learntok.db`、原密钥和本地媒体。使用 systemd 时，请指定绝对路径，并确保服务账户对该目录可读写。压缩包内含服务端、README、许可证及第三方声明。请使用与所装版本配套的部署和恢复工具。如果你使用的是此前的服务端候选版，可以在[配套源码](https://github.com/getio0909/memoswish-server/tree/72e52241fe79c90a2c74d5d2ee88fb2a6eea5c7c/deploy/single-instance)中找到 `memoswish-self-host@.service` 服务单元文件和 TOML 模板。[RC 恢复脚本](../backup/)也来自这份源码。
+请保持工作目录固定。`./data` 中保存着 `learntok.db`、原密钥和本地媒体。使用 systemd 时，请指定绝对路径，并确保服务账户对该目录可读写。压缩包内含服务端、README、许可证及第三方声明。请使用与所装版本配套的部署和恢复工具。1.0.3 发行页上的 `memoswish-deployment-helpers.tar.gz` 在 `deploy/single-instance/` 中提供 `memoswish-self-host@.service` 服务单元文件和 TOML 模板，在 `scripts/` 中提供[恢复脚本](../backup/)。
 
 ## 从源码构建
 

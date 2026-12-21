@@ -5,14 +5,13 @@ description: "在本机创建首位工作区所有者，关闭注册，再验证
 
 ## 在回环地址创建首位所有者
 
-按[下载页](../../download/)校验 RC，然后新建一个与 `server-rc` 同级的空安装目录，在其中打开 Bash。示例使用 x86_64 压缩包。两次启动都在这个目录中操作。请确认回环地址上的 API 端口 8787 和健康检查端口 8788 均未被占用。
+按[下载页](../../download/#验证服务端下载)校验 1.0.3 的文件，然后新建一个与 `server-1.0.3` 同级的空安装目录，在其中打开 Bash。部署工具包含配套的模板、Caddy 启动脚本和恢复工具。示例使用 x86_64 压缩包。两次启动都在这个目录中操作。请确认回环地址上的 API 端口 8787 和健康检查端口 8788 均未被占用。
 
 ~~~sh title="Terminal"
 umask 077
-tar -xzf ../server-rc/memoswishd-1.0.0-rc.1-x86_64-unknown-linux-gnu.tar.gz &&
-git clone --depth 1 --branch v1.0.0-rc.1 https://github.com/getio0909/memoswish-server.git source &&
-test "$(git -C source rev-parse HEAD)" = 72e52241fe79c90a2c74d5d2ee88fb2a6eea5c7c &&
-cp source/deploy/single-instance/{bootstrap,public}.toml . &&
+tar -xzf ../server-1.0.3/memoswishd-1.0.3-x86_64-unknown-linux-gnu.tar.gz &&
+mkdir helpers && tar -xzf ../server-1.0.3/memoswish-deployment-helpers.tar.gz -C helpers &&
+cp helpers/deploy/single-instance/{bootstrap,public}.toml . &&
 ./memoswishd --config ./bootstrap.toml --data-dir "$PWD/data" serve
 ~~~
 
@@ -35,7 +34,7 @@ adb reverse tcp:8787 tcp:8787
 将公网 DNS 的 A 记录指向 Caddy；如果有可达的 IPv6，再添加 AAAA 记录。放行入站 TCP 80/443，并安装 Caddy（该标签的模板指定 2.11.9）。请给服务账户授予绑定端口和写入持久证书目录的权限。另开一个终端，回到安装目录，把下面的域名改为实际值。配套的启动脚本依赖同目录中的 `legacy-environment.sh`，Caddyfile 会载入其同目录的 `tls-acme.caddy`。
 
 ~~~sh title="Terminal"
-cd source/deploy/single-instance
+cd helpers/deploy/single-instance
 export MEMOSWISH_DOMAIN=learn.example.com
 ../../scripts/run-caddy caddy validate --config Caddyfile --adapter caddyfile &&
   ../../scripts/run-caddy caddy run --config Caddyfile --adapter caddyfile
