@@ -9,15 +9,22 @@ Group related cards under a deck title. In the editor, put a short prompt on the
 
 ## Import an Anki deck
 
-1. In Anki, export your deck as an Anki Deck Package (`.apkg`) and select **Support older Anki versions**. The importer reads legacy media mappings and `.anki2` or `.anki21` collections. The original APKG limit is **10 MiB**, before Base64 encoding. The decoded MCP limit is the same.
-2. Encode the file as **one line** of Base64 and wrap it in JSON. On GNU/Linux, the following command reads `deck.apkg` and writes the text to paste.
+1. In Anki, export your deck as an Anki Deck Package (`.apkg`) and select **Support older Anki versions**. The importer reads legacy media mappings and `.anki2` or `.anki21` collections. The file can be up to **10 MiB**.
+2. In **My content → Import deck pack**, tap **Choose file** and select the `.apkg` file. A `.json` deck pack of up to 12 MiB works the same way.
+3. Select **Import as drafts** to inspect the cards first, or **Import and publish** if you have permission to publish them.
+4. The app opens the new deck and shows its first page of cards. Check the report for skipped audio or missing images. If the import succeeded but the cards failed to load, tap **Retry** to read that page again. Importing the file again can create another deck.
+
+App versions before 1.1.0 have no file picker. There, encode the file as **one line** of Base64, wrap it in JSON and paste the whole object. On GNU/Linux, this command reads `deck.apkg` and writes the text to paste.
 
 ~~~sh title="Terminal"
 { printf '{"apkg_base64":"'; base64 -w 0 deck.apkg; printf '"}\n'; } > import.json
 ~~~
 
-3. In **My content → Import deck pack**, paste the entire `{"apkg_base64":"…"}` object from `import.json`. Select **Import as drafts** to inspect the cards first, or **Import and publish** if you have permission to publish them.
-4. The app opens the new deck and shows its first page of cards. Check the report for skipped audio or missing images. If the import succeeded but the cards failed to load, tap **Retry** to read that page again. Importing the file again can create another deck.
+MCP clients send the same `apkg_base64` field, and the 10 MiB limit applies to the decoded file.
+
+## Export a deck
+
+Open the deck in **My content** and tap **Export as file**. The app saves a portable JSON deck pack and opens the system share sheet. On Linux it opens a save dialog.
 
 ## Move between servers
 

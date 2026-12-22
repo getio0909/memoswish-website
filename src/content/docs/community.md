@@ -27,6 +27,12 @@ On a server that supports card reports, open the card’s menu and choose **Repo
 
 When the publisher releases a new version, a workspace owner can use **Update** on a supported server to update the existing copy and keep review history. Before confirming, review which cards will be added, edited, archived or kept as they are. For edited cards, the preview shows before-and-after text or code and changes to language or tags. Archived cards leave Study and keep their history. Eligible admins and editors can add the new version as a separate copy.
 
+## Undo a hidden deck or blocked author
+
+Open **My → Manage account → Hidden decks and blocked authors** to show a deck again or unblock an author. The list shows IDs, because the server doesn’t send the titles of hidden decks.
+
+If you published a deck, you can unpublish it from the deck’s **More** menu. New learners can no longer find or add it.
+
 ## Community decks
 
 The public instance's decks include 20 English vocabulary decks and 3 English sentence-pattern decks, plus 10 HSK 1 decks with recorded pronunciation.

@@ -21,7 +21,7 @@ curl --fail http://127.0.0.1:8787/v1/server-info
 curl --fail http://127.0.0.1:8787/readyz
 ~~~
 
-请保持工作目录固定。`./data` 中保存着 `learntok.db`、原密钥和本地媒体。使用 systemd 时，请指定绝对路径，并确保服务账户对该目录可读写。压缩包内含服务端、README、许可证及第三方声明。请使用与所装版本配套的部署和恢复工具。1.0.4 发行页上的 `memoswish-deployment-helpers.tar.gz` 在 `deploy/single-instance/` 中提供 `memoswish-self-host@.service` 服务单元文件和 TOML 模板，在 `scripts/` 中提供[恢复脚本](../backup/)。
+请保持工作目录固定。`./data` 中保存着 `learntok.db`、原密钥和本地媒体。使用 systemd 时，请指定绝对路径，并确保服务账户对该目录可读写。压缩包内含服务端、README、许可证及第三方声明。请使用与所装版本配套的部署和恢复工具。1.1.0 发行页上的 `memoswish-deployment-helpers.tar.gz` 在 `deploy/single-instance/` 中提供 `memoswish-self-host@.service` 服务单元文件和 TOML 模板，在 `scripts/` 中提供[恢复脚本](../backup/)。
 
 ## 从源码构建
 

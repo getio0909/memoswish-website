@@ -3,6 +3,25 @@ title: "Changelog"
 description: "Community and Study updates, protocol changes, and public release notes."
 ---
 
+## 1.1.0
+
+1.1.0 adds deck file import and export, community controls and a usage page. The protocol and data formats are unchanged.
+
+- **Deck files:** choose an `.apkg` or `.json` file to import a deck, or export a deck as a JSON file through the system share sheet. Pasting text still works.
+- **Community controls:** **Manage account** lists the decks you have hidden and the authors you have blocked, so you can undo either. Publishers can discard a pending proposal, unpublish a deck and read the reports learners file on their cards.
+- **Editing:** you can delete a card in the editor, and **More** in the card list adds the next page below the current one.
+- **Usage:** **Manage account → Usage this month** shows how much of the workspace’s monthly limits you have used.
+- **Explanations:** retrying a paid explanation reuses the same request, so it is not charged twice. **Check again** fetches a result that was not ready.
+- **Self-hosting:** when the API and worker run separately, external explanations now work. HTTP speech engines accept an optional voice allowlist in `tts.http[].voices`. MCP resource reads count toward the rate limit and `mcp_calls` usage.
+
+| Component | Version |
+| --- | --- |
+| Server (`memoswishd`) | `1.1.0` |
+| Android (`com.memoswish.app`) | `versionName 1.1.0`, `versionCode 9` (Flutter `1.1.0+9`) |
+| HTTP JSON protocol | `2.36.0` |
+
+The Android app updates 1.0.3 and 1.0.4 in place and works with servers from 1.0.3 onwards. A 1.0.3 or 1.0.4 server upgrades without data migration; see [Upgrading](../docs/upgrading/).
+
 ## 1.0.4
 
 1.0.4 is a maintenance release on the 1.0 line. It fixes registration and session problems and keeps the protocol and data formats unchanged.

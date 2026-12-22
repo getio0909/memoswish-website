@@ -1,15 +1,18 @@
 ---
 title: "Upgrading"
-description: "Upgrade a 1.0.3 server to 1.0.4, or prepare the server RC installation for 1.0.4 and rehearse the upgrade and rollback."
+description: "Upgrade a 1.0.3 or 1.0.4 server to 1.1.0, or prepare the server RC installation for 1.1.0 and rehearse the upgrade and rollback."
 ---
 
-## From 1.0.3 to 1.0.4
+## From 1.0.3 or 1.0.4 to 1.1.0
 
-1.0.4 fixes registration and session problems and needs no data migration. Get the 1.0.4 tarball from [Server Releases](https://github.com/getio0909/memoswish-server/releases/tag/v1.0.4) and verify it as on the [download page](../../download/#verify-the-server-download). Stop the service, take a [cold backup](../backup/), replace the executable, start it with the same configuration and data directory, and check readiness and sign-in. Keep the 1.0.3 executable and backup until you are satisfied.
+1.1.0 needs no data migration, and your existing configuration still works. You can go straight from 1.0.3. Get the 1.1.0 tarball from [Server Releases](https://github.com/getio0909/memoswish-server/releases/tag/v1.1.0) and verify it as on the [download page](../../download/#verify-the-server-download). Stop the service, take a [cold backup](../backup/), replace the executable, start it with the same configuration and data directory, and check readiness and sign-in. Keep the old executable and backup until you are satisfied.
 
-## From v1.0.0-rc.1 to 1.0.4
+- **Split deployments:** stop the API, worker and maintenance roles and upgrade them together. The 1.1.0 API hands external explanations to the worker, and a 1.0.x worker does not pick them up. The API’s legal pages now disclose the external AI recipient when explanations are enabled, so check your privacy notice first.
+- **MCP limits:** reading an MCP resource now counts toward the monthly `mcp_calls` limit. Raise the limit if your clients read resources often.
 
-The starting point is the [previous server RC](https://github.com/getio0909/memoswish-server/releases/tag/v1.0.0-rc.1). Get the 1.0.4 tarball and `memoswish-deployment-helpers.tar.gz` from [Server Releases](https://github.com/getio0909/memoswish-server/releases/tag/v1.0.4). Verify the downloads using the release’s checksums and provenance. Keep the RC binary. Its version output reads `1.0.0`, and the recovery tools identify it by its file digest.
+## From v1.0.0-rc.1 to 1.1.0
+
+The starting point is the [previous server RC](https://github.com/getio0909/memoswish-server/releases/tag/v1.0.0-rc.1). Get the 1.1.0 tarball and `memoswish-deployment-helpers.tar.gz` from [Server Releases](https://github.com/getio0909/memoswish-server/releases/tag/v1.1.0). Verify the downloads using the release’s checksums and provenance. Keep the RC binary. Its version output reads `1.0.0`, and the recovery tools identify it by its file digest.
 
 ## Prepare the existing installation
 
