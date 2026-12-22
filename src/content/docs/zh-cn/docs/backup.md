@@ -5,10 +5,10 @@ description: "对 SQLite 或 PostgreSQL 做冷备份，并在隔离环境中恢�
 
 ## 取得与二进制配套的工具
 
-对于 1.0.3，请在 `server-1.0.3` 所在的目录中，把[同一发行版](../../download/#验证服务端下载)中已校验的 `memoswish-deployment-helpers.tar.gz` 解压到新的 `helpers` 目录，后续命令均在该目录执行。工具包含 `scripts/backup-embedded`、`scripts/restore-embedded`、共用脚本以及完整的迁移目录。
+对于 1.0.4，请在 `server-1.0.4` 所在的目录中，把[同一发行版](../../download/#验证服务端下载)中已校验的 `memoswish-deployment-helpers.tar.gz` 解压到新的 `helpers` 目录，后续命令均在该目录执行。工具包含 `scripts/backup-embedded`、`scripts/restore-embedded`、共用脚本以及完整的迁移目录。
 
 ~~~sh title="Terminal"
-mkdir helpers && tar -xzf server-1.0.3/memoswish-deployment-helpers.tar.gz -C helpers
+mkdir helpers && tar -xzf server-1.0.4/memoswish-deployment-helpers.tar.gz -C helpers
 cd helpers
 ~~~
 

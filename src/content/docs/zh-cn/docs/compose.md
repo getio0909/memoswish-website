@@ -3,7 +3,7 @@ title: "用 Compose 运行服务端"
 description: "在私有容器中创建工作区，在本机或 Caddy 后面运行服务端镜像。"
 ---
 
-GHCR 的 `linux/amd64` 和 `linux/arm64` 镜像均为 **Tier 2，尽力支持，不在 E4 资格验证范围内**。配置默认使用 `MEMOSWISH_VERSION=1.0.3`；如需固定已发布的镜像索引，可设为 `1.0.3@sha256:4a241e216c82d44b4fa3938188fb57b1d5eedb7edd50c57947947fe46f74ba11`。[Compose 目录](https://github.com/getio0909/memoswish/tree/main/deploy/compose)已在主分支公开。请把**整个目录**复制到专用的安装目录，其中包括隐藏的 `.env.example`、`config/`、脚本和所有 YAML 叠加文件。目前可下载的原生压缩包，见[安装服务端](../install-server/)。
+GHCR 的 `linux/amd64` 和 `linux/arm64` 镜像均为 **Tier 2，尽力支持，不在 E4 资格验证范围内**。配置目前仍默认使用 `MEMOSWISH_VERSION=1.0.3`。如需运行当前版本，请在 `.env` 中设为 `MEMOSWISH_VERSION=1.0.4`，或固定已发布的镜像索引 `1.0.4@sha256:06feee593b4b7ff2b91c0b4603f240cb7c46f04c1b2f1d584594d2b1a0047abc`。[Compose 目录](https://github.com/getio0909/memoswish/tree/main/deploy/compose)已在主分支公开。请把**整个目录**复制到专用的安装目录，其中包括隐藏的 `.env.example`、`config/`、脚本和所有 YAML 叠加文件。目前可下载的原生压缩包，见[安装服务端](../install-server/)。
 
 ## 初始化安装
 

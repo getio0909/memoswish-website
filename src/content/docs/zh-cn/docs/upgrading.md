@@ -1,11 +1,15 @@
 ---
 title: "升级"
-description: "为服务端从 RC 升级到 1.0.3 做好准备，并演练升级和回滚。"
+description: "将 1.0.3 服务端升级到 1.0.4，或为服务端从 RC 升级到 1.0.4 做好准备，并演练升级和回滚。"
 ---
 
-## 从 v1.0.0-rc.1 升级到 1.0.3
+## 从 1.0.3 升级到 1.0.4
 
-升级的起点是[上一版服务端 RC](https://github.com/getio0909/memoswish-server/releases/tag/v1.0.0-rc.1)。请从[服务端 Releases](https://github.com/getio0909/memoswish-server/releases/tag/v1.0.3) 取得 1.0.3 压缩包和 `memoswish-deployment-helpers.tar.gz`，并按该版的校验和及来源证明核验文件。请保留 RC 的原二进制。它的版本输出是 `1.0.0`，恢复工具会按文件摘要识别它。
+1.0.4 修复注册与会话问题，无需数据迁移。请从[服务端 Releases](https://github.com/getio0909/memoswish-server/releases/tag/v1.0.4) 取得 1.0.4 压缩包，并按[下载页](../../download/#验证服务端下载)核验。停止服务，做一次[冷备份](../backup/)，替换可执行文件，用相同的配置和数据目录启动，再检查就绪状态和登录。确认无误前，请保留 1.0.3 的可执行文件和备份。
+
+## 从 v1.0.0-rc.1 升级到 1.0.4
+
+升级的起点是[上一版服务端 RC](https://github.com/getio0909/memoswish-server/releases/tag/v1.0.0-rc.1)。请从[服务端 Releases](https://github.com/getio0909/memoswish-server/releases/tag/v1.0.4) 取得 1.0.4 压缩包和 `memoswish-deployment-helpers.tar.gz`，并按该版的校验和及来源证明核验文件。请保留 RC 的原二进制。它的版本输出是 `1.0.0`，恢复工具会按文件摘要识别它。
 
 ## 准备现有安装
 

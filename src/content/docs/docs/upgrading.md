@@ -1,11 +1,15 @@
 ---
 title: "Upgrading"
-description: "Prepare the server RC installation for 1.0.3 and rehearse the upgrade and rollback."
+description: "Upgrade a 1.0.3 server to 1.0.4, or prepare the server RC installation for 1.0.4 and rehearse the upgrade and rollback."
 ---
 
-## From v1.0.0-rc.1 to 1.0.3
+## From 1.0.3 to 1.0.4
 
-The starting point is the [previous server RC](https://github.com/getio0909/memoswish-server/releases/tag/v1.0.0-rc.1). Get the 1.0.3 tarball and `memoswish-deployment-helpers.tar.gz` from [Server Releases](https://github.com/getio0909/memoswish-server/releases/tag/v1.0.3). Verify the downloads using the release’s checksums and provenance. Keep the RC binary. Its version output reads `1.0.0`, and the recovery tools identify it by its file digest.
+1.0.4 fixes registration and session problems and needs no data migration. Get the 1.0.4 tarball from [Server Releases](https://github.com/getio0909/memoswish-server/releases/tag/v1.0.4) and verify it as on the [download page](../../download/#verify-the-server-download). Stop the service, take a [cold backup](../backup/), replace the executable, start it with the same configuration and data directory, and check readiness and sign-in. Keep the 1.0.3 executable and backup until you are satisfied.
+
+## From v1.0.0-rc.1 to 1.0.4
+
+The starting point is the [previous server RC](https://github.com/getio0909/memoswish-server/releases/tag/v1.0.0-rc.1). Get the 1.0.4 tarball and `memoswish-deployment-helpers.tar.gz` from [Server Releases](https://github.com/getio0909/memoswish-server/releases/tag/v1.0.4). Verify the downloads using the release’s checksums and provenance. Keep the RC binary. Its version output reads `1.0.0`, and the recovery tools identify it by its file digest.
 
 ## Prepare the existing installation
 
