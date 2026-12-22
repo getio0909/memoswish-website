@@ -8,9 +8,9 @@ description: "Community and Study updates, protocol changes, and public release 
 1.1.0 adds deck file import and export, community controls and a usage page. The protocol and data formats are unchanged.
 
 - **Deck files:** choose an `.apkg` or `.json` file to import a deck, or export a deck as a JSON file through the system share sheet. Pasting text still works.
-- **Community controls:** **Manage account** lists the decks you have hidden and the authors you have blocked, so you can undo either. Publishers can discard a pending proposal, unpublish a deck and read the reports learners file on their cards.
-- **Editing:** you can delete a card in the editor, and **More** in the card list adds the next page below the current one.
-- **Usage:** **Manage account → Usage this month** shows how much of the workspace’s monthly limits you have used.
+- **Community controls:** **Settings → Manage account** lists the decks you have hidden and the authors you have blocked, so you can undo either. Publishers can discard a pending proposal, unpublish a deck and read the reports learners file on their cards.
+- **Editing:** you can delete a card in the editor, and **Next page** in the card list adds cards below the ones already shown.
+- **Usage:** **Settings → Manage account → Usage this month** shows how much of the workspace’s monthly limits you have used.
 - **Explanations:** retrying a paid explanation reuses the same request, so it is not charged twice. **Check again** fetches a result that was not ready.
 - **Self-hosting:** when the API and worker run separately, external explanations now work. HTTP speech engines accept an optional voice allowlist in `tts.http[].voices`. MCP resource reads count toward the rate limit and `mcp_calls` usage.
 
