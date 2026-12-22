@@ -5,12 +5,12 @@ description: "在本机创建首位工作区所有者，关闭注册，再验证
 
 ## 在回环地址创建首位所有者
 
-按[下载页](../../download/#验证服务端下载)校验 1.0.3 的文件，然后新建一个与 `server-1.0.3` 同级的空安装目录，在其中打开 Bash。部署工具包含配套的模板、Caddy 启动脚本和恢复工具。示例使用 x86_64 压缩包。两次启动都在这个目录中操作。请确认回环地址上的 API 端口 8787 和健康检查端口 8788 均未被占用。
+按[下载页](../../download/#验证服务端下载)校验 1.0.4 的文件，然后新建一个与 `server-1.0.4` 同级的空安装目录，在其中打开 Bash。部署工具包含配套的模板、Caddy 启动脚本和恢复工具。示例使用 x86_64 压缩包。两次启动都在这个目录中操作。请确认回环地址上的 API 端口 8787 和健康检查端口 8788 均未被占用。
 
 ~~~sh title="Terminal"
 umask 077
-tar -xzf ../server-1.0.3/memoswishd-1.0.3-x86_64-unknown-linux-gnu.tar.gz &&
-mkdir helpers && tar -xzf ../server-1.0.3/memoswish-deployment-helpers.tar.gz -C helpers &&
+tar -xzf ../server-1.0.4/memoswishd-1.0.4-x86_64-unknown-linux-gnu.tar.gz &&
+mkdir helpers && tar -xzf ../server-1.0.4/memoswish-deployment-helpers.tar.gz -C helpers &&
 cp helpers/deploy/single-instance/{bootstrap,public}.toml . &&
 ./memoswishd --config ./bootstrap.toml --data-dir "$PWD/data" serve
 ~~~

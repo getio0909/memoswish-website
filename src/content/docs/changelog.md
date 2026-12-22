@@ -3,6 +3,24 @@ title: "Changelog"
 description: "Community and Study updates, protocol changes, and public release notes."
 ---
 
+## 1.0.4
+
+1.0.4 is a maintenance release on the 1.0 line. It fixes registration and session problems and keeps the protocol and data formats unchanged.
+
+- Registering with an email that is already in use now says the sign-in ID is taken, instead of showing a generic server error. Rate limits, refusals and outages each get their own message.
+- The web sign-up form stays valid for an hour and is renewed each time it is shown, so reading the terms first no longer expires it.
+- New sign-in IDs need one @ with text on both sides and no spaces. Display and workspace names are limited to 100 characters without control characters, and a blank workspace name uses the display name.
+- After its cutoff, the legacy registration endpoint refuses the request before it creates an account that could not sign in.
+- The session refresh limit is counted per client, so one client can no longer use up the shared budget and make every user's refresh fail.
+
+| Component | Version |
+| --- | --- |
+| Server (`memoswishd`) | `1.0.4` |
+| Android (`com.memoswish.app`) | `versionName 1.0.4`, `versionCode 8` (Flutter `1.0.4+8`) |
+| HTTP JSON protocol | `2.36.0` |
+
+The Android app updates 1.0.3 in place. A 1.0.3 server upgrades without data migration; see [Upgrading](../docs/upgrading/).
+
 ## 1.0.3
 
 1.0.3 is the first stable release. After the 1.0.0 tags were cut, RUSTSEC-2026-0665 through RUSTSEC-2026-0669 were published against the locked mail library, `lettre 0.11.24`. When the 1.0.1 candidate was tried on another phone, the first-run, sign-in and registration screens were misaligned at other screen sizes and font scales. After 1.0.2 passed its checks, the maintainer chose to publish the same source as 1.0.3. None of 1.0.0, 1.0.1 or 1.0.2 was published.
