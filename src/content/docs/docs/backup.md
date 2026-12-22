@@ -5,10 +5,10 @@ description: "Take a cold backup of SQLite or PostgreSQL, then restore the whole
 
 ## Get the tools for the installed binary
 
-For 1.0.4, from the directory that holds `server-1.0.4`, extract the verified `memoswish-deployment-helpers.tar.gz` from the [same release](../../download/#verify-the-server-download) into a new `helpers` directory and run the remaining commands from there. It contains `scripts/backup-embedded`, `scripts/restore-embedded`, their shared helpers and the full migrations tree.
+For 1.1.0, from the directory that holds `server-1.1.0`, extract the verified `memoswish-deployment-helpers.tar.gz` from the [same release](../../download/#verify-the-server-download) into a new `helpers` directory and run the remaining commands from there. It contains `scripts/backup-embedded`, `scripts/restore-embedded`, their shared helpers and the full migrations tree.
 
 ~~~sh title="Terminal"
-mkdir helpers && tar -xzf server-1.0.4/memoswish-deployment-helpers.tar.gz -C helpers
+mkdir helpers && tar -xzf server-1.1.0/memoswish-deployment-helpers.tar.gz -C helpers
 cd helpers
 ~~~
 
