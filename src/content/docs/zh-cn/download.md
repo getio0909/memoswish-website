@@ -56,7 +56,7 @@ done
 ~~~sh title="Terminal"
 repo=getio0909/memoswish-server
 ref=refs/tags/v1.1.0
-commit=6d0bf42d760710f0c5ed94292686054dc3c148c8
+commit=472269285a67e1d85a1776440929adf7a5da4c13
 verify() {
   gh attestation verify "$@" --repo "$repo" \
     --cert-identity "https://github.com/$repo/.github/workflows/release.yml@$ref" \
