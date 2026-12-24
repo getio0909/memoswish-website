@@ -31,9 +31,4 @@ jobs:
           shot docs-wide 1300 1000 light 'download/|1300|1000'
           shot docs-search 1300 900 dark 'docs/quick-start/|1300|900|search'
           shot four 1300 700 dark '404/|1300|700'
-          ls -la shots
-      - uses: actions/upload-artifact@v4
-        with:
-          name: shots
-          path: shots
-          retention-days: 3
+          cp .preview/shots.mjs shots.mjs && node shots.mjs
