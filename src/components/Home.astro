@@ -4,7 +4,7 @@ import Phone from './Phone.astro';
 import ClientExample from './ClientExample.astro';
 import ThemeSwitch from './ThemeSwitch.astro';
 import ThemeProvider from '@astrojs/starlight/components/ThemeProvider.astro';
-import { href, rootPath, nav, projectRepo, releaseBadge, publicSignupUrl } from '../lib/site';
+import { href, rootPath, nav, projectRepo, publicSignupUrl } from '../lib/site';
 interface Props {
   zh: boolean;
 }
@@ -18,26 +18,57 @@ const description = t(
 );
 const steps = [
   [
-    t('Make decks', '制作卡组'),
+    t('Pick or make a deck', '选卡组，或自己做'),
     t(
-      'Write a prompt and an answer, import an Anki deck or a portable DeckPack, or turn structured notes into cards with MCP.',
-      '写下问题和答案，导入 Anki 卡组或便携 DeckPack，也可以通过 MCP 将结构化笔记拆成卡片。',
+      'Add one from the community, paste a word list, import an Anki deck, or let an AI agent turn your notes into cards.',
+      '从社区加入一套卡组，粘贴词表，导入 Anki 卡组，或让 AI 助手把笔记拆成卡片。',
     ),
   ],
   [
-    t('Swipe the feed', '滑动复习'),
+    t('Swipe and flip', '滑动，翻面'),
     t(
-      'Mix due reviews with new material. Flip a card for its answer while the app prepares the next cards and their audio.',
-      '在到期复习中穿插新内容。翻面查看答案时，客户端会预取后续卡片和音频。',
+      'One card at a time. Tap to see the answer, then swipe up for the next one.',
+      '一次只看一张。点一下看答案，向上滑进入下一张。',
     ),
   ],
   [
-    t('Remember', '安排下次复习'),
+    t('Come back when it matters', '该复习时再见'),
     t(
-      'The server uses feedback from your reviews to estimate a new interval at your chosen retention target.',
-      '服务端结合复习反馈和你选择的目标保持率，估算新的复习间隔。',
+      'FSRS-6 learns from how you did and picks the day each card should return.',
+      'FSRS-6 根据你的表现，决定每张卡片哪天再出现。',
     ),
   ],
+];
+const features = [
+  [
+    'M4 5h11a2 2 0 0 1 2 2v12H6a2 2 0 0 1-2-2zM20 8v11a2 2 0 0 1-2 2H8',
+    t('Read, listen, remember', '看、听、记'),
+    t(
+      'Big, calm cards with examples and spoken pronunciation. Mark what you forgot and it comes back sooner.',
+      '大字卡片配例句和朗读。没记住的点一下，它会更早回来。',
+    ),
+  ],
+  [
+    'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Zm3.5 5.5-2 5-5 2 2-5z',
+    t('Decks ready to go', '卡组现成可用'),
+    t(
+      'Browse the community as a guest, try a few cards, and add the decks you like to your study.',
+      '不用登录也能浏览社区，试刷几张，再把喜欢的卡组加入学习。',
+    ),
+  ],
+  [
+    'M12 3 5 6v5c0 4.6 2.9 8 7 10 4.1-2 7-5.4 7-10V6zM9 12l2 2 4-4',
+    t('Yours to keep', '数据归你'),
+    t(
+      'Review offline, export everything, or run the whole thing on your own server.',
+      '离线也能复习，数据随时导出，也可以全部放在自己的服务器上。',
+    ),
+  ],
+];
+const deckFacts = [
+  ['20', t('English vocabulary decks', '套英语词汇卡组')],
+  ['3', t('English sentence decks', '套英语句型卡组')],
+  ['10', t('HSK 1 decks with recordings', '套带录音的 HSK 一级卡组')],
 ];
 ---
 
@@ -58,9 +89,9 @@ const steps = [
       content={new URL(url(), Astro.site)}
     />
     <meta property="og:image" content={new URL(rootPath + '/social.png', Astro.site)} />
-    <meta name="theme-color" content="#faf8fa" media="(prefers-color-scheme: light)" /><meta
+    <meta name="theme-color" content="#faf8f6" media="(prefers-color-scheme: light)" /><meta
       name="theme-color"
-      content="#0b0a0e"
+      content="#121012"
       media="(prefers-color-scheme: dark)"
     />
     <link rel="icon" href={rootPath + '/favicon.svg'} /><link
@@ -93,100 +124,65 @@ const steps = [
       <main id="main" class="container" data-pagefind-body>
         <section class="hero" aria-labelledby="hero-title">
           <div class="hero-copy">
-            <div class="status">{`${releaseBadge} · Apache-2.0`}</div>
+            <div class="status">{t('Free and open source', '免费开源')}</div>
             <h1 id="hero-title">
               {t('Learn in swipes.', '刷着刷着，')}<br />{t('Remember for good.', '就学会了。')}
             </h1>
             <p class="lede">
               {
                 t(
-                  'Memoswish is a single Apache-2.0 open-source micro-learning app under continuous public development. Swipe through a full-screen deck, listen with word-by-word subtitles, and let FSRS-6 plan your next review.',
-                  'Memoswish 是一款持续公开开发的单一 Apache-2.0 开源微学习应用。上下滑动全屏卡片，跟着朗读看逐词高亮的字幕，再由 FSRS-6 根据你的复习情况安排下一次练习。',
+                  'Swipe through flashcards the way you swipe through a feed. Memoswish remembers how each one went and brings it back when it’s time to review.',
+                  '像刷短视频一样刷卡片。Memoswish 会记住每张卡片你学得怎么样，到该复习的时候再推给你。',
                 )
               }
             </p>
             <div class="hero-actions">
-              <a class="button button-primary" href={publicSignupUrl}
-                >{t('Sign up', '注册')} <span aria-hidden="true">↗</span></a
+              <a class="button button-primary" href={url('download/')}
+                >{t('Get the Android app', '下载 Android 版')}</a
               >
-              <a class="button button-secondary" href={url('docs/install-server/')}
-                >{t('Self-host it', '自己部署')} <span aria-hidden="true">→</span></a
-              >
-              <a class="text-link" href={url('community/')}
-                >{t('Explore the community', '了解社区')} <span aria-hidden="true">→</span></a
+              <a class="button button-secondary" href={publicSignupUrl}
+                >{t('Create an account', '注册账户')} <span aria-hidden="true">↗</span></a
               >
             </div>
-            <p>
-              {
-                t(
-                  "The public instance's decks include 20 English vocabulary decks and 3 English sentence-pattern decks, plus 10 HSK 1 decks with recorded pronunciation.",
-                  '公共实例的卡组包括 20 套英语词汇卡组、3 套英语句型卡组，以及 10 套带发音录音的 HSK 一级卡组。',
-                )
-              }
-            </p>
-            <a class="download" href={url('download/')}
-              ><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"
-                ><path d="M12 3v12m-4-4 4 4 4-4M5 16v4h14v-4"></path></svg
-              >{t('Android downloads', 'Android 下载')}</a
-            >
-            <p class="facts">
-              {
-                t(
-                  'Rust server · Flutter app · SQLite or PostgreSQL · MCP built in',
-                  'Rust 服务端 · Flutter 客户端 · SQLite 或 PostgreSQL · 内置 MCP',
-                )
-              }
+            <p class="hero-note">
+              <a href={url('community/')}>{t('About the community', '了解社区')}</a>
+              <a href={url('docs/install-server/')}>{t('Host it yourself', '自己部署')}</a>
             </p>
           </div>
           <Phone zh={zh} />
         </section>
         <div class="brand-rule"></div>
-        <section class="band split" id="features">
-          <div>
-            <h2>
-              {t('It feels like a feed. It works like a memory coach.', '像刷短视频，却在帮你记住。')}
-            </h2>
-            <div class="subtitle-demo" aria-hidden="true" lang="en">
-              <svg class="icon" viewBox="0 0 24 24"
-                ><path d="M3 10v4m4-8v12m5-15v18m5-15v12m4-8v4"></path></svg
-              ><span>Where <span class="highlight">am I,</span> and what is here?</span>
-            </div>
-          </div>
-          <ul class="feature-statements">
-            <li>
-              {
-                t(
-                  'Save, Flip and More sit at the bottom of both card faces in portrait mode. Read the full answer in one scrolling view, with your reading progress at the top.',
-                  '竖屏时，卡片正反两面共用底部的「收藏 · 翻转 · 更多」操作栏。卡背可滚动阅读完整答案，顶部会显示阅读进度。',
-                )
-              }
-            </li>
-            <li>
-              {
-                t(
-                  'Tap a word or sentence marked for pronunciation to hear the deck recording or use your device’s text-to-speech.',
-                  '点按带发音标记的词句，可以听卡组自带的录音，或使用本机文字转语音。',
-                )
-              }
-            </li>
-            <li>
-              {
-                t(
-                  'Study can mix community previews into your reviews. The app follows your system language by default, with Chinese and English overrides and a separate card text size setting.',
-                  '复习时，学习流可以穿插社区预览。界面语言默认跟随系统，也可以手动选中文或英文，卡片字号可单独调整。',
-                )
-              }
-            </li>
-            <li>
-              {
-                t(
-                  'Turn on the optional AI assistant to ask for an explanation, get more examples or check a sentence. Your phone talks directly to the provider you configure.',
-                  '可选的 AI 助手可以解释卡片、给出更多例句或检查句子。开启后，手机会直接连接你配置的服务。',
-                )
-              }
-              <a class="text-link" href={url('docs/study/')}>{t('Study guide', '刷卡学习指南')} →</a>
-            </li>
+        <section class="band" id="features">
+          <h2 class="features-heading">
+            {t('It feels like a feed. It works like a memory coach.', '像刷短视频，却在帮你记住。')}
+          </h2>
+          <ul class="feature-grid">
+            {
+              features.map(([icon, label, body]) => (
+                <li>
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d={icon} />
+                  </svg>
+                  <h3>{label}</h3>
+                  <p>{body}</p>
+                </li>
+              ))
+            }
           </ul>
+          <dl class="deck-facts" aria-label={t('On the public server', '公共服务器上的卡组')}>
+            {
+              deckFacts.map(([count, label]) => (
+                <div>
+                  <dt>{label}</dt>
+                  <dd>{count}</dd>
+                </div>
+              ))
+            }
+          </dl>
+          <p class="features-links">
+            <a class="text-link" href={url('docs/study/')}>{t('Study guide', '刷卡学习指南')} →</a>
+            <a class="text-link" href={url('docs/decks/')}>{t('Make your own decks', '制作自己的卡组')} →</a>
+          </p>
         </section>
         <section class="band">
           <h2>{t('How it works', '工作方式')}</h2><ol class="steps">

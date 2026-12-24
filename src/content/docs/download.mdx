@@ -3,15 +3,17 @@ title: "Download"
 description: "Find the signed Android APK and self-hosted server releases, and verify your downloads."
 ---
 
+import AppDownload from '../../components/AppDownload.astro';
+
 ## Android
 
-Find the 1.2.0 signed community APK `memoswish-1.2.0-community.apk` (`com.memoswish.app`), `SHA256SUMS` and the provenance bundle `memoswish-1.2.0.sigstore.json` on [App Releases](https://github.com/getio0909/memoswish-app/releases/latest).
+<AppDownload />
 
-The community Android app opens the public instance by default. When registration is open, [sign up](https://www.nextarete.com/memoswish/signup) on the web or in the app. You can also [host your own server](../docs/install-server/) and connect the app to it.
+Open the file on your phone and allow the install when Android asks. The app starts on the public server, where you can browse as a guest. When registration is open, [sign up](https://www.nextarete.com/memoswish/signup) on the web or in the app. You can also [host your own server](../docs/install-server/) and connect the app to it.
 
 ### Verify the APK
 
-Save the APK and its `SHA256SUMS` manifest from the same App release in a new directory. In that directory, use GitHub CLI with attestation support to verify the manifest and check the downloaded files.
+To check the file before you install it, save the APK (`memoswish-1.2.0-community.apk`, package `com.memoswish.app`) and its `SHA256SUMS` manifest from the same [App release](https://github.com/getio0909/memoswish-app/releases/latest) in a new directory. The provenance bundle `memoswish-1.2.0.sigstore.json` is there too. In that directory, use GitHub CLI with attestation support to verify the manifest and check the downloaded files.
 
 ~~~sh title="Terminal"
 gh attestation verify SHA256SUMS --repo getio0909/memoswish-app &&
@@ -79,6 +81,9 @@ verify "oci://$image" --bundle-from-oci && docker pull "$image"
 
 ## Previous server release candidate
 
+<details>
+<summary>Show the 1.0.0-rc.1 files and checks</summary>
+
 The previous [v1.0.0-rc.1 server release](https://github.com/getio0909/memoswish-server/releases/tag/v1.0.0-rc.1) includes the Linux archives, [CycloneDX SBOM](https://github.com/getio0909/memoswish-server/releases/download/v1.0.0-rc.1/memoswishd-1.0.0-rc.1.cdx.json), [checksum manifest](https://github.com/getio0909/memoswish-server/releases/download/v1.0.0-rc.1/SHA256SUMS) and [Sigstore bundle](https://github.com/getio0909/memoswish-server/releases/download/v1.0.0-rc.1/memoswishd-1.0.0-rc.1.sigstore.json).
 
 ### Verify the previous Linux RC
@@ -123,3 +128,5 @@ verify "oci://$image" --bundle-from-oci && docker pull "$image"
 ~~~
 
 See the [Compose guide](../docs/compose/) for the Tier 2 deployment recipe. For another server release, use its published inventory, workflow identity, tag, source commit, attestation bundle and OCI digests.
+
+</details>
