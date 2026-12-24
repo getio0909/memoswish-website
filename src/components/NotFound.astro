@@ -21,7 +21,10 @@ const title = zh ? '找不到这个页面' : 'Page not found';
         location.replace(chineseRoot + '404/');
       }
     </script>
-    <link rel="icon" href={rootPath + '/favicon.svg'} /><ThemeProvider />
+    <link rel="icon" href={rootPath + '/favicon.svg'} /><link
+      rel="apple-touch-icon"
+      href={rootPath + '/apple-touch-icon.png'}
+    /><ThemeProvider />
   </head><body class="outer">
     <header class="container header-inner">
       <a class="brand" href={href(zh)}

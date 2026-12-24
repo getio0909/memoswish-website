@@ -63,7 +63,10 @@ const steps = [
       content="#0b0a0e"
       media="(prefers-color-scheme: dark)"
     />
-    <link rel="icon" href={rootPath + '/favicon.svg'} /><ThemeProvider />
+    <link rel="icon" href={rootPath + '/favicon.svg'} /><link
+      rel="apple-touch-icon"
+      href={rootPath + '/apple-touch-icon.png'}
+    /><ThemeProvider />
   </head>
   <body>
     <a class="skip-link" href="#main">{t('Skip to content', '跳到正文')}</a>

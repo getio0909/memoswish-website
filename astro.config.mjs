@@ -26,7 +26,10 @@ export default defineConfig({
       defaultLocale: 'root',
       locales: { root: { label: 'English', lang: 'en' }, 'zh-cn': { label: '简体中文', lang: 'zh-CN' } },
       favicon: '/favicon.svg',
-      head: [{ tag: 'meta', attrs: { property: 'og:image', content: asset('social.png') } }],
+      head: [
+        { tag: 'meta', attrs: { property: 'og:image', content: asset('social.png') } },
+        { tag: 'link', attrs: { rel: 'apple-touch-icon', href: asset('apple-touch-icon.png') } },
+      ],
       editLink: { baseUrl: 'https://github.com/getio0909/memoswish-website/edit/main/' },
       customCss: ['./src/styles/docs.css'],
       components: Object.fromEntries(
