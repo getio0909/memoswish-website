@@ -1,6 +1,6 @@
 ---
 title: "社区"
-description: "发现并试学社区卡组，或参与忆刷项目。"
+description: "发现并试学社区卡组，或参与 Memoswish 项目。"
 ---
 
 ## 浏览公共社区
@@ -41,7 +41,7 @@ Android 社区签名版默认打开公共实例。访客可以浏览公开信息
 
 ## 参与贡献
 
-忆刷作为单一的 Apache-2.0 开源产品持续公开开发，不设商业版。[忆刷完整仓库](https://github.com/getio0909/memoswish)包含服务端、Flutter 客户端和用户文档。[服务端镜像仓库](https://github.com/getio0909/memoswish-server)和[客户端镜像仓库](https://github.com/getio0909/memoswish-app)是从主仓库同步的只读镜像。普通产品问题和讨论请提交到主仓库。在完成单一公开上游切换（OPEN7）前，所有代码变更均经由唯一可写上游合入后再同步至公开仓库，公开代码仓库暂不接收直接的 Pull Request。贡献按 Apache-2.0（第 5 条，inbound equals outbound）接收，DCO sign-off 自愿，无需签署 CLA。
+Memoswish 作为单一的 Apache-2.0 开源产品持续公开开发，不设商业版。[Memoswish 完整仓库](https://github.com/getio0909/memoswish)包含服务端、Flutter 客户端和用户文档。[服务端镜像仓库](https://github.com/getio0909/memoswish-server)和[客户端镜像仓库](https://github.com/getio0909/memoswish-app)是从主仓库同步的只读镜像。普通产品问题和讨论请提交到主仓库。在完成单一公开上游切换（OPEN7）前，所有代码变更均经由唯一可写上游合入后再同步至公开仓库，公开代码仓库暂不接收直接的 Pull Request。贡献按 Apache-2.0（第 5 条，inbound equals outbound）接收，DCO sign-off 自愿，无需签署 CLA。
 
 参与项目开发，请参阅[项目贡献指南](https://github.com/getio0909/memoswish/blob/main/CONTRIBUTING.md)和[社区行为准则](https://github.com/getio0909/memoswish/blob/main/CODE_OF_CONDUCT.md)。如需修改网站文字、翻译或导航，欢迎提交仅涉及网站的 Pull Request，详见[网站贡献指南](https://github.com/getio0909/memoswish-website/blob/main/CONTRIBUTING.md)。
 

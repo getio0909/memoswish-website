@@ -14,6 +14,7 @@ description: "Community and Study updates, protocol changes, and public release 
 - **Decks:** paste a word list to create a deck, or delete a whole deck.
 - **AI:** more examples and sentence checks also work through the study server when its AI is enabled and you’ve agreed to it.
 - **Names and wording:** history and hidden lists show names instead of internal IDs. Cards are “added to study”, and “publish” is only used for the community.
+- **Product name:** the app is now called Memoswish in Chinese too, including under its icon on the home screen.
 - **Sign-in:** people signing in at once on a shared network wait briefly instead of being refused, and someone guessing your password can’t lock you out of a network you’ve used before.
 - **Integrations:** MCP `learning_stats` accepts a `deck_id`. The HTTP API adds `GET /v1/stats/activity` and `DELETE /v1/decks/{deck_id}`.
 

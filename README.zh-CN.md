@@ -1,10 +1,10 @@
-# 忆刷网站
+# Memoswish 网站
 
 [English](README.md) · [项目网站](https://getio0909.github.io/memoswish-website/)
 
 [![Website CI](https://github.com/getio0909/memoswish-website/actions/workflows/ci.yml/badge.svg)](https://github.com/getio0909/memoswish-website/actions/workflows/ci.yml) [![Deploy website](https://github.com/getio0909/memoswish-website/actions/workflows/deploy.yml/badge.svg)](https://github.com/getio0909/memoswish-website/actions/workflows/deploy.yml) [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 
-这是自托管微学习应用忆刷的中英文网站源码。网站包括动画首页、学习者和运维文档、MCP 工具清单，以及[忆刷完整仓库](https://github.com/getio0909/memoswish)入口。Astro 生成静态 HTML，Starlight 提供文档框架，Expressive Code 渲染代码，Pagefind 生成站内搜索索引。字体和图片随站点一起发布。
+这是自托管微学习应用 Memoswish 的中英文网站源码。网站包括动画首页、学习者和运维文档、MCP 工具清单，以及 [Memoswish 完整仓库](https://github.com/getio0909/memoswish)入口。Astro 生成静态 HTML，Starlight 提供文档框架，Expressive Code 渲染代码，Pagefind 生成站内搜索索引。字体和图片随站点一起发布。
 
 ## 本地开发与验证
 
