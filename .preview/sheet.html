@@ -1,0 +1,4 @@
+<!doctype html><meta charset=utf-8><style>body{margin:0;display:flex;gap:16px;background:#777;align-items:flex-start}iframe{border:0;flex:none;background:#fff}</style><script>
+const q=new URLSearchParams(location.search);localStorage.setItem('starlight-theme',q.get('t')||'light');
+for(const f of q.get('f').split(',')){const [p,w,h,act]=f.split('|');const e=document.createElement('iframe');e.width=w;e.height=h;e.src='/memoswish-website/'+p;e.onload=()=>{const d=e.contentDocument;d.querySelectorAll('img').forEach(i=>i.loading='eager');if(act==='menu')d.querySelector('.docs-menu-button')?.click();if(act==='search')d.querySelector('button[data-open-modal]')?.click();if(act&&act.startsWith('y'))e.contentWindow.scrollTo({top:+act.slice(1),behavior:'instant'})};document.body.append(e)}
+</script>

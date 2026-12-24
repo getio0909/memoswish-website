@@ -1,0 +1,38 @@
+name: UI preview
+on:
+  push:
+    branches: [preview/ui-refresh]
+permissions:
+  contents: read
+jobs:
+  shots:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: |
+          cp .preview/sheet.html dist/sheet.html
+          npx astro preview --port 4321 & sleep 4
+          mkdir shots
+          shot() { google-chrome --headless=new --no-sandbox --hide-scrollbars --lang=en --window-size=$2,$3 --virtual-time-budget=9000 --screenshot=shots/$1.png "http://localhost:4321/memoswish-website/sheet.html?t=$4&f=$5"; }
+          shot home-wide-light 1300 4300 light '|1300|4300'
+          shot home-wide-dark-zh 1300 1500 dark 'zh-cn/|1300|1500'
+          shot home-phone 1230 3000 light '|390|3000,zh-cn/|390|3000,|390|844|y900'
+          shot docs-phone 1640 1000 light 'docs/quick-start/|390|1000,docs/quick-start/|390|1000|menu,download/|390|1000,404/|390|1000'
+          shot docs-wide 1300 1000 light 'download/|1300|1000'
+          shot docs-search 1300 900 dark 'docs/quick-start/|1300|900|search'
+          shot four 1300 700 dark '404/|1300|700'
+          ls -la shots
+      - uses: actions/upload-artifact@v4
+        with:
+          name: shots
+          path: shots
+          retention-days: 3
