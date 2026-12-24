@@ -1,6 +1,6 @@
 ---
 title: "Study with the swipe feed"
-description: "Read and review cards, adjust the display, and use pronunciation or your own AI provider."
+description: "Review what’s due, know when you’re done, and use pronunciation or your own AI provider."
 ---
 
 ## Move between cards
@@ -9,11 +9,31 @@ Swipe up for the next card or down for the previous one. A short, light flick ca
 
 In portrait mode, **Save · Flip · More** appear at the bottom on both sides. Tap **Save** or double-tap the card to add it to your favorites. To find it again, open **My space → Library → Favorites**, where tapping a card opens the full text. On the back, the title and reading progress stay at the top. The full answer and examples share one scroll area, with attribution at the end when available. The thin scrollbar hides when you stop scrolling.
 
+While you drag, a label shows what letting go will do, such as **Release for the next card**.
+
+## Finish for the day
+
+Study shows your own cards and the decks you’ve added: first the ones that are due, then today’s new cards. The deck button at the top counts how many are left. When nothing is left, you see today’s reviews, your streak and when your next review is due.
+
+If you want more, tap **Keep practising** to go through cards that aren’t due yet. Those answers count as reviews too.
+
+A session that ends needs a 1.3.0 server. On an older server, cards keep coming.
+
+## Choose which decks you study
+
+Tap the deck name at the top of Study to see your decks with their due and new cards. Pick one to study it on its own, or stay on **All decks**.
+
+To keep a deck but stop seeing it in **All decks**, use **Leave out of All decks** next to it. Its progress stays as it is, and **Include in All decks** brings it back. This needs a 1.3.0 server.
+
 ## Say when you’ve forgotten
 
-If you turn a card over and didn’t remember the answer, tap **Forgot** on the back. The card comes back soon, and you can undo it until you leave the card.
+If you turn a card over and didn’t remember the answer, tap **Forgot** on the back. The card comes back after about 10 minutes, or sooner if you have nothing else to study. You can undo it until you leave the card.
 
-Holding a card opens its key points. The server counts that as a hard recall, not a forgotten one, so tap **Forgot** as well when you didn’t remember. Before 1.2.0, holding a card counted as forgotten. **Forgot** needs a 1.2.0 server.
+Holding a card opens its key points. The server counts that as a hard recall, not a forgotten one, so tap **Forgot** as well when you didn’t remember. Before 1.2.0, holding a card counted as forgotten. **Forgot** needs a 1.2.0 server, and coming back after 10 minutes needs 1.3.0.
+
+## Undo your last answer
+
+Swiped on too soon? For a few seconds, **Undo last answer** takes you back to the previous card as if you hadn’t answered. It appears after cards where you saw the back or tapped **Forgot**, and only while the answer is still on your phone.
 
 ## See your study activity
 

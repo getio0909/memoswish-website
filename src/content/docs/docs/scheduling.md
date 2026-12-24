@@ -1,11 +1,17 @@
 ---
 title: "How scheduling works"
-description: "The feed combines what is due with new material and reinforcement. Your interactions help the server estimate when to review again."
+description: "Study starts with what’s due, then adds new cards and stops. Your interactions help the server estimate when to review again."
 ---
 
 ## From a swipe to a review
 
-The app records signals such as time spent, repeated playback, flips and adding a card to your favorites. The server derives a rating from feedback and updates FSRS-6 memory state. The result is an estimated interval. Tapping **Forgot** on the back of a card overrides those signals and schedules it to come back soon. Opening the key points or taking a long time counts as a hard recall. The next feed slot can come from due, new, reinforcement or surprise candidates.
+The app records signals such as time spent, repeated playback, flips and adding a card to your favorites. The server derives a rating from feedback and updates FSRS-6 memory state. The result is an estimated interval. Tapping **Forgot** on the back of a card overrides those signals, and the card comes back after about 10 minutes. Opening the key points or taking a long time counts as a hard recall.
+
+Quickly swiping past a card without turning it over means you know it, but only if you’ve studied it before. The first time you swipe past a new card like that, nothing is recorded and it comes back the next day. Swipe past it again then, and it counts as easy. Before 1.3.0, the first quick swipe already counted.
+
+## What comes next
+
+Cards you forgot about 10 minutes ago come first, then due cards, starting with the ones you’re most likely to forget, then today’s new cards. After that you’re done until the next card is due. **Keep practising** goes through cards that aren’t due yet, once each. App versions before 1.3.0, and servers before 1.3.0, use an endless feed that mixes in cards that aren’t due.
 
 ## Adjust your workload
 

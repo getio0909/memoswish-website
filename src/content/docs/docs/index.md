@@ -5,7 +5,7 @@ description: "Memoswish turns a deck of short, two-sided cards into a full-scree
 
 ## Follow a card through the system
 
-The Flutter app shows the front of a card and lets you flip to the full answer. Review your own cards and community previews in the same feed. Cards can hold text, code, formulas and tables. Tap marked text for pronunciation or follow timed subtitles on a speech track. The Rust server stores decks, picks cards for review and updates memory estimates from your interactions.
+The Flutter app shows the front of a card and lets you flip to the full answer. Study your own cards and the decks you’ve added, and browse community cards separately. Cards can hold text, code, formulas and tables. Tap marked text for pronunciation or follow timed subtitles on a speech track. The Rust server stores decks, picks cards for review and updates memory estimates from your interactions.
 
 ## Choose a starting point
 
