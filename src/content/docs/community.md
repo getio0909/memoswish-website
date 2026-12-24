@@ -11,7 +11,7 @@ The signed community Android app opens the public instance by default. You can b
 
 Once you sign in, community previews can appear between your own cards in Study. They use the same layout and let you join a deck, keep studying a deck you’ve joined or update your copy. New recommendations show decks in your current app language first. Other public decks available to you can appear too.
 
-To hide community previews, open **My → Settings → Learning preferences** and turn on **Only my own knowledge**. This setting is saved to your account. You can [authorize an MCP client](../docs/mcp/) for your own workspace.
+To hide community previews, open **My space → Settings → Learning preferences** and turn on **Only my own knowledge**. This setting is saved to your account. You can [authorize an MCP client](../docs/mcp/) for your own workspace.
 
 ## Search and try a deck
 
@@ -29,7 +29,7 @@ When the publisher releases a new version, a workspace owner can use **Update** 
 
 ## Undo a hidden deck or blocked author
 
-Open **My → Settings → Manage account → Hidden decks and blocked authors** to show a deck again or unblock an author. The list shows IDs, because the server doesn’t send the titles of hidden decks.
+Open **My space → Settings → Manage account → Hidden decks and blocked authors** to show a deck again or unblock an author. The list shows IDs, because the server doesn’t send the titles of hidden decks.
 
 If you published a deck, you can unpublish it from the deck’s **More** menu. New learners can no longer find or add it.
 

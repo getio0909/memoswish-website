@@ -5,10 +5,10 @@ description: "The feed combines what is due with new material and reinforcement.
 
 ## From a swipe to a review
 
-The app records signals such as time spent, repeated playback, flips and starring a card. The server derives a rating from feedback and updates FSRS-6 memory state. The result is an estimated interval. The next feed slot can come from due, new, reinforcement or surprise candidates.
+The app records signals such as time spent, repeated playback, flips and adding a card to your favorites. The server derives a rating from feedback and updates FSRS-6 memory state. The result is an estimated interval. The next feed slot can come from due, new, reinforcement or surprise candidates.
 
 ## Adjust your workload
 
-The server's default desired retention is 0.90. A learner can set a personal retention preference. A higher target generally calls for shorter intervals. Changing it affects new decisions without rewriting the history of past reviews.
+The target is the share of cards you want to still remember when they come up for review. The server default is 90%. To set your own, sign in and open **My space → Settings → Learning controls → Desired retention**. A higher target brings cards back sooner, so you review more each day. A change applies to upcoming reviews and leaves your history as it is.
 
-Suspend a card to keep it out of the feed, or bury it to defer it temporarily. Neither action records a successful review. A small eligible deck can produce a short page.
+To take a card out of the feed, open **More → Hide card**. **Bury for 24 hours** brings it back the next day, and **Suspend this card** keeps it hidden until you resume it under **Learning controls → Hidden cards**. Neither counts as a review. A small eligible deck can produce a short page.
