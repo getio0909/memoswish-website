@@ -723,6 +723,18 @@ pre {
   }
 }
 @media (max-width: 650px) {
+  .deck-facts {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .deck-facts div {
+    justify-content: flex-end;
+  }
+  .deck-facts dt {
+    font-size: 13px;
+    line-height: 1.5;
+  }
   .header-inner {
     min-height: 66px;
     gap: 15px;

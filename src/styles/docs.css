@@ -528,3 +528,9 @@ site-search .dialog-frame {
   outline: 2px solid var(--accent);
   outline-offset: -2px;
 }
+site-search dialog:focus-visible {
+  outline: none;
+}
+.sl-markdown-content .sl-anchor-link:not(:hover, :focus-visible) {
+  color: var(--muted);
+}
