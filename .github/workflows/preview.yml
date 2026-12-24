@@ -20,9 +20,10 @@ jobs:
       - run: npm run build
       - run: |
           cp .preview/sheet.html dist/sheet.html
-          npx astro preview --port 4321 & sleep 4
+          mkdir srv && cp -r dist srv/memoswish-website
+          python3 -m http.server 4321 -d srv >/dev/null 2>&1 & sleep 2
           mkdir shots
-          shot() { google-chrome --headless=new --no-sandbox --hide-scrollbars --lang=en --window-size=$2,$3 --virtual-time-budget=9000 --screenshot=shots/$1.png "http://localhost:4321/memoswish-website/sheet.html?t=$4&f=$5"; }
+          shot() { google-chrome --headless=new --no-sandbox --hide-scrollbars --lang=en --window-size=$2,$3 --virtual-time-budget=9000 --screenshot=shots/$1.png "http://localhost:4321/memoswish-website/sheet.html?t=$4&f=$5" 2>/dev/null; }
           shot home-wide-light 1300 4300 light '|1300|4300'
           shot home-wide-dark-zh 1300 1500 dark 'zh-cn/|1300|1500'
           shot home-phone 1230 3000 light '|390|3000,zh-cn/|390|3000,|390|844|y900'
