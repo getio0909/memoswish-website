@@ -7,7 +7,7 @@ description: "Read and review cards, adjust the display, and use pronunciation o
 
 Swipe up for the next card or down for the previous one. A short, light flick can move one card. If you start inside a scrollable card back, the answer scrolls first, and once you reach its end, you can keep swiping to move on. Tap the face or use **Flip** to switch sides. When you return to a card that is still in the loaded feed, Study restores the face and reading position where you left it.
 
-In portrait mode, **Favorite · Flip · More** appear at the bottom on both sides. Mark a card as a favorite to find it again later. On the back, the title and reading progress stay at the top. The full answer and examples share one scroll area, with attribution at the end when available. The thin scrollbar hides when you stop scrolling.
+In portrait mode, **Save · Flip · More** appear at the bottom on both sides. Tap **Save** or double-tap the card to add it to your favorites. To find it again, open **My space → Library → Favorites**. On the back, the title and reading progress stay at the top. The full answer and examples share one scroll area, with attribution at the end when available. The thin scrollbar hides when you stop scrolling.
 
 ## Pick up where you left off
 
@@ -15,7 +15,7 @@ If Study has a usable cached card for your current account and workspace, it can
 
 ## Language and text size
 
-The app follows your system language by default. To choose **中文** or **English** manually, open **My → Settings → Appearance → Language**. Go to **Learning preferences → Card text size** to adjust card text independently.
+The app follows your system language by default. To choose **中文** or **English** manually, open **My space → Settings → Appearance → Language**. Go to **Learning preferences → Card text size** to adjust card text independently.
 
 ## Hear a word or sentence
 
