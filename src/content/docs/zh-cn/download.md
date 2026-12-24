@@ -5,7 +5,7 @@ description: "查找 Android 签名 APK 和自托管服务端的发行版本，�
 
 ## Android
 
-请到[客户端 Releases](https://github.com/getio0909/memoswish-app/releases/latest) 下载 1.1.0 的社区签名 APK `memoswish-1.1.0-community.apk`（`com.memoswish.app`）、`SHA256SUMS` 和来源证明包 `memoswish-1.1.0.sigstore.json`。
+请到[客户端 Releases](https://github.com/getio0909/memoswish-app/releases/latest) 下载 1.2.0 的社区签名 APK `memoswish-1.2.0-community.apk`（`com.memoswish.app`）、`SHA256SUMS` 和来源证明包 `memoswish-1.2.0.sigstore.json`。
 
 Android 社区版默认打开公共实例。开放注册时，可以在网页[注册](https://www.nextarete.com/memoswish/signup)，也可以在客户端注册。你也可以[自行部署服务端](../docs/install-server/)，然后让客户端连接自己的服务器。
 
@@ -22,11 +22,11 @@ gh attestation verify SHA256SUMS --repo getio0909/memoswish-app &&
 
 ## 自托管服务端
 
-请到[服务端 Releases](https://github.com/getio0909/memoswish-server/releases/latest) 查找 1.1.0 的 Linux 压缩包 `memoswishd-1.1.0-x86_64-unknown-linux-gnu.tar.gz` 和 `memoswishd-1.1.0-aarch64-unknown-linux-gnu.tar.gz`，以及配套的部署及恢复工具、校验和、CycloneDX SBOM 和来源证明。请按对应版本的清单核验文件。客户端和服务端的文件请分开存放，因为两边的校验清单都叫 `SHA256SUMS`。
+请到[服务端 Releases](https://github.com/getio0909/memoswish-server/releases/latest) 查找 1.2.0 的 Linux 压缩包 `memoswishd-1.2.0-x86_64-unknown-linux-gnu.tar.gz` 和 `memoswishd-1.2.0-aarch64-unknown-linux-gnu.tar.gz`，以及配套的部署及恢复工具、校验和、CycloneDX SBOM 和来源证明。请按对应版本的清单核验文件。客户端和服务端的文件请分开存放，因为两边的校验清单都叫 `SHA256SUMS`。
 
-<div class="doc-table" tabindex="0" role="region" aria-label="1.1.0 支持级别">
+<div class="doc-table" tabindex="0" role="region" aria-label="1.2.0 支持级别">
 
-| 制品 | 1.1.0 支持范围 |
+| 制品 | 1.2.0 支持范围 |
 | --- | --- |
 | Linux x86_64 压缩包 | Tier 1，适用于 SQLite 或 PostgreSQL 配本地资产的单实例部署。 |
 | Linux aarch64 压缩包 | Tier 2，尽力支持。 |
@@ -35,15 +35,15 @@ gh attestation verify SHA256SUMS --repo getio0909/memoswish-app &&
 
 </div>
 
-部署及恢复工具的支持级别与配套的服务端制品一致。升级说明见 [1.1.0 发行说明](../changelog/)。
+部署及恢复工具的支持级别与配套的服务端制品一致。升级说明见 [1.2.0 发行说明](../changelog/)。
 
 ### 验证服务端下载
 
 请在空目录中操作。发布附件可匿名下载。示例下载 x86_64 压缩包和部署工具包；使用 aarch64 时，请替换文件名。
 
 ~~~sh title="Terminal"
-mkdir server-1.1.0 && cd server-1.1.0
-version=1.1.0
+mkdir server-1.2.0 && cd server-1.2.0
+version=1.2.0
 base=https://github.com/getio0909/memoswish-server/releases/download/v$version
 for file in SHA256SUMS provenance.sigstore.json "memoswishd-$version-x86_64-unknown-linux-gnu.tar.gz" \
   memoswish-deployment-helpers.tar.gz; do
@@ -55,8 +55,8 @@ done
 
 ~~~sh title="Terminal"
 repo=getio0909/memoswish-server
-ref=refs/tags/v1.1.0
-commit=472269285a67e1d85a1776440929adf7a5da4c13
+ref=refs/tags/v1.2.0
+commit=2036ef72d86870d5f5b846589dd0579a3279d6aa
 verify() {
   gh attestation verify "$@" --repo "$repo" \
     --cert-identity "https://github.com/$repo/.github/workflows/release.yml@$ref" \
@@ -70,10 +70,10 @@ verify SHA256SUMS --bundle provenance.sigstore.json &&
 
 ### 按摘要验证容器镜像
 
-请沿用上面的 `verify` 函数。除了登录 GitHub CLI，还需用有软件包读取权限的凭据在容器客户端登录 `ghcr.io`。下面的摘要对应 1.1.0 多架构镜像索引。
+请沿用上面的 `verify` 函数。除了登录 GitHub CLI，还需用有软件包读取权限的凭据在容器客户端登录 `ghcr.io`。下面的摘要对应 1.2.0 多架构镜像索引。
 
 ~~~sh title="Terminal"
-image=ghcr.io/getio0909/memoswish-server@sha256:7132e0d9a23b67848bc6682652361da1a46014f58490f44cf6bf6b566d69a2dc
+image=ghcr.io/getio0909/memoswish-server@sha256:[SET_FROM_THE_1.2.0_RELEASE_NOTES]
 verify "oci://$image" --bundle-from-oci && docker pull "$image"
 ~~~
 

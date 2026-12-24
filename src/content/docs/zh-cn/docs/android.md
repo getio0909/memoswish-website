@@ -9,14 +9,14 @@ description: "验证并安装 Android 签名 APK，或从源码构建客户端�
 
 ## 验证签名 APK
 
-将 [v1.1.0 客户端发行页](https://github.com/getio0909/memoswish-app/releases/tag/v1.1.0)上的 `memoswish-1.1.0-community.apk`、`SHA256SUMS` 和 `memoswish-1.1.0.sigstore.json` 存入新目录，与服务端下载目录分开。在该目录中打开终端，使用已登录的 GitHub CLI，验证清单和 APK 是否来自客户端的发布工作流、标签和提交。
+将 [v1.2.0 客户端发行页](https://github.com/getio0909/memoswish-app/releases/tag/v1.2.0)上的 `memoswish-1.2.0-community.apk`、`SHA256SUMS` 和 `memoswish-1.2.0.sigstore.json` 存入新目录，与服务端下载目录分开。在该目录中打开终端，使用已登录的 GitHub CLI，验证清单和 APK 是否来自客户端的发布工作流、标签和提交。
 
 ~~~sh title="Terminal"
 repo=getio0909/memoswish-app
-ref=refs/tags/v1.1.0
-commit=35ebff55221c4f8d586b584bb4aef95c203784fa
-apk=memoswish-1.1.0-community.apk
-bundle=memoswish-1.1.0.sigstore.json
+ref=refs/tags/v1.2.0
+commit=cf4d65b81a79d3eabb54cc68480fe63c41712d6b
+apk=memoswish-1.2.0-community.apk
+bundle=memoswish-1.2.0.sigstore.json
 verify_app() {
   gh attestation verify "$1" --bundle "$bundle" --repo "$repo" \
     --cert-identity "https://github.com/$repo/.github/workflows/release.yml@$ref" \
@@ -32,7 +32,7 @@ apksigner verify --verbose --print-certs "$apk"
 aapt2 dump badging "$apk"
 ~~~
 
-确认只有一个签名者，APK 签名方案 v2 或以上验证通过，签名证书 SHA-256 为 `02d225adfd0e613904aa73a0838c281b535e87e288c7aa31575fc76a6c5a331b`。检查包名 `com.memoswish.app`、`versionName='1.1.0'` 和 `versionCode='9'`，确认原生 ABI 与设备匹配，且没有 `application-debuggable` 标记。全部通过后，授权 USB 设备，再侧载该文件。
+确认只有一个签名者，APK 签名方案 v2 或以上验证通过，签名证书 SHA-256 为 `02d225adfd0e613904aa73a0838c281b535e87e288c7aa31575fc76a6c5a331b`。检查包名 `com.memoswish.app`、`versionName='1.2.0'` 和 `versionCode='10'`，确认原生 ABI 与设备匹配，且没有 `application-debuggable` 标记。全部通过后，授权 USB 设备，再侧载该文件。
 
 ~~~sh title="Terminal"
 adb install -r "$apk"
