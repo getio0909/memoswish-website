@@ -3,6 +3,29 @@ title: "Changelog"
 description: "Community and Study updates, protocol changes, and public release notes."
 ---
 
+## 1.2.0
+
+1.2.0 lets you say when you’ve forgotten a card, limit new cards per day and follow your study activity. The server upgrade changes the database, so back up first.
+
+- **Forgot:** tap **Forgot** on the back of a card and it comes back soon. You can undo it before you leave the card.
+- **Holding a card:** opening the key points now counts as a hard recall instead of a forgotten one, so the card comes back later than it used to.
+- **Study schedule:** set **New cards per day**, and see a suggested target recall based on your own reviews.
+- **Study activity:** **Study statistics and favorites** shows your streak, recent reviews and the cards due in the next week.
+- **Decks:** paste a word list to create a deck, or delete a whole deck.
+- **AI:** more examples and sentence checks also work through the study server when its AI is enabled and you’ve agreed to it.
+- **Names and wording:** history and hidden lists show names instead of internal IDs. Cards are “added to study”, and “publish” is only used for the community.
+- **Product name:** the app is now called Memoswish in Chinese too, including under its icon on the home screen.
+- **Sign-in:** people signing in at once on a shared network wait briefly instead of being refused, and someone guessing your password can’t lock you out of a network you’ve used before.
+- **Integrations:** MCP `learning_stats` accepts a `deck_id`. The HTTP API adds `GET /v1/stats/activity` and `DELETE /v1/decks/{deck_id}`.
+
+| Component | Version |
+| --- | --- |
+| Server (`memoswishd`) | `1.2.0` |
+| Android (`com.memoswish.app`) | `versionName 1.2.0`, `versionCode 10` (Flutter `1.2.0+10`) |
+| HTTP JSON protocol | `2.37.0` |
+
+The Android app updates 1.0.3, 1.0.4 and 1.1.0 in place and works with servers from 1.0.3 onwards. Older servers can’t open a database that 1.2.0 has upgraded; see [Upgrading](../docs/upgrading/).
+
 ## 1.1.0
 
 1.1.0 adds deck file import and export, community controls and a usage page. The protocol and data formats are unchanged.
@@ -87,6 +110,7 @@ Anki import supports a subset of legacy formats, templates and media. Speech bat
 
 | Version | Change |
 | --- | --- |
+| `2.37.0` | Feedback can mark a card as not remembered, and holding a card counts as hard. Learner preferences add a daily new-card limit and a suggested target. Study activity, deck deletion, examples and sentence checks are available over HTTP. |
 | `2.36.0` | The guest community feed accepts the interface language and lists decks in that language first. |
 | `2.35.0` | Adds optional consent details to password registration. In hosted mode the account and required confirmations are committed together. |
 | `2.34.0` | The signed-in mixed Study feed accepts an optional preferred language for community previews. |

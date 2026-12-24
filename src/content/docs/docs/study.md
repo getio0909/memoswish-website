@@ -7,7 +7,17 @@ description: "Read and review cards, adjust the display, and use pronunciation o
 
 Swipe up for the next card or down for the previous one. A short, light flick can move one card. If you start inside a scrollable card back, the answer scrolls first, and once you reach its end, you can keep swiping to move on. Tap the face or use **Flip** to switch sides. When you return to a card that is still in the loaded feed, Study restores the face and reading position where you left it.
 
-In portrait mode, **Save · Flip · More** appear at the bottom on both sides. Tap **Save** or double-tap the card to add it to your favorites. To find it again, open **My space → Library → Favorites**. On the back, the title and reading progress stay at the top. The full answer and examples share one scroll area, with attribution at the end when available. The thin scrollbar hides when you stop scrolling.
+In portrait mode, **Save · Flip · More** appear at the bottom on both sides. Tap **Save** or double-tap the card to add it to your favorites. To find it again, open **My space → Library → Favorites**, where tapping a card opens the full text. On the back, the title and reading progress stay at the top. The full answer and examples share one scroll area, with attribution at the end when available. The thin scrollbar hides when you stop scrolling.
+
+## Say when you’ve forgotten
+
+If you turn a card over and didn’t remember the answer, tap **Forgot** on the back. The card comes back soon, and you can undo it until you leave the card.
+
+Holding a card opens its key points. The server counts that as a hard recall, not a forgotten one, so tap **Forgot** as well when you didn’t remember. Before 1.2.0, holding a card counted as forgotten. **Forgot** needs a 1.2.0 server.
+
+## See your study activity
+
+Open **Study statistics and favorites** for your current streak, your reviews over the last 14 days and the cards due in the next 7 days. Days follow the clock on your device. If you haven’t reviewed anything yet today, the streak still counts up to yesterday.
 
 ## Pick up where you left off
 
@@ -24,3 +34,5 @@ Tap a title, text passage or quote with pronunciation enabled. At launch, the pu
 ## Use your own AI provider
 
 **Settings → AI assistant** is off by default. To use it, configure an OpenAI-compatible provider and consent to sending card text to it. From the card’s **More** menu, open the explanation view, where you can ask about the card, get more examples or check a sentence you write. The phone contacts your provider directly and keeps the API key in its secure storage. See [what is sent and how to withdraw consent](../privacy/#phone-direct-ai).
+
+Without a provider of your own, **More examples** and **Check my sentence** can use the study server’s AI if the operator has enabled it and you’ve agreed to it. This needs a 1.2.0 server.

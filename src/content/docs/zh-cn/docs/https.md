@@ -5,12 +5,12 @@ description: "在本机创建首位工作区所有者，关闭注册，再验证
 
 ## 在回环地址创建首位所有者
 
-按[下载页](../../download/#验证服务端下载)校验 1.1.0 的文件，然后新建一个与 `server-1.1.0` 同级的空安装目录，在其中打开 Bash。部署工具包含配套的模板、Caddy 启动脚本和恢复工具。示例使用 x86_64 压缩包。两次启动都在这个目录中操作。请确认回环地址上的 API 端口 8787 和健康检查端口 8788 均未被占用。
+按[下载页](../../download/#验证服务端下载)校验 1.2.0 的文件，然后新建一个与 `server-1.2.0` 同级的空安装目录，在其中打开 Bash。部署工具包含配套的模板、Caddy 启动脚本和恢复工具。示例使用 x86_64 压缩包。两次启动都在这个目录中操作。请确认回环地址上的 API 端口 8787 和健康检查端口 8788 均未被占用。
 
 ~~~sh title="Terminal"
 umask 077
-tar -xzf ../server-1.1.0/memoswishd-1.1.0-x86_64-unknown-linux-gnu.tar.gz &&
-mkdir helpers && tar -xzf ../server-1.1.0/memoswish-deployment-helpers.tar.gz -C helpers &&
+tar -xzf ../server-1.2.0/memoswishd-1.2.0-x86_64-unknown-linux-gnu.tar.gz &&
+mkdir helpers && tar -xzf ../server-1.2.0/memoswish-deployment-helpers.tar.gz -C helpers &&
 cp helpers/deploy/single-instance/{bootstrap,public}.toml . &&
 ./memoswishd --config ./bootstrap.toml --data-dir "$PWD/data" serve
 ~~~
@@ -21,7 +21,7 @@ cp helpers/deploy/single-instance/{bootstrap,public}.toml . &&
 adb reverse tcp:8787 tcp:8787
 ~~~
 
-然后在忆刷客户端中选择自托管，填写 `http://127.0.0.1:8787`，注册工作区所有者。退出后重新登录，确认密码可用，再按 Ctrl+C 停止前台服务。原单用户 `local` 工作区的内容须通过[便携 DeckPack 导出和导入](../decks/)转入。
+然后在 Memoswish 客户端中选择自托管，填写 `http://127.0.0.1:8787`，注册工作区所有者。退出后重新登录，确认密码可用，再按 Ctrl+C 停止前台服务。原单用户 `local` 工作区的内容须通过[便携 DeckPack 导出和导入](../decks/)转入。
 
 ## 关闭注册并启动 Caddy
 

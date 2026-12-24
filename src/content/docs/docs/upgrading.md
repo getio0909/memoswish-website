@@ -1,18 +1,29 @@
 ---
 title: "Upgrading"
-description: "Upgrade a 1.0.3 or 1.0.4 server to 1.1.0, or prepare the server RC installation for 1.1.0 and rehearse the upgrade and rollback."
+description: "Upgrade a 1.0.3, 1.0.4 or 1.1.0 server to 1.2.0, go back if you need to, or rehearse the upgrade from the server RC."
 ---
 
-## From 1.0.3 or 1.0.4 to 1.1.0
+## From 1.0.3, 1.0.4 or 1.1.0 to 1.2.0
 
-1.1.0 needs no data migration, and your existing configuration still works. You can go straight from 1.0.3. Get the 1.1.0 tarball from [Server Releases](https://github.com/getio0909/memoswish-server/releases/tag/v1.1.0) and verify it as on the [download page](../../download/#verify-the-server-download). Stop the service, take a [cold backup](../backup/), replace the executable, start it with the same configuration and data directory, and check readiness and sign-in. Keep the old executable and backup until you are satisfied.
+You can go straight to 1.2.0 from any of these versions, and your existing configuration still works. **This upgrade changes the database, and older versions can’t open it afterwards, so take a backup first.**
 
-- **Split deployments:** stop the API, worker and maintenance roles and upgrade them together. The 1.1.0 API hands external explanations to the worker, and a 1.0.x worker does not pick them up. The API’s legal pages now disclose the external AI recipient when explanations are enabled, so check your privacy notice first.
-- **MCP limits:** reading an MCP resource now counts toward the monthly `mcp_calls` limit. Raise the limit if your clients read resources often.
+1. Get the 1.2.0 tarball from [Server Releases](https://github.com/getio0909/memoswish-server/releases/tag/v1.2.0) and verify it as on the [download page](../../download/#verify-the-server-download).
+2. Stop the service and take a [cold backup](../backup/) with the version you’re running now. Keep that version’s executable with the backup.
+3. Replace the executable and start it with the same configuration and data directory. The first start adds four columns to the study preferences. Cards, review history and sign-ins stay as they were.
+4. Check readiness, sign in and open a deck.
 
-## From v1.0.0-rc.1 to 1.1.0
+The app and the server can be upgraded in either order. Apps from 1.0.3 onwards work with a 1.2.0 server, and the 1.2.0 app hides new features on an older server. Cards sent to a phone before the upgrade keep the old scoring, even if their feedback arrives later.
 
-The starting point is the [previous server RC](https://github.com/getio0909/memoswish-server/releases/tag/v1.0.0-rc.1). Get the 1.1.0 tarball and `memoswish-deployment-helpers.tar.gz` from [Server Releases](https://github.com/getio0909/memoswish-server/releases/tag/v1.1.0). Verify the downloads using the release’s checksums and provenance. Keep the RC binary. Its version output reads `1.0.0`, and the recovery tools identify it by its file digest.
+- **Split deployments:** stop the API, worker and maintenance roles, run the 1.2.0 migrator, then start all roles on 1.2.0 together.
+- **From 1.0.x:** 1.1.0 also changed two things. When external explanations are enabled, the API’s legal pages disclose the AI recipient, so check your privacy notice first. Reading an MCP resource counts toward the monthly `mcp_calls` limit, so raise it if your clients read resources often.
+
+### Go back to the earlier version
+
+The earlier version refuses to start on the upgraded database. Stop 1.2.0, then use the earlier version’s executable and helpers to [restore the backup](../backup/) into a new directory, and a new database for PostgreSQL. Anything studied or edited after the backup is lost.
+
+## From v1.0.0-rc.1 to 1.2.0
+
+The starting point is the [previous server RC](https://github.com/getio0909/memoswish-server/releases/tag/v1.0.0-rc.1). Get the 1.2.0 tarball and `memoswish-deployment-helpers.tar.gz` from [Server Releases](https://github.com/getio0909/memoswish-server/releases/tag/v1.2.0). Verify the downloads using the release’s checksums and provenance. Keep the RC binary. Its version output reads `1.0.0`, and the recovery tools identify it by its file digest.
 
 ## Prepare the existing installation
 

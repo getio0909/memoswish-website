@@ -11,7 +11,7 @@ interface Props {
 const { zh } = Astro.props;
 const t = (en: string, cn: string) => (zh ? cn : en);
 const url = (path = '') => href(zh, path);
-const title = t('Memoswish — open-source micro-learning', '忆刷 Memoswish · 开源微学习');
+const title = t('Memoswish — open-source micro-learning', 'Memoswish · 开源微学习');
 const description = t(
   'Swipe through a deck and review with FSRS-6. Browse the public community or connect the app to your own server.',
   '上下滑动复习卡片，让 FSRS-6 安排下次复习。可以浏览公共社区，也可以连接自己部署的服务器。',
@@ -71,9 +71,7 @@ const steps = [
       <header class="site-header">
         <div class="container header-inner">
           <a class="brand" href={url()}
-            ><img class="mark" src={rootPath + '/favicon.svg'} alt="" width="24" height="24" />{
-              t('Memoswish', '忆刷')
-            }</a
+            ><img class="mark" src={rootPath + '/favicon.svg'} alt="" width="24" height="24" />Memoswish</a
           >
           <nav aria-label={t('Site', '网站')}>
             {nav.slice(1).map(([path, en, cn]) => <a href={url(path)}>{t(en, cn)}</a>)}
@@ -100,7 +98,7 @@ const steps = [
               {
                 t(
                   'Memoswish is a single Apache-2.0 open-source micro-learning app under continuous public development. Swipe through a full-screen deck, listen with word-by-word subtitles, and let FSRS-6 plan your next review.',
-                  '忆刷是一款持续公开开发的单一 Apache-2.0 开源微学习应用。上下滑动全屏卡片，跟着朗读看逐词高亮的字幕，再由 FSRS-6 根据你的复习情况安排下一次练习。',
+                  'Memoswish 是一款持续公开开发的单一 Apache-2.0 开源微学习应用。上下滑动全屏卡片，跟着朗读看逐词高亮的字幕，再由 FSRS-6 根据你的复习情况安排下一次练习。',
                 )
               }
             </p>
@@ -156,7 +154,7 @@ const steps = [
               {
                 t(
                   'Save, Flip and More sit at the bottom of both card faces in portrait mode. Read the full answer in one scrolling view, with your reading progress at the top.',
-                  '竖屏时，卡片正反两面共用底部的「重点 · 翻转 · 更多」操作栏。卡背可滚动阅读完整答案，顶部会显示阅读进度。',
+                  '竖屏时，卡片正反两面共用底部的「收藏 · 翻转 · 更多」操作栏。卡背可滚动阅读完整答案，顶部会显示阅读进度。',
                 )
               }
             </li>
@@ -305,7 +303,7 @@ const steps = [
         <section class="band">
           <h2 class="editions-heading">{t('Get the source', '获取源码')}</h2><div class="editions">
             <div class="edition">
-              <h3>{t('Memoswish server', '忆刷服务端')}</h3><ul>
+              <h3>{t('Memoswish server', 'Memoswish 服务端')}</h3><ul>
                 <li>
                   {
                     t(
@@ -328,7 +326,7 @@ const steps = [
               </div>
             </div>
             <div class="edition">
-              <h3>{t('Memoswish app', '忆刷客户端')}</h3><ul>
+              <h3>{t('Memoswish app', 'Memoswish 客户端')}</h3><ul>
                 <li>
                   {
                     t(
@@ -355,7 +353,7 @@ const steps = [
             {
               t(
                 'Memoswish is developed in public under Apache-2.0. Check GitHub Releases for the signed Android APK and server packages.',
-                '忆刷采用 Apache-2.0 许可，持续公开开发。签名 Android APK 和服务端安装包请到 GitHub Releases 查看。',
+                'Memoswish 采用 Apache-2.0 许可，持续公开开发。签名 Android APK 和服务端安装包请到 GitHub Releases 查看。',
               )
             }
           </p>
@@ -364,9 +362,7 @@ const steps = [
       <footer class="container site-footer">
         <div class="footer-top">
           <a class="footer-brand" href={url()}
-            ><img width="24" height="24" src={rootPath + '/favicon.svg'} alt="" />{
-              t('Memoswish', '忆刷')
-            }</a
+            ><img width="24" height="24" src={rootPath + '/favicon.svg'} alt="" />Memoswish</a
           >
           <div class="footer-links">
             <a href={projectRepo}>GitHub ↗</a><a href={url('community/')}
