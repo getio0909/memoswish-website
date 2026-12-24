@@ -854,7 +854,8 @@ pre {
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  html {
+  html,
+  .phone-screens {
     scroll-behavior: auto;
   }
   *,
