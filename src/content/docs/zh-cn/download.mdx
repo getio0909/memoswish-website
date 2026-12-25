@@ -75,7 +75,7 @@ verify SHA256SUMS --bundle provenance.sigstore.json &&
 请沿用上面的 `verify` 函数。除了登录 GitHub CLI，还需用有软件包读取权限的凭据在容器客户端登录 `ghcr.io`。下面的摘要对应 1.4.0 多架构镜像索引。
 
 ~~~sh title="Terminal"
-image=ghcr.io/getio0909/memoswish-server@sha256:SET_FROM_THE_1.4.0_RELEASE_NOTES
+image=ghcr.io/getio0909/memoswish-server@sha256:586a2368f74d7fcff2f959571a1f8979bdaac0071ce81e189f2220a12b6f4d68
 verify "oci://$image" --bundle-from-oci && docker pull "$image"
 ~~~
 
