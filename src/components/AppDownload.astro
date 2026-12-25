@@ -1,0 +1,17 @@
+---
+import { appApk, appApkSize, projectApp, releaseBadge } from '../lib/site';
+const zh = Astro.currentLocale === 'zh-cn';
+const t = (en: string, cn: string) => (zh ? cn : en);
+---
+
+<div class="download-card not-content">
+  <div>
+    <strong>{t('Memoswish for Android', 'Memoswish Android 版')}</strong>
+    <span>{t(`Version ${releaseBadge} · APK, ${appApkSize}`, `版本 ${releaseBadge} · APK，${appApkSize}`)}</span>
+  </div>
+  <a class="download-button" href={appApk}>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-4-4 4 4 4-4M5 16v4h14v-4"></path></svg>
+    {t('Download APK', '下载 APK')}
+  </a>
+  <a class="download-all" href={projectApp + '/releases/latest'}>{t('All files and older versions', '全部文件和旧版本')} ↗</a>
+</div>

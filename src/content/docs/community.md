@@ -7,11 +7,11 @@ description: "Find and try community decks, or take part in the Memoswish projec
 
 The signed community Android app opens the public instance by default. You can browse the public feed and search as a guest. To join, follow or publish a deck, sign in or [sign up](https://www.nextarete.com/memoswish/signup). When the hosted instance opens registration, you can create an account on the web or in the app. Signing up asks you to acknowledge the privacy notice, accept the terms of service and confirm that you’re an adult in a supported region. These confirmations are saved with your account. You can also [connect to your own server](../docs/connect/).
 
-## See community cards in Study
+## Swipe through community cards
 
-Once you sign in, community previews can appear between your own cards in Study. They use the same layout and let you join a deck, keep studying a deck you’ve joined or update your copy. New recommendations show decks in your current app language first. Other public decks available to you can appear too.
+Once you sign in, tap the **Browse community cards** icon at the top of the Community page to swipe through cards from public decks. They look like study cards, and you can add a deck, keep studying one you’ve added or update your copy. Decks in your current app language come first. Browsing never counts as a review, and your study queue only gets cards from decks you add. This needs a 1.3.0 server. On older servers, look through the deck list instead.
 
-To hide community previews, open **My space → Settings → Learning preferences** and turn on **Only my own knowledge**. This setting is saved to your account. You can [authorize an MCP client](../docs/mcp/) for your own workspace.
+To hide the community, open **My space → Settings → Learning preferences** and turn on **Hide the community**. Decks you’ve added stay in your study list. This setting is saved to your account. You can [authorize an MCP client](../docs/mcp/) for your own workspace.
 
 ## Search and try a deck
 
@@ -23,13 +23,15 @@ On a server that supports card reports, open the card’s menu and choose **Repo
 
 ## Join a deck or update your copy
 
+To add several decks at once, tap the **Select several decks** icon at the top, or press and hold a deck. You can pick up to 20. If one can’t be added, it stays selected with the reason, so you can try again. A deck that shares cards with one you already have has to be added on its own.
+
 **Start learning** adds a private copy to your workspace. Before joining, the app can warn you if you already have a copy from the same source or a deck with substantial overlap. The check only compares decks that belong to your account in the workspace you selected. You can open an existing deck, cancel or choose **Join anyway**.
 
 When the publisher releases a new version, a workspace owner can use **Update** on a supported server to update the existing copy and keep review history. Before confirming, review which cards will be added, edited, archived or kept as they are. For edited cards, the preview shows before-and-after text or code and changes to language or tags. Archived cards leave Study and keep their history. Eligible admins and editors can add the new version as a separate copy.
 
 ## Undo a hidden deck or blocked author
 
-Open **My space → Settings → Manage account → Hidden decks and blocked authors** to show a deck again or unblock an author. The list shows IDs, because the server doesn’t send the titles of hidden decks.
+Open **My space → Settings → Manage account → Hidden decks and blocked authors** to show a deck again or unblock an author. The list shows deck titles and author names, or IDs on servers before 1.2.0.
 
 If you published a deck, you can unpublish it from the deck’s **More** menu. New learners can no longer find or add it.
 

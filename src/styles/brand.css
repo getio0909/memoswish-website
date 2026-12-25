@@ -25,26 +25,30 @@
   --body: Inter, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;
   --display: 'Bricolage Grotesque', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;
   --mono: 'JetBrains Mono', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', monospace;
-  --stripe: linear-gradient(110deg, #ff2f7d, #ff8a3d);
-  --bg: #faf8fa;
+  --stripe: linear-gradient(110deg, #e0003a, #ff5a36);
+  --bg: #faf8f6;
   --surface: #fff;
-  --sunken: #f2eef4;
-  --ink: #17141b;
-  --muted: #5e5767;
-  --line: #e6e0e8;
-  --accent: #c2185b;
-  --note: #fdf0f5;
+  --sunken: #f3efec;
+  --ink: #1f1a1b;
+  --muted: #5c5354;
+  --line: #e6e0dd;
+  --accent: #cf0038;
+  --note: #fff0f0;
+  --button: #cf0038;
+  --button-ink: #fff;
   color-scheme: light;
 }
 :root[data-theme='dark'] {
-  --bg: #0b0a0e;
-  --surface: #141218;
-  --sunken: #100e14;
-  --ink: #f3f0f5;
-  --muted: #a59dae;
-  --line: #2a2630;
-  --accent: #ff6fa3;
-  --note: #1e1219;
+  --bg: #121012;
+  --surface: #1d1a1c;
+  --sunken: #181517;
+  --ink: #f5f0f0;
+  --muted: #b5aaac;
+  --line: #3a3537;
+  --accent: #ff6b7d;
+  --note: #2a1a1e;
+  --button: #ff6b7d;
+  --button-ink: #2b0009;
   color-scheme: dark;
 }
 :focus-visible {
@@ -73,5 +77,9 @@
   display: none;
 }
 .theme-switch[hidden] {
+  display: none;
+}
+:root[data-theme='dark'] .only-light,
+:root:not([data-theme='dark']) .only-dark {
   display: none;
 }

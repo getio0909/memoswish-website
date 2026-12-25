@@ -3,15 +3,17 @@ title: "Download"
 description: "Find the signed Android APK and self-hosted server releases, and verify your downloads."
 ---
 
+import AppDownload from '../../components/AppDownload.astro';
+
 ## Android
 
-Find the 1.2.0 signed community APK `memoswish-1.2.0-community.apk` (`com.memoswish.app`), `SHA256SUMS` and the provenance bundle `memoswish-1.2.0.sigstore.json` on [App Releases](https://github.com/getio0909/memoswish-app/releases/latest).
+<AppDownload />
 
-The community Android app opens the public instance by default. When registration is open, [sign up](https://www.nextarete.com/memoswish/signup) on the web or in the app. You can also [host your own server](../docs/install-server/) and connect the app to it.
+Open the file on your phone and allow the install when Android asks. The app starts on the public server, where you can browse as a guest. When registration is open, [sign up](https://www.nextarete.com/memoswish/signup) on the web or in the app. You can also [host your own server](../docs/install-server/) and connect the app to it.
 
 ### Verify the APK
 
-Save the APK and its `SHA256SUMS` manifest from the same App release in a new directory. In that directory, use GitHub CLI with attestation support to verify the manifest and check the downloaded files.
+To check the file before you install it, save the APK (`memoswish-1.3.0-community.apk`, package `com.memoswish.app`) and its `SHA256SUMS` manifest from the same [App release](https://github.com/getio0909/memoswish-app/releases/latest) in a new directory. The provenance bundle `memoswish-1.3.0.sigstore.json` is there too. In that directory, use GitHub CLI with attestation support to verify the manifest and check the downloaded files.
 
 ~~~sh title="Terminal"
 gh attestation verify SHA256SUMS --repo getio0909/memoswish-app &&
@@ -22,11 +24,11 @@ The signer certificate SHA-256 must be `02d225adfd0e613904aa73a0838c281b535e87e2
 
 ## Self-hosted server
 
-Find the 1.2.0 Linux tarballs `memoswishd-1.2.0-x86_64-unknown-linux-gnu.tar.gz` and `memoswishd-1.2.0-aarch64-unknown-linux-gnu.tar.gz` on [Server Releases](https://github.com/getio0909/memoswish-server/releases/latest), along with matching deployment and recovery tools, checksums, CycloneDX SBOMs and provenance. Use the release’s own inventory to verify the matching files. Keep the app and server in separate download directories, since both use a manifest named `SHA256SUMS`.
+Find the 1.3.0 Linux tarballs `memoswishd-1.3.0-x86_64-unknown-linux-gnu.tar.gz` and `memoswishd-1.3.0-aarch64-unknown-linux-gnu.tar.gz` on [Server Releases](https://github.com/getio0909/memoswish-server/releases/latest), along with matching deployment and recovery tools, checksums, CycloneDX SBOMs and provenance. Use the release’s own inventory to verify the matching files. Keep the app and server in separate download directories, since both use a manifest named `SHA256SUMS`.
 
-<div class="doc-table" tabindex="0" role="region" aria-label="1.2.0 support tiers">
+<div class="doc-table" tabindex="0" role="region" aria-label="1.3.0 support tiers">
 
-| Artifact | 1.2.0 support scope |
+| Artifact | 1.3.0 support scope |
 | --- | --- |
 | Linux x86_64 tarball | Tier 1 for a single instance with SQLite or PostgreSQL and local assets. |
 | Linux aarch64 tarball | Tier 2, best effort. |
@@ -35,15 +37,15 @@ Find the 1.2.0 Linux tarballs `memoswishd-1.2.0-x86_64-unknown-linux-gnu.tar.gz`
 
 </div>
 
-Deployment and recovery materials follow the support tier of their server artifact. See the [1.2.0 release notes](../changelog/) for upgrade information.
+Deployment and recovery materials follow the support tier of their server artifact. See the [1.3.0 release notes](../changelog/) for upgrade information.
 
 ### Verify the server download
 
 Start in an empty directory. The release assets can be downloaded anonymously. The example fetches the x86_64 archive and the deployment helpers; substitute the aarch64 filename if needed.
 
 ~~~sh title="Terminal"
-mkdir server-1.2.0 && cd server-1.2.0
-version=1.2.0
+mkdir server-1.3.0 && cd server-1.3.0
+version=1.3.0
 base=https://github.com/getio0909/memoswish-server/releases/download/v$version
 for file in SHA256SUMS provenance.sigstore.json "memoswishd-$version-x86_64-unknown-linux-gnu.tar.gz" \
   memoswish-deployment-helpers.tar.gz; do
@@ -55,8 +57,8 @@ In the same shell, use a recent GitHub CLI with attestation support and sign in 
 
 ~~~sh title="Terminal"
 repo=getio0909/memoswish-server
-ref=refs/tags/v1.2.0
-commit=36a43ba738b7cbbc4811070062991743e2da684e
+ref=refs/tags/v1.3.0
+commit=8eec652ab9c7221d7de7501d1f2fb68fe40b1a6a
 verify() {
   gh attestation verify "$@" --repo "$repo" \
     --cert-identity "https://github.com/$repo/.github/workflows/release.yml@$ref" \
@@ -70,14 +72,17 @@ Continue with [Install the server](../docs/install-server/) or the [loopback qui
 
 ### Verify the container image by digest
 
-Use the same `verify` function as above. Authenticate your container client to `ghcr.io` with package read access, separately from the GitHub CLI login. The digest identifies the 1.2.0 multi-platform index.
+Use the same `verify` function as above. Authenticate your container client to `ghcr.io` with package read access, separately from the GitHub CLI login. The digest identifies the 1.3.0 multi-platform index.
 
 ~~~sh title="Terminal"
-image=ghcr.io/getio0909/memoswish-server@sha256:14e169af1fe92e14d5ba65e9e8d0af2fb356d8248848b4777db88cc38f6ff272
+image=ghcr.io/getio0909/memoswish-server@sha256:4fbe30ed9c2f6e094ab6e7813487ef79fc5e7de0d87a557a2f02f8becb71f796
 verify "oci://$image" --bundle-from-oci && docker pull "$image"
 ~~~
 
 ## Previous server release candidate
+
+<details>
+<summary>Show the 1.0.0-rc.1 files and checks</summary>
 
 The previous [v1.0.0-rc.1 server release](https://github.com/getio0909/memoswish-server/releases/tag/v1.0.0-rc.1) includes the Linux archives, [CycloneDX SBOM](https://github.com/getio0909/memoswish-server/releases/download/v1.0.0-rc.1/memoswishd-1.0.0-rc.1.cdx.json), [checksum manifest](https://github.com/getio0909/memoswish-server/releases/download/v1.0.0-rc.1/SHA256SUMS) and [Sigstore bundle](https://github.com/getio0909/memoswish-server/releases/download/v1.0.0-rc.1/memoswishd-1.0.0-rc.1.sigstore.json).
 
@@ -123,3 +128,5 @@ verify "oci://$image" --bundle-from-oci && docker pull "$image"
 ~~~
 
 See the [Compose guide](../docs/compose/) for the Tier 2 deployment recipe. For another server release, use its published inventory, workflow identity, tag, source commit, attestation bundle and OCI digests.
+
+</details>

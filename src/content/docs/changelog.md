@@ -3,6 +3,29 @@ title: "Changelog"
 description: "Community and Study updates, protocol changes, and public release notes."
 ---
 
+## 1.3.0
+
+In 1.3.0, studying has an end, community cards have their own place, and the app has a new icon and a new look. The server upgrade changes the database, so back up first.
+
+- **Only your own cards:** Study shows your cards and the decks you’ve added. Swipe through community cards on the Community page instead, where nothing counts as a review.
+- **You can finish:** due cards come first, then today’s new cards. Then you see today’s reviews, your streak and when your next review is due. **Keep practising** goes on with cards that aren’t due yet.
+- **Forgotten cards:** a card you mark **Forgot** comes back after about 10 minutes, or sooner if nothing else is left.
+- **Quick swipes on new cards:** the first quick swipe past a card you’ve never studied no longer counts as knowing it. The card comes back the next day.
+- **Undo:** **Undo last answer** takes you back to the previous card for a few seconds after you swipe on.
+- **Decks:** leave a deck out of **All decks** without losing its progress, and put it back at any time.
+- **Community:** add up to 20 decks at once. The list stays where it is when you add or hide something.
+- **Look:** a new icon, colors and layout for Study, statistics, My space and Settings. Dragging a card shows which one you’ll land on.
+- **Due counts:** they match the cards you’ll actually review. Reviews are also scheduled correctly when the phone’s clock runs fast.
+- **Integrations:** the HTTP API adds `mode=study`, `mode=practice` and `mode=discover` on `GET /v1/feed`, `GET /v1/learning/decks` and `POST /v1/learning/decks/{deck_id}/control`.
+
+| Component | Version |
+| --- | --- |
+| Server (`memoswishd`) | `1.3.0` |
+| Android (`com.memoswish.app`) | `versionName 1.3.0`, `versionCode 11` (Flutter `1.3.0+11`) |
+| HTTP JSON protocol | `2.39.0` |
+
+The Android app updates 1.0.3 and later in place and works with servers from 1.0.3 onwards. Older servers can’t open a database that 1.3.0 has upgraded; see [Upgrading](../docs/upgrading/).
+
 ## 1.2.0
 
 1.2.0 lets you say when you’ve forgotten a card, limit new cards per day and follow your study activity. The server upgrade changes the database, so back up first.
@@ -110,6 +133,8 @@ Anki import supports a subset of legacy formats, templates and media. Speech bat
 
 | Version | Change |
 | --- | --- |
+| `2.39.0` | `mode=study` returns an empty page once due and new cards are done, brings forgotten cards back after about 10 minutes and reports progress. `mode=practice` covers cards that aren’t due yet. Review times are corrected when the phone’s clock runs fast. |
+| `2.38.0` | Adds the study list, `mode=study` for the learner’s own cards with due cards first, and `mode=discover` for browsing community cards without reviews. |
 | `2.37.0` | Feedback can mark a card as not remembered, and holding a card counts as hard. Learner preferences add a daily new-card limit and a suggested target. Study activity, deck deletion, examples and sentence checks are available over HTTP. |
 | `2.36.0` | The guest community feed accepts the interface language and lists decks in that language first. |
 | `2.35.0` | Adds optional consent details to password registration. In hosted mode the account and required confirmations are committed together. |
