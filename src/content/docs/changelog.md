@@ -3,6 +3,31 @@ title: "Changelog"
 description: "Community and Study updates, protocol changes, and public release notes."
 ---
 
+## 1.4.0
+
+1.4.0 is ready to study with as soon as it’s installed. Signing up is shorter, today’s cards work without a connection, and you can move your decks and study progress between servers.
+
+- **Sign-up:** email, password, your name and two ticks. The server’s web pages now look like the app and follow your language and dark mode.
+- **Without a connection:** the phone saves up to 50 cards you’re about to study, with their pictures and sound.
+- **Done for today:** everything due today is ready from 4 am, and nothing else turns up until the next day.
+- **Fairer answers:** speech that repeats by itself, long reading, looking back and leaving a card early no longer distort your schedule. The target recall suggestion is gone, because its calculation wasn’t sound. The setting stays.
+- **Back up or move:** save all your decks and study progress in one file and restore it on another server.
+- **Daily reminder:** once a day at a time you choose, on Android, off by default.
+- **Cards:** a simpler editor, **Save and add another**, **Study both ways**, and import from a spreadsheet or an Anki text file.
+- **Community:** popular or newest decks first, and a Share button. Shared pages hide the answers until you tap.
+- **Library:** search is much faster and ignores upper and lower case.
+- **Many people at once:** a rush of sign-ups waits briefly instead of failing, and an open server without storage limits says so in its log.
+- **App updates:** the app tells you when your server already runs a newer release.
+- **Integrations:** the HTTP API adds `GET` and `POST /v1/learning/decks/{deck_id}/progress`, `sort` on `GET /v1/community/decks` and `utc_offset_minutes` on the feed, statistics and study list.
+
+| Component | Version |
+| --- | --- |
+| Server (`memoswishd`) | `1.4.0` |
+| Android (`com.memoswish.app`) | `versionName 1.4.0`, `versionCode 12` (Flutter `1.4.0+12`) |
+| HTTP JSON protocol | `2.40.0` |
+
+The Android app updates 1.0.3 and later in place and works with servers from 1.0.3 onwards. 1.4.0 has no database change, so a server upgraded from 1.3.0 can go back; see [Upgrading](../docs/upgrading/).
+
 ## 1.3.0
 
 In 1.3.0, studying has an end, community cards have their own place, and the app has a new icon and a new look. The server upgrade changes the database, so back up first.
@@ -133,6 +158,7 @@ Anki import supports a subset of legacy formats, templates and media. Speech bat
 
 | Version | Change |
 | --- | --- |
+| `2.40.0` | Adds `utc_offset_minutes` for reviews by study day, saving and restoring study progress per deck (`study-progress-v1`), and `sort` for the community deck list. New answer rules apply to cards handed out by a 2.40 server. |
 | `2.39.0` | `mode=study` returns an empty page once due and new cards are done, brings forgotten cards back after about 10 minutes and reports progress. `mode=practice` covers cards that aren’t due yet. Review times are corrected when the phone’s clock runs fast. |
 | `2.38.0` | Adds the study list, `mode=study` for the learner’s own cards with due cards first, and `mode=discover` for browsing community cards without reviews. |
 | `2.37.0` | Feedback can mark a card as not remembered, and holding a card counts as hard. Learner preferences add a daily new-card limit and a suggested target. Study activity, deck deletion, examples and sentence checks are available over HTTP. |

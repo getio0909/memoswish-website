@@ -7,7 +7,21 @@ description: "Pick an address your device can reach and sign in to the right wor
 
 A build configured for the public community opens it by default on first launch. Start with the public feed or search, then create an account when you want to join or publish a deck. The app uses your saved server on later launches. Builds without a default community server start with manual server entry.
 
+When you add a community deck as a guest, a short form asks for your email, a password and your name. To use another server, tap **Change server**.
+
 To learn what guests and signed-in users can do, see [Community](../../community/).
+
+## Move between servers
+
+You can start on the public server and move to your own later, or the other way round.
+
+1. In **My space → Settings**, open **Back up or move** and save the backup. It holds all your decks with their pictures and sound, and what you know about each card.
+2. Sign out, then sign in to the other server.
+3. Open **Back up or move** there and restore the file.
+
+Due dates, favorites, paused cards and decks you left out of **All decks** are as they were. Your streak, daily history and the decks you shared stay on the old server. A deck with more than 8 MB of pictures and sound is saved as text only, and one with more than 500 cards is split into parts. The app lists both after saving. Restoring the same file twice adds nothing twice.
+
+Study progress needs a 1.4.0 server on both sides. With an older server, only the cards move.
 
 ## Local development
 

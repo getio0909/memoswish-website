@@ -5,7 +5,7 @@ description: "Find and try community decks, or take part in the Memoswish projec
 
 ## Browse the public community
 
-The signed community Android app opens the public instance by default. You can browse the public feed and search as a guest. To join, follow or publish a deck, sign in or [sign up](https://www.nextarete.com/memoswish/signup). When the hosted instance opens registration, you can create an account on the web or in the app. Signing up asks you to acknowledge the privacy notice, accept the terms of service and confirm that you’re an adult in a supported region. These confirmations are saved with your account. You can also [connect to your own server](../docs/connect/).
+The signed community Android app opens the public instance by default. You can browse the public feed and search as a guest. To join, follow or publish a deck, sign in or [sign up](https://www.nextarete.com/memoswish/signup). When the hosted instance opens registration, you can create an account on the web or in the app. It takes your email, a password, your name and two ticks: that you’ve read the privacy notice and accept the terms, and that you’re an adult in a supported region. These confirmations are saved with your account. You can also [connect to your own server](../docs/connect/).
 
 ## Swipe through community cards
 
@@ -17,7 +17,9 @@ To hide the community, open **My space → Settings → Learning preferences** a
 
 In **Community**, search for a command such as `git log`, a topic or text from a card, including text from an answer. Results can show how many cards matched, along with snippets of the matching text or code. Search works before you sign in.
 
-Open a deck and check the outcome line to see what you’ll learn. **Try 3 cards** shows up to three samples. Swipe across them or use Previous and Next, and tap to flip. Trying the samples leaves your learning progress unchanged, even if you join afterward. Open **Source & licence** for the full description, source, credit and version notes. **More** holds actions such as following the deck, copying its link and reporting the version.
+Once you sign in, the deck list starts with the decks most people study. Tap **Popular** to switch to **Newest**. This needs a 1.4.0 server.
+
+Open a deck and check the outcome line to see what you’ll learn. **Try 3 cards** shows up to three samples. Swipe across them or use Previous and Next, and tap to flip. Trying the samples leaves your learning progress unchanged, even if you join afterward. Open **Source & licence** for the full description, source, credit and version notes. The share icon at the top sends the deck’s link with any app on your phone, and the web page behind the link shows the questions first and the answers when you tap. **More** holds actions such as following the deck, copying its link and reporting the version.
 
 On a server that supports card reports, open the card’s menu and choose **Report a problem with this card**. Sign in to submit the report. It refers to that exact card in the published deck version you saw. If you add a note, it goes to the instance moderators.
 
