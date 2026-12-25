@@ -4,7 +4,7 @@ import starlight from '@astrojs/starlight';
 const site = process.env.SITE_URL || 'https://getio0909.github.io';
 const base = '/' + (process.env.BASE_PATH ?? '/memoswish-website').split('/').filter(Boolean).join('/');
 const asset = (name) => new URL(base.replace(/\/$/, '') + '/' + name, site).href;
-const group = (label, zh, items) => ({ label, translations: { 'zh-cn': zh }, items });
+const group = (label, zh, items) => ({ label, translations: { 'zh-CN': zh }, items });
 const overrides = [
   'Header',
   'PageFrame',

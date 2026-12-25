@@ -5,12 +5,12 @@ description: "Create the first workspace owner on loopback, close registration, 
 
 ## Create the first owner on loopback
 
-After [verifying the 1.3.0 download](../../download/#verify-the-server-download), open Bash in a new, empty installation directory next to `server-1.3.0`. The deployment helpers archive holds the matching templates, Caddy wrapper and recovery tools. The example uses the x86_64 tarball. Keep this directory for both launches. Port 8787 serves the API and port 8788 serves private health checks. Both must be free on loopback.
+After [verifying the 1.4.0 download](../../download/#verify-the-server-download), open Bash in a new, empty installation directory next to `server-1.4.0`. The deployment helpers archive holds the matching templates, Caddy wrapper and recovery tools. The example uses the x86_64 tarball. Keep this directory for both launches. Port 8787 serves the API and port 8788 serves private health checks. Both must be free on loopback.
 
 ~~~sh title="Terminal"
 umask 077
-tar -xzf ../server-1.3.0/memoswishd-1.3.0-x86_64-unknown-linux-gnu.tar.gz &&
-mkdir helpers && tar -xzf ../server-1.3.0/memoswish-deployment-helpers.tar.gz -C helpers &&
+tar -xzf ../server-1.4.0/memoswishd-1.4.0-x86_64-unknown-linux-gnu.tar.gz &&
+mkdir helpers && tar -xzf ../server-1.4.0/memoswish-deployment-helpers.tar.gz -C helpers &&
 cp helpers/deploy/single-instance/{bootstrap,public}.toml . &&
 ./memoswishd --config ./bootstrap.toml --data-dir "$PWD/data" serve
 ~~~

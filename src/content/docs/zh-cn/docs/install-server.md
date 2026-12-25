@@ -21,7 +21,7 @@ curl --fail http://127.0.0.1:8787/v1/server-info
 curl --fail http://127.0.0.1:8787/readyz
 ~~~
 
-请保持工作目录固定。`./data` 中保存着 `learntok.db`、原密钥和本地媒体。使用 systemd 时，请指定绝对路径，并确保服务账户对该目录可读写。压缩包内含服务端、README、许可证及第三方声明。请使用与所装版本配套的部署和恢复工具。1.3.0 发行页上的 `memoswish-deployment-helpers.tar.gz` 在 `deploy/single-instance/` 中提供 `memoswish-self-host@.service` 服务单元文件和 TOML 模板，在 `scripts/` 中提供[恢复脚本](../backup/)。
+请保持工作目录固定。`./data` 中保存着 `learntok.db`、原密钥和本地媒体。使用 systemd 时，请指定绝对路径，并确保服务账户对该目录可读写。压缩包内含服务端、README、许可证及第三方声明。请使用与所装版本配套的部署和恢复工具。1.4.0 发行页上的 `memoswish-deployment-helpers.tar.gz` 在 `deploy/single-instance/` 中提供 `memoswish-self-host@.service` 服务单元文件和 TOML 模板，在 `scripts/` 中提供[恢复脚本](../backup/)。
 
 ## 从源码构建
 
@@ -35,3 +35,11 @@ cargo build --locked --release --manifest-path server/Cargo.toml -p memoswishd
 ~~~
 
 [服务端镜像仓库](https://github.com/getio0909/memoswish-server)使用相同的路径。如果克隆的是镜像仓库，请在 `memoswish-server` 的根目录下执行构建和启动命令。
+
+## 很多人使用之前
+
+1. 用 `tenant_asset_quota_bytes` 和 `tenant_import_quota_bytes` 限制每个账户的存储，例如 268435456（256 MiB）和 134217728（128 MiB）。没有上限时，一个账户就能占满磁盘。开放注册而没有上限的服务端会在启动日志中提醒。
+2. 配置 `[smtp]` 并设置 `password_profile = "enabled"`，忘记密码的人才能自己找回账户。
+3. 定期做[备份](../backup/)，并存到另一台机器。
+4. 收集指标，对磁盘空间、服务端错误和未完成任务设置告警。
+5. 在 `[community].operator_user_ids` 中指定处理社区举报的人。

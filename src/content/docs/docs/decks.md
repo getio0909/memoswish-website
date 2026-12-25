@@ -5,11 +5,19 @@ description: "Organize cards into decks, then choose an import format that keeps
 
 ## Create and review a deck
 
-Group related cards under a deck title. In the editor, put a short prompt on the front and an answer or worked example on the back. A draft appears in the workspace’s study feed once you add it to study. For batches of structured notes, `material_slice` can preview drafts before you commit them.
+Group related cards under a deck title. In the editor, put a short prompt on the front and an answer or worked example on the back. A draft appears in the workspace’s study feed once you add it to study. **Save and add another** opens an empty card right away, and **Study both ways** also makes a card with the back and front swapped. Sources and licence notes sit under **Source and credit**. For batches of structured notes, `material_slice` can preview drafts before you commit them.
 
 ## Paste a word list
 
-In **My content → Paste a word list**, type or paste one card per line. Put a tab, ` :: `, ` — ` or ` - ` between the front and the back, or write `Q:` and `A:` on separate lines. You can import up to 500 cards at a time. Lines without a back are skipped, and the app tells you how many. The list is read on your device and works with servers from 1.0.3 onwards.
+In **My content → Paste a word list**, type or paste one card per line. Put a tab, ` :: `, ` — ` or ` - ` between the front and the back, or write `Q:` and `A:` on separate lines. Lines without a back are skipped, and the app tells you how many. More than 500 cards become several numbered decks, up to 10,000 cards in one go. Before 1.4.0, the limit was 500. The list is read on your device and works with servers from 1.0.3 onwards.
+
+## Import a spreadsheet
+
+1. In your spreadsheet app, put the front in the first column and the back in the second. Text in further columns is added to the back. Save the sheet as **CSV UTF-8**.
+2. In **My content → Import a deck**, tap **Choose file** and select the `.csv`, `.tsv` or `.txt` file, up to 4 MiB. Notes that Anki exported as plain text work too.
+3. Check the first cards, choose the deck’s name and language, and turn on **Study both ways** if you want each card in both directions. Then import it.
+
+This needs the 1.4.0 app and works with servers from 1.0.3 onwards.
 
 ## Import an Anki deck
 
@@ -35,5 +43,7 @@ Open the deck in **My content** and tap **Export as file**. The app saves a port
 Open the deck in **My content** and tap **Delete deck**. This permanently deletes the deck, all its cards and the review progress for those cards, so export it first if you might want it back. Deleting needs a 1.2.0 server.
 
 ## Move between servers
+
+To move everything at once, including your study progress, use [Back up or move](../connect/#move-between-servers). For a single deck, use the file export above.
 
 Use portable DeckPack export when you need the media bytes as well as the cards. Legacy DeckPack JSON carries references. Portable import restores embedded media without generating new speech. The [tool reference](../tools/) lists the import, export and status calls.

@@ -5,9 +5,15 @@ description: "Study starts with what’s due, then adds new cards and stops. You
 
 ## From a swipe to a review
 
-The app records signals such as time spent, repeated playback, flips and adding a card to your favorites. The server derives a rating from feedback and updates FSRS-6 memory state. The result is an estimated interval. Tapping **Forgot** on the back of a card overrides those signals, and the card comes back after about 10 minutes. Opening the key points or taking a long time counts as a hard recall.
+The app records signals such as time spent, flips and adding a card to your favorites. The server derives a rating from feedback and updates FSRS-6 memory state. The result is an estimated interval. Tapping **Forgot** on the back of a card overrides those signals, and the card comes back after about 10 minutes. Opening the key points or taking a long time counts as a hard recall.
 
 Quickly swiping past a card without turning it over means you know it, but only if you’ve studied it before. The first time you swipe past a new card like that, nothing is recorded and it comes back the next day. Swipe past it again then, and it counts as easy. Before 1.3.0, the first quick swipe already counted.
+
+Looking back at an earlier card, or leaving one without seeing its answer, records nothing unless you mark the card. Speech that repeats by itself doesn’t change the answer either. Before 1.4.0, both could count as a review or a hard recall.
+
+## Days, not hours
+
+A review falls due on a study day, which starts at 4 am on your device’s clock. Everything due that day is ready at once. This needs a 1.4.0 app and server; otherwise reviews become due by the exact hour. Upgrading doesn’t rewrite any saved due date.
 
 ## What comes next
 
@@ -15,7 +21,7 @@ Cards you forgot about 10 minutes ago come first, then due cards, starting with 
 
 ## Adjust your workload
 
-The target is the share of cards you want to still remember when they come up for review. The server default is 90%. To set your own, sign in and open **My space → Settings → Study schedule → Target recall**. Once you have enough review history, the app may suggest a target. It applies only if you tap **Use suggestion**. A higher target brings cards back sooner, so you review more each day. A change applies to upcoming reviews and leaves your history as it is.
+The target is the share of cards you want to still remember when they come up for review. The server default is 90%. To set your own, sign in and open **My space → Settings → Study schedule → Target recall**. A higher target brings cards back sooner, so you review more each day. A change applies to upcoming reviews and leaves your history as it is.
 
 To limit new material, set **New cards per day** on the same page. Only cards you haven’t seen before count toward the limit, so reviews that are due still appear. The count restarts at midnight on your device. The default is **No limit**.
 

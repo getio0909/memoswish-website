@@ -21,7 +21,7 @@ curl --fail http://127.0.0.1:8787/v1/server-info
 curl --fail http://127.0.0.1:8787/readyz
 ~~~
 
-Keep the working directory stable. `./data` holds `learntok.db`, the original keys and local media. For systemd, use absolute paths and give the service account read/write access. The archive includes the daemon, README, license and notices. Use the deployment and recovery tools that match the installed server. For 1.3.0, `memoswish-deployment-helpers.tar.gz` on the same release has the `memoswish-self-host@.service` unit and TOML templates under `deploy/single-instance/`, and the [recovery scripts](../backup/) under `scripts/`.
+Keep the working directory stable. `./data` holds `learntok.db`, the original keys and local media. For systemd, use absolute paths and give the service account read/write access. The archive includes the daemon, README, license and notices. Use the deployment and recovery tools that match the installed server. For 1.4.0, `memoswish-deployment-helpers.tar.gz` on the same release has the `memoswish-self-host@.service` unit and TOML templates under `deploy/single-instance/`, and the [recovery scripts](../backup/) under `scripts/`.
 
 ## Build from source
 
@@ -35,3 +35,11 @@ cargo build --locked --release --manifest-path server/Cargo.toml -p memoswishd
 ~~~
 
 The [server mirror](https://github.com/getio0909/memoswish-server) uses the same paths. If you clone it, run the build and start commands from the `memoswish-server` root.
+
+## Before many people use it
+
+1. Limit the storage of each account with `tenant_asset_quota_bytes` and `tenant_import_quota_bytes`, for example 268435456 (256 MiB) and 134217728 (128 MiB). Without limits, one account can fill the disk, and the server says so in its log when sign-up is open.
+2. Configure `[smtp]` and set `password_profile = "enabled"`, so people who forget their password can get back in.
+3. Take regular [backups](../backup/) and keep them on another machine.
+4. Collect the metrics and set alerts for disk space, server errors and unfinished work.
+5. Name the people who handle community reports in `[community].operator_user_ids`.

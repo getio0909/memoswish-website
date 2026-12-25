@@ -15,6 +15,8 @@ While you drag, a label shows what letting go will do, such as **Release for the
 
 Study shows your own cards and the decks you’ve added: first the ones that are due, then today’s new cards. The deck button at the top counts how many are left. When nothing is left, you see today’s reviews, your streak and when your next review is due.
 
+Everything due today is ready from 4 am on your device’s clock, and once you’ve finished, no more reviews turn up until the next day. This needs a 1.4.0 server. On 1.3.0, reviews become due by the exact hour.
+
 If you want more, tap **Keep practising** to go through cards that aren’t due yet. Those answers count as reviews too.
 
 A session that ends needs a 1.3.0 server. On an older server, cards keep coming.
@@ -39,9 +41,15 @@ Swiped on too soon? For a few seconds, **Undo last answer** takes you back to th
 
 Open **Study statistics and favorites** for your current streak, your reviews over the last 14 days and the cards due in the next 7 days. Days follow the clock on your device. If you haven’t reviewed anything yet today, the streak still counts up to yesterday.
 
-## Pick up where you left off
+## Study without a connection
 
-If Study has a usable cached card for your current account and workspace, it can show that card while the app checks the connection and loads the live feed. Once the checks succeed, you can continue into the new feed without losing the card you were reading. What you can see offline depends on what was already cached.
+A few seconds after you open Study, and again when you leave the app, it saves the cards you’re about to study, up to 50, with their pictures and sound. Without a connection you carry on from there. Your answers stay on the phone and upload when you’re back online. At most 12 of the saved cards are new ones.
+
+This needs the 1.4.0 app and a 1.3.0 server or later.
+
+## Get a daily reminder
+
+On Android, turn on **My space → Settings → Daily reminder** and choose a time. The phone reminds you once a day and stays quiet on days you’ve already studied. It’s off by default, and your phone asks for permission when you turn it on.
 
 ## Language and text size
 
