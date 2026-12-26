@@ -14,7 +14,7 @@ Download `memoswish-1.5.0-community.apk`, `SHA256SUMS` and `memoswish-1.5.0.sigs
 ~~~sh title="Terminal"
 repo=getio0909/memoswish-app
 ref=refs/tags/v1.5.0
-commit=b22fc05b2f4ac410f1815c53f8057cddeaac9cab
+commit=0c06710dee6364224b7931c5ded1faa92e2442cd
 apk=memoswish-1.5.0-community.apk
 bundle=memoswish-1.5.0.sigstore.json
 verify_app() {
