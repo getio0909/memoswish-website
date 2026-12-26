@@ -1,6 +1,7 @@
 ---
 import { appApk, appApkSize, projectApp, releaseBadge } from '../lib/site';
-const zh = Astro.currentLocale === 'zh-cn';
+// 语言标记的大小写随配置变化，不能按原样比较。
+const zh = Astro.currentLocale?.toLowerCase().startsWith('zh') ?? false;
 const t = (en: string, cn: string) => (zh ? cn : en);
 ---
 

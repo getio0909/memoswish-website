@@ -17,7 +17,15 @@ async function walk(dir) {
     else if (path.endsWith('.html')) {
       const ids = new Set();
       const links = [];
+      const text = (node) => (node.value ?? '') + (node.childNodes || []).map(text).join('');
       function visit(node) {
+        // 中文页面里的公用组件也要用中文。
+        if (
+          relative(dist, path).startsWith('zh-cn' + sep) &&
+          node.attrs?.some((a) => a.name === 'class' && a.value.split(/\s+/).includes('download-card')) &&
+          !/\p{Script=Han}/u.test(text(node))
+        )
+          errors.add(relative(dist, path) + ' → download card is not in Chinese');
         for (const { name, value } of node.attrs || []) {
           if (name === 'id') ids.add(value);
           if (['href', 'src', 'poster', 'action'].includes(name)) links.push(value);
