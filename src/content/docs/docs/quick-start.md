@@ -5,10 +5,10 @@ description: "Run the server and review your first demo cards on a Linux desktop
 
 ## Start the server
 
-Follow the [download and verification steps for 1.4.0](../../download/#verify-the-server-download). In the `server-1.4.0` directory, run the commands below for Linux x86_64. For Linux aarch64, use the verified aarch64 filename instead. For a systemd service, follow [Install the server](../install-server/).
+Follow the [download and verification steps for 1.5.0](../../download/#verify-the-server-download). In the `server-1.5.0` directory, run the commands below for Linux x86_64. For Linux aarch64, use the verified aarch64 filename instead. For a systemd service, follow [Install the server](../install-server/).
 
 ~~~sh title="Terminal"
-mkdir server && tar -xzf memoswishd-1.4.0-x86_64-unknown-linux-gnu.tar.gz -C server
+mkdir server && tar -xzf memoswishd-1.5.0-x86_64-unknown-linux-gnu.tar.gz -C server
 cd server
 ./memoswishd --data-dir ./data serve
 ~~~

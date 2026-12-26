@@ -16,7 +16,7 @@ curl --fail http://127.0.0.1:8787/v1/decks
 
 ## 客户端接口
 
-Memoswish 1.4.0 使用 HTTP JSON 协议 `2.40.0`。实际连接时，可通过 `GET /v1/server-info` 查看服务端报告的版本。参见[协议变更](../../changelog/#http-json-协议)。
+Memoswish 1.5.0 使用 HTTP JSON 协议 `2.41.0`。实际连接时，可通过 `GET /v1/server-info` 查看服务端报告的版本。参见[协议变更](../../changelog/#http-json-协议)。
 
 <div class="doc-table" tabindex="0" role="region" aria-label="可滚动的参考表">
 

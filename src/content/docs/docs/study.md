@@ -7,7 +7,7 @@ description: "Review what’s due, know when you’re done, and use pronunciatio
 
 Swipe up for the next card or down for the previous one. A short, light flick can move one card. If you start inside a scrollable card back, the answer scrolls first, and once you reach its end, you can keep swiping to move on. Tap the face or use **Flip** to switch sides. When you return to a card that is still in the loaded feed, Study restores the face and reading position where you left it.
 
-In portrait mode, **Save · Flip · More** appear at the bottom on both sides. Tap **Save** or double-tap the card to add it to your favorites. To find it again, open **My space → Library → Favorites**, where tapping a card opens the full text. On the back, the title and reading progress stay at the top. The full answer and examples share one scroll area, with attribution at the end when available. The thin scrollbar hides when you stop scrolling.
+In portrait mode, **Save · Flip · More** appear at the bottom on both sides. Tap **Save** or double-tap the card to add it to your favorites. To find it again, open **My space → Library → Saved**, where tapping a card opens the full text. On the back, the title and reading progress stay at the top. The full answer and examples share one scroll area, with attribution at the end when available. The thin scrollbar hides when you stop scrolling.
 
 While you drag, a label shows what letting go will do, such as **Release for the next card**.
 
@@ -17,7 +17,7 @@ Study shows your own cards and the decks you’ve added: first the ones that are
 
 Everything due today is ready from 4 am on your device’s clock, and once you’ve finished, no more reviews turn up until the next day. This needs a 1.4.0 server. On 1.3.0, reviews become due by the exact hour.
 
-If you want more, tap **Keep practising** to go through cards that aren’t due yet. Those answers count as reviews too.
+If you want more, tap **Keep practicing** to go through cards that aren’t due yet. Those answers count as reviews too.
 
 A session that ends needs a 1.3.0 server. On an older server, cards keep coming.
 
@@ -25,7 +25,7 @@ A session that ends needs a 1.3.0 server. On an older server, cards keep coming.
 
 Tap the deck name at the top of Study to see your decks with their due and new cards. Pick one to study it on its own, or stay on **All decks**.
 
-To keep a deck but stop seeing it in **All decks**, use **Leave out of All decks** next to it. Its progress stays as it is, and **Include in All decks** brings it back. This needs a 1.3.0 server.
+To keep a deck but stop seeing it in **All decks**, switch it off in that list. Its progress stays as it is, and you can switch it on again at any time. This needs a 1.3.0 server.
 
 ## Say when you’ve forgotten
 
@@ -39,7 +39,7 @@ Swiped on too soon? For a few seconds, **Undo last answer** takes you back to th
 
 ## See your study activity
 
-Open **Study statistics and favorites** for your current streak, your reviews over the last 14 days and the cards due in the next 7 days. Days follow the clock on your device. If you haven’t reviewed anything yet today, the streak still counts up to yesterday.
+Tap the chart icon at the top of Study to open **Study stats**. It shows your current streak, your reviews over the last 14 days and the cards due in the next 7 days. Days follow the clock on your device. If you haven’t reviewed anything yet today, the streak still counts up to yesterday.
 
 ## Study without a connection
 
@@ -53,14 +53,14 @@ On Android, turn on **My space → Settings → Daily reminder** and choose a ti
 
 ## Language and text size
 
-The app follows your system language by default. To choose **中文** or **English** manually, open **My space → Settings → Appearance → Language**. Go to **Learning preferences → Card text size** to adjust card text independently.
+The app follows your system language by default. To choose **中文** or **English** manually, open **My space → Settings → Appearance → Language**. **Card text size** in the same group changes only the text on cards.
 
 ## Hear a word or sentence
 
-Tap a title, text passage or quote with pronunciation enabled. At launch, the public instance plays the deck recording when available and otherwise tries your device’s text-to-speech. On a self-hosted instance with server speech enabled, the app can also fall back to server speech. In Android Study, you can turn on **Listen mode** to hear marked text as you review. It’s off by default. See [how server speech uses consent and limits](../privacy/#server-speech).
+Tap a title, text passage or quote with pronunciation enabled. At launch, the public instance plays the deck recording when available and otherwise tries your device’s text-to-speech. On a self-hosted instance with server speech enabled, the app can also fall back to server speech. In Android Study, you can turn on **Settings → Read cards aloud** to hear marked text as you review. It’s off by default. See [how server speech uses consent and limits](../privacy/#server-speech).
 
 ## Use your own AI provider
 
-**Settings → AI assistant** is off by default. To use it, configure an OpenAI-compatible provider and consent to sending card text to it. From the card’s **More** menu, open the explanation view, where you can ask about the card, get more examples or check a sentence you write. The phone contacts your provider directly and keeps the API key in its secure storage. See [what is sent and how to withdraw consent](../privacy/#phone-direct-ai).
+**Settings → Advanced → Use your own AI** is off by default. To use it, configure an OpenAI-compatible provider and consent to sending card text to it. From the card’s **More** menu, open **Key points**, where you can ask about the card, get more examples or check a sentence you write. The phone contacts your provider directly and keeps the API key in its secure storage. See [what is sent and how to withdraw consent](../privacy/#phone-direct-ai).
 
 Without a provider of your own, **More examples** and **Check my sentence** can use the study server’s AI if the operator has enabled it and you’ve agreed to it. This needs a 1.2.0 server.

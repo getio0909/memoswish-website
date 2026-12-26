@@ -5,7 +5,7 @@ description: "Connect a Model Context Protocol client to create study material, 
 
 ## Connect your community account
 
-After signing in, open **My space → AI agents / MCP**. Copy the MCP endpoint shown in the app into your MCP client. Complete the browser authorization, checking the workspace and permissions before you approve. Each account can authorize its own clients and revoke their access. MCP lets a client you choose work with your cards within the permissions you grant.
+After signing in, open **My space → Settings → Advanced → Connect an AI assistant (MCP)**. Copy the MCP endpoint shown in the app into your MCP client. Complete the browser authorization, checking the workspace and permissions before you approve. Each account can authorize its own clients and revoke their access. MCP lets a client you choose work with your cards within the permissions you grant.
 
 ## Choose a transport
 

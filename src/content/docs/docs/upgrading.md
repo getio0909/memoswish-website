@@ -1,34 +1,34 @@
 ---
 title: "Upgrading"
-description: "Upgrade a 1.0.3 or later server to 1.4.0, go back if you need to, or rehearse the upgrade from the server RC."
+description: "Upgrade a 1.0.3 or later server to 1.5.0, go back if you need to, or rehearse the upgrade from the server RC."
 ---
 
-## From 1.0.3 or later to 1.4.0
+## From 1.0.3 or later to 1.5.0
 
-You can go straight to 1.4.0 from 1.0.3 or any later version, and your existing configuration still works. 1.4.0 adds no database change of its own. **Coming from 1.2.0 or earlier, the upgrade does change the database, and those versions can’t open it afterwards, so take a backup first.**
+You can go straight to 1.5.0 from 1.0.3 or any later version, and your existing configuration still works. 1.4.0 and 1.5.0 add no database change of their own. **Coming from 1.2.0 or earlier, the upgrade does change the database, and those versions can’t open it afterwards, so take a backup first.**
 
-1. Get the 1.4.0 tarball from [Server Releases](https://github.com/getio0909/memoswish-server/releases/tag/v1.4.0) and verify it as on the [download page](../../download/#verify-the-server-download).
+1. Get the 1.5.0 tarball from [Server Releases](https://github.com/getio0909/memoswish-server/releases/tag/v1.5.0) and verify it as on the [download page](../../download/#verify-the-server-download).
 2. Stop the service and take a [cold backup](../backup/) with the version you’re running now. Keep that version’s executable with the backup.
 3. Replace the executable and start it with the same configuration and data directory. Cards, review history, sign-ins and saved due dates stay as they were.
 4. Check readiness, sign in and open a deck.
 
-The app and the server can be upgraded in either order. Apps from 1.0.3 onwards work with a 1.4.0 server and study the way they did before. On an older server, the 1.4.0 app hides what that server can’t do: moving study progress and choosing the community order need 1.4.0, and studying without a connection needs 1.3.0. Cards sent to a phone before the upgrade keep the old scoring, even if their feedback arrives later.
+The app and the server can be upgraded in either order. Apps from 1.0.3 onwards work with a 1.5.0 server and study the way they did before. On an older server, the 1.5.0 app hides what that server can’t do: the list of decks you’ve made public needs 1.5.0, moving study progress and choosing the community order need 1.4.0, and studying without a connection needs 1.3.0. Cards sent to a phone before the upgrade keep the old scoring, even if their feedback arrives later.
 
-- **Split deployments:** stop the API, worker and maintenance roles, run the 1.4.0 migrator, then start all roles on 1.4.0 together.
-- **Servers with open sign-up:** if accounts have no storage limit, 1.4.0 says so in its log at start. See the [checklist for a server many people use](../install-server/#before-many-people-use-it).
+- **Split deployments:** stop the API, worker and maintenance roles, run the 1.5.0 migrator, then start all roles on 1.5.0 together.
+- **Servers with open sign-up:** if accounts have no storage limit, the server says so in its log at start. See the [checklist for a server many people use](../install-server/#before-many-people-use-it).
 - **From 1.2.0 or earlier:** since 1.3.0, studying has an end and community cards are browsed separately. See the [changelog](../../changelog/#130).
 - **From 1.1.0 or earlier:** holding a card has counted as a hard recall instead of a forgotten one since 1.2.0. See the [changelog](../../changelog/#120) for what else changed.
 - **From 1.0.x:** 1.1.0 also changed two things. When external explanations are enabled, the API’s legal pages disclose the AI recipient, so check your privacy notice first. Reading an MCP resource counts toward the monthly `mcp_calls` limit, so raise it if your clients read resources often.
 
 ### Go back to the earlier version
 
-If you came from 1.3.0, stop 1.4.0 and start the 1.3.0 executable on the same database and data directory.
+If you came from 1.3.0 or 1.4.0, stop 1.5.0 and start the executable you had before on the same database and data directory.
 
-Versions before 1.3.0 refuse to start on the upgraded database. Stop 1.4.0, then use the earlier version’s executable and helpers to [restore the backup](../backup/) into a new directory, and a new database for PostgreSQL. Anything studied or edited after the backup is lost.
+Versions before 1.3.0 refuse to start on the upgraded database. Stop 1.5.0, then use the earlier version’s executable and helpers to [restore the backup](../backup/) into a new directory, and a new database for PostgreSQL. Anything studied or edited after the backup is lost.
 
-## From v1.0.0-rc.1 to 1.4.0
+## From v1.0.0-rc.1 to 1.5.0
 
-The starting point is the [previous server RC](https://github.com/getio0909/memoswish-server/releases/tag/v1.0.0-rc.1). Get the 1.4.0 tarball and `memoswish-deployment-helpers.tar.gz` from [Server Releases](https://github.com/getio0909/memoswish-server/releases/tag/v1.4.0). Verify the downloads using the release’s checksums and provenance. Keep the RC binary. Its version output reads `1.0.0`, and the recovery tools identify it by its file digest.
+The starting point is the [previous server RC](https://github.com/getio0909/memoswish-server/releases/tag/v1.0.0-rc.1). Get the 1.5.0 tarball and `memoswish-deployment-helpers.tar.gz` from [Server Releases](https://github.com/getio0909/memoswish-server/releases/tag/v1.5.0). Verify the downloads using the release’s checksums and provenance. Keep the RC binary. Its version output reads `1.0.0`, and the recovery tools identify it by its file digest.
 
 ## Prepare the existing installation
 

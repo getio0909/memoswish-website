@@ -17,7 +17,7 @@ Card explanations can use a built-in engine on the server. An operator can confi
 
 ### Phone-direct AI
 
-The **AI assistant** is off by default. If you enable it and consent, your phone sends the relevant card text and your input directly to the OpenAI-compatible provider you configured. The API key stays in your device’s secure storage. The provider’s privacy and billing terms apply to those requests. In **Settings → AI assistant**, you can withdraw consent to turn it off. You can also delete the key and settings from the device.
+**Use your own AI** is off by default. If you enable it and consent, your phone sends the relevant card text and your input directly to the OpenAI-compatible provider you configured. The API key stays in your device’s secure storage. The provider’s privacy and billing terms apply to those requests. In **Settings → Advanced → Use your own AI**, you can withdraw consent to turn it off. You can also delete the key and settings from the device.
 
 ### Server speech
 
@@ -25,14 +25,14 @@ ElevenLabs is disabled on the public instance at launch. Self-hosting operators 
 
 ## Change an optional purpose
 
-Open **Settings → Privacy and data use**. Turn off the switch for the purpose you want to withdraw, then wait for server confirmation. External AI, speech and diagnostics have separate choices, and diagnostic reports are optional. A confirmed withdrawal blocks new transfers for that purpose. A request already sent to a provider cannot be recalled. The server checks consent again before publishing a result, and it may retain billing and cleanup records.
+Open **Settings → Privacy**. Turn off the switch for the purpose you want to withdraw, then wait for server confirmation. External AI, speech and diagnostics have separate choices, and diagnostic reports are optional. A confirmed withdrawal blocks new transfers for that purpose. A request already sent to a provider cannot be recalled. The server checks consent again before publishing a result, and it may retain billing and cleanup records.
 
 ## Export or delete data
 
-In **Settings → Manage account**, choose the action that matches the data you need.
+In **Settings → Account**, choose the action that matches the data you need.
 
-- **Save and share complete account export** saves your personal data to app documents. Use system sharing to keep a copy. **Export workspace materials** covers shared content. Credentials are excluded. For cards with media bytes, use a [portable DeckPack](../decks/).
-- **Leave workspace** removes your membership and personal learning data there. An owner can **Delete workspace** to remove its shared materials for everyone. **Close account** covers your personal data across workspaces on this server. Review the affected workspaces and confirm the specific action.
+- **Download my data** saves your personal data to app documents. Use system sharing to keep a copy. **Download the workspace’s cards** covers shared content. Credentials are excluded. For cards with media bytes, use a [portable DeckPack](../decks/).
+- **Leave workspace** removes your membership and personal learning data there. An owner can **Delete workspace** to remove its shared materials for everyone. **Delete account** covers your personal data across workspaces on this server. Review the affected workspaces and confirm the specific action.
 - When an erasure is accepted, check its status. Asset removal and provider cleanup can still be pending. Older backups follow the operator’s retention schedule.
 
 Account and workspace exports are built in memory and have no single snapshot across SQL and media. For disaster recovery, use a [cold backup](../backup/). Operators should publish their actual providers and retention periods using the [notice template](https://github.com/getio0909/memoswish/blob/main/docs/privacy/privacy-policy-template.md) and [retention policy](https://github.com/getio0909/memoswish/blob/main/docs/privacy/retention-policy.md). Replay deletion and withdrawal records before reopening a [restored installation](https://github.com/getio0909/memoswish/blob/main/docs/privacy/recovery-runbook.md).
