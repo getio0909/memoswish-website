@@ -3,6 +3,28 @@ title: "Changelog"
 description: "Community and Study updates, protocol changes, and public release notes."
 ---
 
+## 1.5.0
+
+1.5.0 is about ease of use. Every screen follows one standard, settings use everyday words, and publishing a deck works from start to finish.
+
+- **Publish a deck:** a full page with three clear steps. Cards you wrote yourself need no source, a missing field is named right where it belongs, and publishing again updates the deck you already shared. **Shared decks** lists everything you’ve made public.
+- **Settings:** grouped by Study, Sound, Appearance, Community, and Account and data. Each row shows its current value, and changes are saved right away. Technical things sit under **Advanced**. Every option is still there, and your choices are kept.
+- **Text boxes:** the name of a box stays above it and never moves. Mistakes are explained right under the box.
+- **My content:** one page for one thing, a single **Add a deck** button, and a warning before you lose anything you typed.
+- **Library, Community and Study:** the same search box, the same **…** menus and the same buttons everywhere.
+- **Your place is kept:** the app no longer closes the page you’re on every 15 minutes while it renews your sign-in, and what you typed stays.
+- **On smaller phones:** tapping the search box in Community no longer closes the keyboard at once.
+- **Without a connection:** pages say that the server can’t be reached and offer a retry, instead of saying there is nothing there.
+- **Integrations:** the HTTP API adds `GET /v1/community/published`.
+
+| Component | Version |
+| --- | --- |
+| Server (`memoswishd`) | `1.5.0` |
+| Android (`com.memoswish.app`) | `versionName 1.5.0`, `versionCode 13` (Flutter `1.5.0+13`) |
+| HTTP JSON protocol | `2.41.0` |
+
+The Android app updates 1.0.3 and later in place and works with servers from 1.0.3 onwards. 1.5.0 has no database change, so a server upgraded from 1.3.0 or 1.4.0 can go back; see [Upgrading](../docs/upgrading/).
+
 ## 1.4.0
 
 1.4.0 is ready to study with as soon as it’s installed. Signing up is shorter, today’s cards work without a connection, and you can move your decks and study progress between servers.
@@ -158,6 +180,7 @@ Anki import supports a subset of legacy formats, templates and media. Speech bat
 
 | Version | Change |
 | --- | --- |
+| `2.41.0` | Adds `GET /v1/community/published`, which lists the decks you’ve made public and where each comes from in your workspace. The server announces it as `published-decks-v1`. |
 | `2.40.0` | Adds `utc_offset_minutes` for reviews by study day, saving and restoring study progress per deck (`study-progress-v1`), and `sort` for the community deck list. New answer rules apply to cards handed out by a 2.40 server. |
 | `2.39.0` | `mode=study` returns an empty page once due and new cards are done, brings forgotten cards back after about 10 minutes and reports progress. `mode=practice` covers cards that aren’t due yet. Review times are corrected when the phone’s clock runs fast. |
 | `2.38.0` | Adds the study list, `mode=study` for the learner’s own cards with due cards first, and `mode=discover` for browsing community cards without reviews. |

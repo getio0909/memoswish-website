@@ -21,7 +21,7 @@ Cards you forgot about 10 minutes ago come first, then due cards, starting with 
 
 ## Adjust your workload
 
-The target is the share of cards you want to still remember when they come up for review. The server default is 90%. To set your own, sign in and open **My space → Settings → Study schedule → Target recall**. A higher target brings cards back sooner, so you review more each day. A change applies to upcoming reviews and leaves your history as it is.
+The target is the share of cards you want to still remember when they come up for review. The server default is 90%. To set your own, sign in and open **My space → Settings → Study plan → How much to remember**. A higher target brings cards back sooner, so you review more each day. A change applies to upcoming reviews and leaves your history as it is.
 
 To limit new material, set **New cards per day** on the same page. Only cards you haven’t seen before count toward the limit, so reviews that are due still appear. The count restarts at midnight on your device. The default is **No limit**.
 
