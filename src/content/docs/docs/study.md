@@ -7,7 +7,7 @@ description: "Review what’s due, know when you’re done, and use pronunciatio
 
 Swipe up for the next card or down for the previous one. A short, light flick can move one card. If you start inside a scrollable card back, the answer scrolls first, and once you reach its end, you can keep swiping to move on. Tap the face or use **Flip** to switch sides. When you return to a card that is still in the loaded feed, Study restores the face and reading position where you left it.
 
-In portrait mode, **Save · Flip · More** appear at the bottom on both sides. Tap **Save** or double-tap the card to add it to your favorites. To find it again, open **My space → Library → Saved**, where tapping a card opens the full text. On the back, the title and reading progress stay at the top. The full answer and examples share one scroll area, with attribution at the end when available. The thin scrollbar hides when you stop scrolling.
+In portrait mode, **Save · Flip · More** appear at the bottom on both sides. Tap **Save** or double-tap the card to add it to your favorites. To find it again, open **My space → Library → Saved**, where tapping a card opens the full text. From there you can edit the card or open its deck. On the back, the title and reading progress stay at the top. The full answer and examples share one scroll area, with attribution at the end when available. The thin scrollbar hides when you stop scrolling.
 
 While you drag, a label shows what letting go will do, such as **Release for the next card**.
 
@@ -45,7 +45,7 @@ Swiped on too soon? For a few seconds, **Undo last answer** takes you back to th
 
 ## See your study activity
 
-Tap the chart icon at the top of Study to open **Study stats**. It shows your current streak, your reviews over the last 14 days and the cards due in the next 7 days. Days follow the clock on your device. If you haven’t reviewed anything yet today, the streak still counts up to yesterday.
+Tap the chart icon at the top of Study to open **Study stats**. It shows your current streak, your reviews over the last 14 days and the cards due in the next 7 days. A day starts at 4 am on your device’s clock, so studying past midnight counts for the evening before. On servers before 1.7.0, it starts at midnight. If you haven’t reviewed anything yet today, the streak still counts up to yesterday.
 
 ## Study without a connection
 

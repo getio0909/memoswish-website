@@ -3,6 +3,27 @@ title: "Changelog"
 description: "Community and Study updates, protocol changes, and public release notes."
 ---
 
+## 1.7.0
+
+1.7.0 makes your cards easier to look after.
+
+- **Add a list to a deck you have:** paste it or choose a file, and cards that are already in the deck are left out.
+- **Find and tidy cards:** search in a deck, move a card to another deck with its progress, bring back an earlier version, and edit a card right from the Library or your study history.
+- **Save as a spreadsheet:** a deck becomes a `.csv` file that you can open, change and import again.
+- **New cards:** they take turns between decks instead of waiting for one to run out, and the two cards of **Study both ways** rarely start on the same day.
+- **Days start at 4 am** for new cards, your streak and study activity, as they already did for reviews.
+- **Deleting your account:** the app says what will be deleted and offers a backup first.
+- **Fixed:** Study no longer stays on “Preparing your cards…” after you restore a backup or open your own deck from the community.
+- **Integrations:** the HTTP API adds `POST /v1/content/decks/{id}/cards`, and `GET /v1/decks/{id}/cards` accepts `query`.
+
+| Component | Version |
+| --- | --- |
+| Server (`memoswishd`) | `1.7.0` |
+| Android (`com.memoswish.app`) | `versionName 1.7.0`, `versionCode 16` (Flutter `1.7.0+16`) |
+| HTTP JSON protocol | `2.44.0` |
+
+The Android app updates 1.0.3 and later in place and works with servers from 1.0.3 onwards. Adding to a deck, searching in it, the mix of new cards and the 4 am day need a 1.7.0 server. 1.7.0 has no database change, so a server upgraded from 1.3.0 or later can go back; see [Upgrading](../docs/upgrading/).
+
 ## 1.6.0
 
 1.6.0 makes it easier to bring your cards over from Anki, to come back after a break, and to start.

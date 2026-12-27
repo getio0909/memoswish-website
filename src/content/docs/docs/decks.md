@@ -11,6 +11,20 @@ Group related cards under a deck title. In the editor, put a short prompt on the
 
 In **My content → Add a deck → Paste a word list**, type or paste one card per line. Put a tab, ` :: `, ` — ` or ` - ` between the front and the back, or write `Q:` and `A:` on separate lines. Since 1.5.1, a colon, a comma, an equals sign or just a space between two scripts also works, as in `apple 苹果`. Lines without a back are skipped, and the app tells you how many. More than 500 cards become several numbered decks, up to 10,000 cards in one go. Before 1.4.0, the limit was 500. The list is read on your device and works with servers from 1.0.3 onwards.
 
+## Add a list to a deck you have
+
+Open the deck in **My content**, tap **…** at the top and choose **Add a list of cards**. Paste the list or choose a `.csv`, `.tsv` or `.txt` file, then add it. You can also start from **Add a deck** and pick the deck under **Add to**. Cards that are already in the deck are left out, and the app says how many were added. If the connection drops partway, add the same list again and nothing is doubled.
+
+This needs the 1.7.0 app and a 1.7.0 server.
+
+## Find, edit and move cards
+
+Decks with more than 10 cards have a **Search this deck** box, which looks through the text on both sides. It needs a 1.7.0 server.
+
+To move a card, open it, tap **…** and choose **Move to another deck**. The card keeps its progress. **Earlier versions** in the same menu lists the edits you’ve made; tap **Use this version** to bring one back, then save. Both need the 1.7.0 app.
+
+You can also start from the card itself: open it from **My space → Library**, on any tab, and tap the pencil to edit it or the card stack to open its deck.
+
 ## Import a spreadsheet
 
 1. In your spreadsheet app, put the front in the first column and the back in the second. Text in further columns is added to the back. Save the sheet as **CSV UTF-8**.
@@ -38,7 +52,9 @@ MCP clients send the same `apkg_base64` field, and the 10 MiB limit applies to t
 
 ## Export a deck
 
-Open the deck in **My content**, tap **…** at the top and choose **Save as a file**. The app saves a portable JSON deck pack and opens the system share sheet. On Linux it opens a save dialog.
+Open the deck in **My content**, tap **…** at the top and choose **Save as a file**. The app saves a portable JSON deck pack and opens the system share sheet. On Linux it opens a save dialog. One file holds up to 500 cards and 8 MB of pictures and sound.
+
+**Save as a spreadsheet** in the same menu writes a `.csv` file with the front in one column and the back in the other. It opens in Excel and similar apps, has no pictures or sound in it, and can be imported again. It works for decks of any size and needs the 1.7.0 app.
 
 ## Delete a deck
 

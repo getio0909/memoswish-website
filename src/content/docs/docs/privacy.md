@@ -51,7 +51,7 @@ In a workspace you share with others, the cards stay for them. If you’re its o
 
 Save what you want to keep before you delete:
 
-1. Open **Settings → Back up or move** and save a backup. It holds your decks and what you know about each card, and you can restore it in a new account. It covers only the open workspace, so save one in each workspace you use. Your streak and daily history aren’t included. See [what a backup holds](../connect/#move-between-servers).
+1. Tap **Back up first** when the app asks you to confirm, or open **Settings → Back up or move**, and save a backup. It holds your decks and what you know about each card, and you can restore it in a new account. It covers only the open workspace, so save one in each workspace you use. Your streak and daily history aren’t included. See [what a backup holds](../connect/#move-between-servers).
 2. In **Settings → Account**, choose **Download my data** for a record of your account details and study history. This file has no cards in it, and the app can’t restore it.
 3. If you’re not sure, ask the person who runs your server before you delete anything. The app can’t undo a deletion, and a server backup restores the whole installation, not one account.
 
