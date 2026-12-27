@@ -3,12 +3,30 @@ title: "Changelog"
 description: "Community and Study updates, protocol changes, and public release notes."
 ---
 
+## 1.6.0
+
+1.6.0 makes it easier to bring your cards over from Anki, to come back after a break, and to start.
+
+- **Anki decks:** choose the `.apkg` file as a current Anki exports it. Your progress comes along, files with more than 500 cards become several decks, and the app says what was left out or why a file can’t be read.
+- **Catching up:** when 60 or more cards are waiting, Study offers a daily number of reviews. Cards you remember best come first, new cards wait, and you can take another share at any time.
+- **First steps:** Study explains how it works on your first card, and offers a daily number of new cards when a deck is large.
+- **Decks from another device** show up when you open the deck list, without restarting the app.
+- **Integrations:** the HTTP API adds `review_limit` to `GET /v1/feed?mode=study` and `part` to Anki imports.
+
+| Component | Version |
+| --- | --- |
+| Server (`memoswishd`) | `1.6.0` |
+| Android (`com.memoswish.app`) | `versionName 1.6.0`, `versionCode 15` (Flutter `1.6.0+15`) |
+| HTTP JSON protocol | `2.43.0` |
+
+The Android app updates 1.0.3 and later in place and works with servers from 1.0.3 onwards. The new study and Anki features need a 1.6.0 server. 1.6.0 has no database change, so a server upgraded from 1.3.0 or later can go back; see [Upgrading](../docs/upgrading/).
+
 ## 1.5.1
 
 1.5.1 fixes the problems found after 1.5.0. Everyone should update the app.
 
 - **Answers are no longer lost:** Study keeps recording when headphones are pulled out or another app takes the sound. Cards without speech or music no longer stop what you’re listening to.
-- **Accounts are no longer locked:** the app doesn’t offer to leave or delete the only workspace you have to yourself. If that already happened, sign in to delete the account, then sign up again with the same email.
+- **Accounts are no longer locked:** the app doesn’t offer to leave or delete the only workspace you have to yourself. If that already happened, the cards and study records in that workspace are gone. To use the same email again, sign in, delete the account and sign up. This makes a new, empty account and brings nothing back. Read [Before you delete your account](../docs/privacy/#before-you-delete-your-account) first.
 - **Two devices:** cards you finished on another device don’t show up again when you come back after ten minutes or more.
 - **Sign-in and passwords:** an expired sign-in opens the sign-in form of the same server. **Forgot password** says whether the server can send email, and that only a verified email gets a code.
 - **Adding decks:** a pasted word list can use “apple 苹果”, “banana: 香蕉” and other common forms. Trying again after a dropped connection no longer makes a second copy, and a new deck shows its name in Study.

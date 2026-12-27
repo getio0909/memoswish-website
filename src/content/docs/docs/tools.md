@@ -45,7 +45,7 @@ Names come from the server's [tool definitions](https://github.com/getio0909/mem
 | `deck_export_portable` | Export portable deck | `deck_id` |
 | `deck_import_portable` | Import portable deck | `pack` |
 | `deck_export` | Export deck pack | `deck_id` |
-| `deck_import_apkg` | Import legacy Anki package | `apkg_base64` |
+| `deck_import_apkg` | Import Anki package | `apkg_base64` |
 | `deck_import_status` | Import disposition | `request_id` |
 | `deck_import` | Import deck pack | `pack` |
 

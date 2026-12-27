@@ -21,10 +21,12 @@ This needs the 1.4.0 app and works with servers from 1.0.3 onwards.
 
 ## Import an Anki deck
 
-1. In Anki, export your deck as an Anki Deck Package (`.apkg`) and select **Support older Anki versions**. The importer reads legacy media mappings and `.anki2` or `.anki21` collections. The file can be up to **10 MiB**.
+1. In Anki, export your deck as an Anki Deck Package (`.apkg`). The default options work. To bring your progress along, turn on **Include scheduling information**. The file can be up to **10 MiB** and hold up to 20,000 cards.
 2. In **My content → Add a deck → Import a file**, tap **Choose file** and select the `.apkg` file. A `.json` deck pack of up to 12 MiB works the same way.
 3. Choose **Keep as drafts** to look at the cards first, or start studying them right away.
-4. The app opens the new deck and shows its first page of cards. Check the report for skipped audio or missing images. If the import succeeded but the cards failed to load, tap **Retry** to read that page again. Importing the file again can create another deck.
+4. The app opens the new deck and says how many cards came in, how many keep their Anki progress and whether anything was left out. A file with more than 500 cards becomes several decks. If the import succeeded but the cards failed to load, tap **Retry** to read that page again. Importing the file again can create another deck.
+
+Sound isn’t imported, and neither are image occlusion cards. Suspended cards stay hidden until you bring them back. Files from a current Anki, progress and more than 500 cards need the 1.6.0 app and a 1.6.0 server. With an older server, select **Support older Anki versions** when you export.
 
 App versions before 1.1.0 have no file picker. There, encode the file as **one line** of Base64, wrap it in JSON and paste the whole object. On GNU/Linux, this command reads `deck.apkg` and writes the text to paste.
 
