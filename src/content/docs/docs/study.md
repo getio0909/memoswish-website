@@ -21,6 +21,12 @@ If you want more, tap **Keep practicing** to go through cards that aren’t due 
 
 A session that ends needs a 1.3.0 server. On an older server, cards keep coming.
 
+## Catch up after a break
+
+When 60 or more cards are waiting, Study offers to spread them out. Tap **Choose a pace** and pick 30, 50, 100 or 200 reviews a day. Cards you remember best come first, and new cards wait until you’ve caught up. When today’s share is done, you see how many are left and can take another share.
+
+To change the pace later, open **My space → Settings → Study plan → Reviews a day**. The setting applies to the device you’re on, and it never changes when a card is due. This needs the 1.6.0 app and a 1.6.0 server.
+
 ## Choose which decks you study
 
 Tap the deck name at the top of Study to see your decks with their due and new cards. Pick one to study it on its own, or stay on **All decks**.

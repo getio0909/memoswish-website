@@ -45,7 +45,7 @@ description: "开发版服务端目录中的工具，以及调用时需要提供
 | `deck_export_portable` | 导出包含媒体的便携包 | `deck_id` |
 | `deck_import_portable` | 导入内嵌媒体的便携包 | `pack` |
 | `deck_export` | 导出含媒体引用的卡组 | `deck_id` |
-| `deck_import_apkg` | 将旧版 Anki 包导入新卡组 | `apkg_base64` |
+| `deck_import_apkg` | 将 Anki 包导入新卡组 | `apkg_base64` |
 | `deck_import_status` | 查询已接收的导入任务 | `request_id` |
 | `deck_import` | 导入 DeckPack 内容 | `pack` |
 

@@ -3,6 +3,24 @@ title: "Changelog"
 description: "Community and Study updates, protocol changes, and public release notes."
 ---
 
+## 1.6.0
+
+1.6.0 makes it easier to bring your cards over from Anki, to come back after a break, and to start.
+
+- **Anki decks:** choose the `.apkg` file as a current Anki exports it. Your progress comes along, files with more than 500 cards become several decks, and the app says what was left out or why a file can’t be read.
+- **Catching up:** when 60 or more cards are waiting, Study offers a daily number of reviews. Cards you remember best come first, new cards wait, and you can take another share at any time.
+- **First steps:** Study explains how it works on your first card, and offers a daily number of new cards when a deck is large.
+- **Decks from another device** show up when you open the deck list, without restarting the app.
+- **Integrations:** the HTTP API adds `review_limit` to `GET /v1/feed?mode=study` and `part` to Anki imports.
+
+| Component | Version |
+| --- | --- |
+| Server (`memoswishd`) | `1.6.0` |
+| Android (`com.memoswish.app`) | `versionName 1.6.0`, `versionCode 15` (Flutter `1.6.0+15`) |
+| HTTP JSON protocol | `2.43.0` |
+
+The Android app updates 1.0.3 and later in place and works with servers from 1.0.3 onwards. The new study and Anki features need a 1.6.0 server. 1.6.0 has no database change, so a server upgraded from 1.3.0 or later can go back; see [Upgrading](../docs/upgrading/).
+
 ## 1.5.1
 
 1.5.1 fixes the problems found after 1.5.0. Everyone should update the app.
