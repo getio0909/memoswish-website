@@ -32,7 +32,7 @@ apksigner verify --verbose --print-certs "$apk"
 aapt2 dump badging "$apk"
 ~~~
 
-确认只有一个签名者，APK 签名方案 v2 或以上验证通过，签名证书 SHA-256 为 `02d225adfd0e613904aa73a0838c281b535e87e288c7aa31575fc76a6c5a331b`。检查包名 `com.memoswish.app`、`versionName='1.5.1'` 和 `versionCode='13'`，确认原生 ABI 与设备匹配，且没有 `application-debuggable` 标记。全部通过后，授权 USB 设备，再侧载该文件。
+确认只有一个签名者，APK 签名方案 v2 或以上验证通过，签名证书 SHA-256 为 `02d225adfd0e613904aa73a0838c281b535e87e288c7aa31575fc76a6c5a331b`。检查包名 `com.memoswish.app`、`versionName='1.5.1'` 和 `versionCode='14'`，确认原生 ABI 与设备匹配，且没有 `application-debuggable` 标记。全部通过后，授权 USB 设备，再侧载该文件。
 
 ~~~sh title="Terminal"
 adb install -r "$apk"
