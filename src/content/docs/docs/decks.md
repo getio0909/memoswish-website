@@ -9,7 +9,7 @@ Group related cards under a deck title. In the editor, put a short prompt on the
 
 ## Paste a word list
 
-In **My content → Add a deck → Paste a word list**, type or paste one card per line. Put a tab, ` :: `, ` — ` or ` - ` between the front and the back, or write `Q:` and `A:` on separate lines. Lines without a back are skipped, and the app tells you how many. More than 500 cards become several numbered decks, up to 10,000 cards in one go. Before 1.4.0, the limit was 500. The list is read on your device and works with servers from 1.0.3 onwards.
+In **My content → Add a deck → Paste a word list**, type or paste one card per line. Put a tab, ` :: `, ` — ` or ` - ` between the front and the back, or write `Q:` and `A:` on separate lines. Since 1.5.1, a colon, a comma, an equals sign or just a space between two scripts also works, as in `apple 苹果`. Lines without a back are skipped, and the app tells you how many. More than 500 cards become several numbered decks, up to 10,000 cards in one go. Before 1.4.0, the limit was 500. The list is read on your device and works with servers from 1.0.3 onwards.
 
 ## Import a spreadsheet
 

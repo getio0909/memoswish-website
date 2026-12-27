@@ -3,6 +3,25 @@ title: "Changelog"
 description: "Community and Study updates, protocol changes, and public release notes."
 ---
 
+## 1.5.1
+
+1.5.1 fixes the problems found after 1.5.0. Everyone should update the app.
+
+- **Answers are no longer lost:** Study keeps recording when headphones are pulled out or another app takes the sound. Cards without speech or music no longer stop what you’re listening to.
+- **Accounts are no longer locked:** the app doesn’t offer to leave or delete the only workspace you have to yourself. If that already happened, sign in to delete the account, then sign up again with the same email.
+- **Two devices:** cards you finished on another device don’t show up again when you come back after ten minutes or more.
+- **Sign-in and passwords:** an expired sign-in opens the sign-in form of the same server. **Forgot password** says whether the server can send email, and that only a verified email gets a code.
+- **Adding decks:** a pasted word list can use “apple 苹果”, “banana: 香蕉” and other common forms. Trying again after a dropped connection no longer makes a second copy, and a new deck shows its name in Study.
+- **Integrations:** the server announces `password-email-v1` when it can send email.
+
+| Component | Version |
+| --- | --- |
+| Server (`memoswishd`) | `1.5.1` |
+| Android (`com.memoswish.app`) | `versionName 1.5.1`, `versionCode 14` (Flutter `1.5.1+14`) |
+| HTTP JSON protocol | `2.42.0` |
+
+The Android app updates 1.0.3 and later in place and works with servers from 1.0.3 onwards. 1.5.1 has no database change, so a server upgraded from 1.3.0 or later can go back; see [Upgrading](../docs/upgrading/).
+
 ## 1.5.0
 
 1.5.0 is about ease of use. Every screen follows one standard, settings use everyday words, and publishing a deck works from start to finish.
@@ -180,6 +199,7 @@ Anki import supports a subset of legacy formats, templates and media. Speech bat
 
 | Version | Change |
 | --- | --- |
+| `2.42.0` | The server announces `password-email-v1` when it can send password emails, so an app can say so before sign-in. |
 | `2.41.0` | Adds `GET /v1/community/published`, which lists the decks you’ve made public and where each comes from in your workspace. The server announces it as `published-decks-v1`. |
 | `2.40.0` | Adds `utc_offset_minutes` for reviews by study day, saving and restoring study progress per deck (`study-progress-v1`), and `sort` for the community deck list. New answer rules apply to cards handed out by a 2.40 server. |
 | `2.39.0` | `mode=study` returns an empty page once due and new cards are done, brings forgotten cards back after about 10 minutes and reports progress. `mode=practice` covers cards that aren’t due yet. Review times are corrected when the phone’s clock runs fast. |
