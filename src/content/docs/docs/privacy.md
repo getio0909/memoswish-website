@@ -32,8 +32,30 @@ Open **Settings → Privacy**. Turn off the switch for the purpose you want to w
 In **Settings → Account**, choose the action that matches the data you need.
 
 - **Download my data** saves your personal data to app documents. Use system sharing to keep a copy. **Download the workspace’s cards** covers shared content. Credentials are excluded. For cards with media bytes, use a [portable DeckPack](../decks/).
-- **Leave workspace** removes your membership and personal learning data there. An owner can **Delete workspace** to remove its shared materials for everyone. **Delete account** covers your personal data across workspaces on this server. Review the affected workspaces and confirm the specific action.
+- **Leave workspace** removes your membership and personal learning data there. An owner can **Delete workspace** to remove its shared materials for everyone. **Delete account** removes your personal data from every workspace on this server, not only the open one. It can’t be undone, so read [Before you delete your account](#before-you-delete-your-account) first.
 - When an erasure is accepted, check its status. Asset removal and provider cleanup can still be pending. Older backups follow the operator’s retention schedule.
+
+### Before you delete your account
+
+:::caution[Signing up again doesn’t bring anything back]
+If you sign up again with the same email, you get a new, empty account. Your cards and study records don’t come back.
+:::
+
+**Delete account** removes the following from this server:
+
+- your sign-in, your settings, and your study records and favorites in every workspace you belong to
+- all cards, pictures and sound in workspaces that only you use
+- the decks you shared, which leave the community. Copies that other people already added stay with them.
+
+In a workspace you share with others, the cards stay for them. If you’re its only owner, the app asks you to delete that workspace first, which removes its cards for everyone.
+
+Save what you want to keep before you delete:
+
+1. Open **Settings → Back up or move** and save a backup. It holds your decks and what you know about each card, and you can restore it in a new account. It covers only the open workspace, so save one in each workspace you use. Your streak and daily history aren’t included. See [what a backup holds](../connect/#move-between-servers).
+2. In **Settings → Account**, choose **Download my data** for a record of your account details and study history. This file has no cards in it, and the app can’t restore it.
+3. If you’re not sure, ask the person who runs your server before you delete anything. The app can’t undo a deletion, and a server backup restores the whole installation, not one account.
+
+### Exports and server backups
 
 Account and workspace exports are built in memory and have no single snapshot across SQL and media. For disaster recovery, use a [cold backup](../backup/). Operators should publish their actual providers and retention periods using the [notice template](https://github.com/getio0909/memoswish/blob/main/docs/privacy/privacy-policy-template.md) and [retention policy](https://github.com/getio0909/memoswish/blob/main/docs/privacy/retention-policy.md). Replay deletion and withdrawal records before reopening a [restored installation](https://github.com/getio0909/memoswish/blob/main/docs/privacy/recovery-runbook.md).
 

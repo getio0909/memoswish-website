@@ -26,7 +26,7 @@ The Android app updates 1.0.3 and later in place and works with servers from 1.0
 1.5.1 fixes the problems found after 1.5.0. Everyone should update the app.
 
 - **Answers are no longer lost:** Study keeps recording when headphones are pulled out or another app takes the sound. Cards without speech or music no longer stop what you’re listening to.
-- **Accounts are no longer locked:** the app doesn’t offer to leave or delete the only workspace you have to yourself. If that already happened, sign in to delete the account, then sign up again with the same email.
+- **Accounts are no longer locked:** the app doesn’t offer to leave or delete the only workspace you have to yourself. If that already happened, the cards and study records in that workspace are gone. To use the same email again, sign in, delete the account and sign up. This makes a new, empty account and brings nothing back. Read [Before you delete your account](../docs/privacy/#before-you-delete-your-account) first.
 - **Two devices:** cards you finished on another device don’t show up again when you come back after ten minutes or more.
 - **Sign-in and passwords:** an expired sign-in opens the sign-in form of the same server. **Forgot password** says whether the server can send email, and that only a verified email gets a code.
 - **Adding decks:** a pasted word list can use “apple 苹果”, “banana: 香蕉” and other common forms. Trying again after a dropped connection no longer makes a second copy, and a new deck shows its name in Study.
