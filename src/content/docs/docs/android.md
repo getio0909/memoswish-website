@@ -9,14 +9,14 @@ Check [App Releases](https://github.com/getio0909/memoswish-app/releases/latest)
 
 ## Verify the signed APK
 
-Download `memoswish-1.7.0-community.apk`, `SHA256SUMS` and `memoswish-1.7.0.sigstore.json` from the [v1.7.0 App release](https://github.com/getio0909/memoswish-app/releases/tag/v1.7.0) into a new directory, separate from server downloads. Open a shell there. Use an authenticated GitHub CLI to verify the manifest and APK against the app workflow, tag and commit.
+Download `memoswish-1.8.0-community.apk`, `SHA256SUMS` and `memoswish-1.8.0.sigstore.json` from the [v1.8.0 App release](https://github.com/getio0909/memoswish-app/releases/tag/v1.8.0) into a new directory, separate from server downloads. Open a shell there. Use an authenticated GitHub CLI to verify the manifest and APK against the app workflow, tag and commit.
 
 ~~~sh title="Terminal"
 repo=getio0909/memoswish-app
-ref=refs/tags/v1.7.0
-commit=ee0bd44988fb05e81abb47d7dc1542e30f175802
-apk=memoswish-1.7.0-community.apk
-bundle=memoswish-1.7.0.sigstore.json
+ref=refs/tags/v1.8.0
+commit=56951841a5e798a44255b034e65183adf2b661b0
+apk=memoswish-1.8.0-community.apk
+bundle=memoswish-1.8.0.sigstore.json
 verify_app() {
   gh attestation verify "$1" --bundle "$bundle" --repo "$repo" \
     --cert-identity "https://github.com/$repo/.github/workflows/release.yml@$ref" \
@@ -32,7 +32,7 @@ apksigner verify --verbose --print-certs "$apk"
 aapt2 dump badging "$apk"
 ~~~
 
-The output must show one signer, a verified APK signature scheme v2 or newer, and the signer certificate SHA-256 `02d225adfd0e613904aa73a0838c281b535e87e288c7aa31575fc76a6c5a331b`. In the badging output, check for `com.memoswish.app`, `versionName='1.7.0'`, `versionCode='16'`, a native ABI that matches the device, and no `application-debuggable` flag. After all checks pass, authorize the USB device and sideload the verified file.
+The output must show one signer, a verified APK signature scheme v2 or newer, and the signer certificate SHA-256 `02d225adfd0e613904aa73a0838c281b535e87e288c7aa31575fc76a6c5a331b`. In the badging output, check for `com.memoswish.app`, `versionName='1.8.0'`, `versionCode='17'`, a native ABI that matches the device, and no `application-debuggable` flag. After all checks pass, authorize the USB device and sideload the verified file.
 
 ~~~sh title="Terminal"
 adb install -r "$apk"
