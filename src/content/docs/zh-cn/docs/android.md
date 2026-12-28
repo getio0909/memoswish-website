@@ -14,7 +14,7 @@ description: "验证并安装 Android 签名 APK，或从源码构建客户端�
 ~~~sh title="Terminal"
 repo=getio0909/memoswish-app
 ref=refs/tags/v1.9.0
-commit=09e76d9a200bddb7b078eb9b2ffb8307136970eb
+commit=a4ff4aa5c423cb39aab117b430b03ba7567f9a85
 apk=memoswish-1.9.0-community.apk
 bundle=memoswish-1.9.0.sigstore.json
 verify_app() {

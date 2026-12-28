@@ -9,6 +9,7 @@ description: "Community and Study updates, protocol changes, and public release 
 
 - **Cards you know come back less often:** until now, a card you turned over counted as a struggle once it had been on screen for 8 seconds, even when you knew it. A card you always remember came up about 12 times in its first year. Now it’s about 5.
 - **Forgot and Got it:** two buttons on the back answer the card and move on. Swiping up still counts as remembered. Save and flip back are under **More**.
+- **Only an answer counts:** turning a card over and switching decks no longer counts as remembering it.
 - **Spread-out reviews:** cards you learned on one day no longer all come back on one day.
 - **Six ready-made decks:** three in English and three in Chinese. When you have no cards yet, picking one is the first button in Study.
 - **New cards a day counts right:** only cards you study for the first time today count, without yesterday’s leftovers on top. When today’s are done, the app says there are more tomorrow.
