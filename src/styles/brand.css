@@ -1,85 +1,293 @@
-@font-face {
-  font-family: Inter;
-  font-style: normal;
-  font-weight: 100 900;
-  font-display: swap;
-  src: url('@fontsource-variable/inter/files/inter-latin-wght-normal.woff2') format('woff2');
-}
-@font-face {
-  font-family: 'Bricolage Grotesque';
-  font-style: normal;
-  font-weight: 200 800;
-  font-display: swap;
-  src: url('@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-wght-normal.woff2')
-    format('woff2');
-}
-@font-face {
-  font-family: 'JetBrains Mono';
-  font-style: normal;
-  font-weight: 100 800;
-  font-display: swap;
-  src: url('@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2')
-    format('woff2');
-}
+@import './written.css';
+
+/* 和 App 1.8 的索引卡片同一套颜色：蓝色桌面、白卡片、红线和蓝线。 */
 :root {
-  --body: Inter, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;
-  --display: 'Bricolage Grotesque', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;
-  --mono: 'JetBrains Mono', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', monospace;
-  --stripe: linear-gradient(110deg, #e0003a, #ff5a36);
-  --bg: #faf8f6;
-  --surface: #fff;
-  --sunken: #f3efec;
-  --ink: #1f1a1b;
-  --muted: #5c5354;
-  --line: #e6e0dd;
-  --accent: #cf0038;
-  --note: #fff0f0;
-  --button: #cf0038;
-  --button-ink: #fff;
+  --body: system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  --written: 'LXGW WenKai Lite', var(--body);
+  --mono: Menlo, Consolas, monospace;
+  --desk: #bcd7f0;
+  --card: #fff;
+  --ink: #14204a;
+  --muted: #3f4c76;
+  --edge: #14204a;
+  --rule: #a8cbea;
+  --tab: #ddebf7;
+  --strip: #eaf2f9;
+  --red: #cf0038;
+  --on-red: #fff;
+  --edge-width: 1.2px;
   color-scheme: light;
 }
 :root[data-theme='dark'] {
-  --bg: #121012;
-  --surface: #1d1a1c;
-  --sunken: #181517;
-  --ink: #f5f0f0;
-  --muted: #b5aaac;
-  --line: #3a3537;
-  --accent: #ff6b7d;
-  --note: #2a1a1e;
-  --button: #ff6b7d;
-  --button-ink: #2b0009;
+  --desk: #0e1630;
+  --card: #1a2547;
+  --ink: #eaf0fc;
+  --muted: #b3c0e2;
+  --edge: #8396cc;
+  --rule: #38497d;
+  --tab: #2c3a68;
+  --strip: #223058;
+  --red: #ff7f90;
+  --on-red: #2b0009;
   color-scheme: dark;
 }
 :focus-visible {
-  outline: 3px solid var(--accent);
-  outline-offset: 3px;
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+::selection {
+  background: var(--ink);
+  color: var(--card);
+}
+
+/* 写在卡片和标签上的字。字体只有一种字重，不要加粗。 */
+.written {
+  font-family: var(--written);
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+/* 中文标题只在标点后面换行，放不下时才拆词。 */
+:is(h1, h2, h3):lang(zh) {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+/* 一张卡片：描边、圆角，没有阴影。 */
+.paper {
+  background: var(--card);
+  border: var(--edge-width) solid var(--edge);
+  border-radius: 7px;
+}
+/* 卡片空着的地方画蓝线，线从不穿过文字。行高会微调到刚好排满，最后一条线藏在卡片下边。 */
+.blank {
+  flex: 1;
+  min-height: 0;
+  margin-bottom: -1px;
+  background: linear-gradient(to top, var(--rule) 1px, transparent 1px) 0 0 / 100% 36px;
+  background-repeat: repeat round;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 9px 22px;
+  border: var(--edge-width) solid var(--edge);
+  border-radius: 5px;
+  background: var(--card);
+  color: var(--ink);
+  font: 400 19px/1.4 var(--written);
+  text-decoration: none;
+  cursor: pointer;
+  transition: translate 0.12s;
+}
+.button:hover {
+  background: var(--tab);
+  color: var(--ink);
+}
+.button:active {
+  translate: 0 2px;
+}
+.button-primary,
+.button-primary:hover {
+  background: var(--red);
+  color: var(--on-red);
+}
+.button-primary:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 5px;
+}
+.button svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* 页头：标签从窗口上沿垂下来，和 App 底部的标签一样，选中的是白色、更长、有红线。 */
+.masthead {
+  position: sticky;
+  top: 0;
+  z-index: 15;
+  background: var(--desk);
+  padding-top: env(safe-area-inset-top, 0);
+}
+.masthead-inner {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  min-height: 68px;
+  color: var(--ink);
+  font-size: 15px;
+}
+.masthead a {
+  color: inherit;
+  text-decoration: none;
+}
+.wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font: 400 24px/1.2 var(--written);
+  white-space: nowrap;
+}
+.wordmark img {
+  display: block;
+  width: 28px;
+  height: 28px;
+}
+.tabs {
+  display: flex;
+  align-self: flex-start;
+  gap: 8px;
+}
+.tabs a {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  height: 58px;
+  margin-top: -10px;
+  padding: 0 16px 10px;
+  border: var(--edge-width) solid var(--edge);
+  border-radius: 0 0 7px 7px;
+  background: var(--tab);
+  font-size: 19px;
+  line-height: 1.4;
+  white-space: nowrap;
+  transition: translate 0.16s ease-out;
+}
+.tabs a:hover {
+  translate: 0 5px;
+}
+.tabs a[aria-current] {
+  height: 64px;
+  padding-bottom: 13px;
+  background: var(--card);
+  translate: none;
+}
+.tabs a[aria-current]::after {
+  content: '';
+  position: absolute;
+  inset: auto 12px 7px;
+  height: 2px;
+  background: var(--red);
+}
+.tabs a:focus-visible {
+  outline-offset: -5px;
+}
+.masthead-tools {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-inline-start: auto;
+}
+.masthead-tools > a {
+  padding-block: 10px;
+  white-space: nowrap;
+}
+.masthead-tools > a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 .theme-switch {
-  font: inherit;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  margin-inline: -8px;
+  padding: 0;
   border: 0;
+  border-radius: 5px;
   background: transparent;
   color: inherit;
   cursor: pointer;
-  padding: 0.35rem;
-  line-height: 1;
 }
 .theme-switch svg {
-  width: 18px;
-  height: 18px;
+  width: 20px;
+  height: 20px;
   fill: none;
   stroke: currentColor;
-  stroke-width: 1.6;
+  stroke-width: 1.7;
   stroke-linecap: round;
 }
 :root[data-theme='dark'] .moon,
-:root:not([data-theme='dark']) .sun {
-  display: none;
-}
+:root:not([data-theme='dark']) .sun,
+:root[data-theme='dark'] .only-light,
+:root:not([data-theme='dark']) .only-dark,
 .theme-switch[hidden] {
   display: none;
 }
-:root[data-theme='dark'] .only-light,
-:root:not([data-theme='dark']) .only-dark {
-  display: none;
+
+/* 窄屏：标签排在第二行，往下滚时只留标签。 */
+@media (max-width: 859px) {
+  .masthead {
+    top: -57px;
+  }
+  .masthead-inner {
+    flex-wrap: wrap;
+    gap: 0 12px;
+    padding-bottom: 6px;
+  }
+  .wordmark,
+  .masthead-tools {
+    min-height: 56px;
+  }
+  .tabs {
+    order: 3;
+    flex: 0 0 100%;
+    gap: 5px;
+  }
+  .tabs::before {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    top: calc(56px + env(safe-area-inset-top, 0px));
+    border-top: var(--edge-width) solid var(--edge);
+  }
+  .tabs a {
+    flex: 1 1 auto;
+    height: 42px;
+    margin: 0;
+    padding: 0 3px 8px;
+    border-top: 0;
+    font-size: clamp(13px, 4.25vw, 19px);
+  }
+  .tabs a:hover {
+    translate: none;
+  }
+  .tabs a[aria-current] {
+    height: 48px;
+    padding-bottom: 12px;
+  }
+  .tabs a[aria-current]::after {
+    inset-inline: 7px;
+  }
+  .git-link {
+    display: none;
+  }
+}
+@media (max-width: 1099px) {
+  .masthead-inner {
+    column-gap: 18px;
+  }
+  .git-link {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation: none !important;
+    transition: none !important;
+  }
 }

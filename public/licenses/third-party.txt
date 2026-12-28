@@ -2,12 +2,12 @@ Memoswish website third-party notices
 
 Fonts (SIL Open Font License 1.1)
 
-Each file below is an unmodified copy of LICENSE from the corresponding
-@fontsource-variable package, version 5.3.0 as recorded in package-lock.json.
+LXGW WenKai Lite Medium 1.531 (https://github.com/lxgw/LxgwWenKai-Lite), cut
+down to the characters this site shows and converted to WOFF2 for web delivery,
+as the additional permission in its license allows. The license file is an
+unmodified copy of the author's OFL.txt.
 
-Inter                  inter-OFL-1.1.txt
-Bricolage Grotesque     bricolage-grotesque-OFL-1.1.txt
-JetBrains Mono          jetbrains-mono-OFL-1.1.txt
+LXGW WenKai Lite        lxgw-wenkai-lite-OFL-1.1.txt
 
 Browser assets distributed under the MIT license
 

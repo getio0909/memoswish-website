@@ -22,6 +22,7 @@ npm run check
 npm run build
 npm run check:links
 npm run check:assets
+npm run check:font
 npm run preview
 ```
 
@@ -33,10 +34,12 @@ npm run preview
 
 ## 内容目录与翻译
 
-- `src/pages/` 存放中英文首页路由，两者共用 `src/components/Home.astro` 和手机演示组件。
+- `src/pages/` 存放中英文首页路由，两者共用 `src/components/Home.astro` 以及 `src/components/Pile.astro` 里那叠可以翻的卡片。
 - `src/content/docs/` 存放英文 Markdown；简体中文放在 `src/content/docs/zh-cn/`，相对路径与英文一致。其中的 `docs/` 对应文档网址，下载、社区等项目页面与它并列。
 - `src/components/` 和 `src/styles/` 存放 Starlight 自定义组件、布局、字体和主题变量，`public/` 存放项目图标和分享图。
 - `astro.config.mjs` 定义语言、侧栏分组和部署路径，`scripts/check-links.mjs` 检查构建后的站内链接与锚点。
+
+标题、标签和按钮用的是 App 的手写字体霞鹜文楷 Lite，只保留网站用到的字。`check:font` 提示缺字时，运行 `npm run build && npm run font` 并提交新文件；这一步会从 Memoswish 仓库下载完整字体。
 
 修改 Expressive Code 主题配置后，运行一次 `npm run build -- --force`，刷新缓存中的 Markdown 渲染结果。
 

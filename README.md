@@ -22,6 +22,7 @@ npm run check
 npm run build
 npm run check:links
 npm run check:assets
+npm run check:font
 npm run preview
 ```
 
@@ -33,10 +34,12 @@ For a custom domain at the root, configure the domain and DNS in Pages, then set
 
 ## Content and translations
 
-- `src/pages/` holds the English and Chinese landing routes, which share `src/components/Home.astro` and the animated phone.
+- `src/pages/` holds the English and Chinese landing routes, which share `src/components/Home.astro` and the card pile in `src/components/Pile.astro`.
 - `src/content/docs/` holds the English Markdown. Mirror the same paths under `src/content/docs/zh-cn/`. The nested `docs/` directory maps to the documentation URL section, and project pages sit alongside it.
 - `src/components/` and `src/styles/` hold Starlight overrides, layout, fonts and theme tokens. `public/` holds the project mark and social images.
 - `astro.config.mjs` defines locales, sidebar groups, search theme integration and deployment paths. `scripts/check-links.mjs` validates the built site.
+
+Titles, tabs and buttons use the app’s handwriting font, LXGW WenKai Lite, cut down to the characters the site shows. When `check:font` names a missing character, run `npm run build && npm run font` and commit the new files. This downloads the full font from the Memoswish repository.
 
 After changing Expressive Code theme options, run `npm run build -- --force` once to refresh the cached rendered Markdown.
 

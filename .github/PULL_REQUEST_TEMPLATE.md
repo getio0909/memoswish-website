@@ -9,7 +9,7 @@
 ## Checklist
 
 - [ ] Updated both English (`src/content/docs/`) and Simplified Chinese (`src/content/docs/zh-cn/`) pages where applicable
-- [ ] Ran `npm run check`, `npm run build`, `npm run check:links`, and `npm run check:assets`
+- [ ] Ran `npm run check`, `npm run build`, `npm run check:links`, `npm run check:assets`, and `npm run check:font`
 - [ ] Previewed affected routes in light and dark themes at narrow and wide viewports
 - [ ] Used fictional domains and removed all credentials, tokens, personal data, and private hostnames or IP addresses
 

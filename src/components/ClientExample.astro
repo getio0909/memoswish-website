@@ -11,39 +11,30 @@ const examples = [
   },
   {
     title: zh ? '远程客户端' : 'Remote client',
-    code: JSON.stringify(
-      { mcpServers: { memoswish: { url: 'https://learn.example.org/mcp' } } },
-      null,
-      2,
-    ),
+    code: JSON.stringify({ mcpServers: { memoswish: { url: 'https://learn.example.org/mcp' } } }, null, 2),
   },
 ];
 ---
 
-<div class="code-panel client-example">
-  <div class="panel-toolbar">
+<div class="strip">
+  <div class="toolbar">
     <div class="example-tabs" hidden>
-      {
-        examples.map(({ title }, index) => (
-          <button type="button" aria-controls={'snippet-' + index} aria-pressed={index === 0}>
-            {title}
-          </button>
-        ))
-      }
-    </div>
-    <span class="terminal-label">MCP</span>
-  </div>
-  {
-    examples.map(({ title, code }, i) => (
-      <div class="snippet" id={'snippet-' + i}>
-        <h3>{title}</h3>
-        <pre tabindex="0"><code>{code}</code></pre>
-        <button type="button" class="copy-button" hidden data-done={zh ? '已复制' : 'Copied'}>
-          {zh ? '复制' : 'Copy'}
+      {examples.map(({ title }, index) => (
+        <button type="button" aria-controls={'snippet-' + index} aria-pressed={index === 0}>
+          {title}
         </button>
-      </div>
-    ))
-  }
+      ))}
+    </div>
+  </div>
+  {examples.map(({ title, code }, i) => (
+    <div class="snippet" id={'snippet-' + i}>
+      <h3>{title}</h3>
+      <pre tabindex="0"><code>{code}</code></pre>
+      <button type="button" class="copy-button written" hidden data-done={zh ? '已复制' : 'Copied'}>
+        {zh ? '复制' : 'Copy'}
+      </button>
+    </div>
+  ))}
 </div>
 <script>
   const tabs = document.querySelector<HTMLElement>('.example-tabs')!;
@@ -82,38 +73,73 @@ const examples = [
   });
 </script>
 <style>
+  .toolbar:not(:has(.example-tabs:not([hidden]))) {
+    display: none;
+  }
   .example-tabs {
     display: flex;
-    gap: 17px;
+    gap: 18px;
+    padding: 6px 20px 0;
   }
   .example-tabs button {
-    color: var(--muted);
-    font-size: 13px;
-    background: transparent;
+    min-height: 44px;
+    padding: 0;
     border: 0;
-    border-bottom: 2px solid transparent;
-    padding: 12px 0;
+    background: transparent;
+    color: var(--muted);
+    font: inherit;
+    font-size: 15px;
+    white-space: nowrap;
+    cursor: pointer;
   }
   .example-tabs button[aria-pressed='true'] {
-    border-color: var(--accent);
     color: var(--ink);
+    font-weight: 700;
+    text-decoration: underline 2px var(--red);
+    text-underline-offset: 6px;
   }
   .snippet {
     position: relative;
   }
   .snippet h3 {
-    font: 500 13px var(--mono);
+    margin: 0;
     padding: 16px 20px 0;
-  }
-  .snippet .copy-button {
-    position: absolute;
-    right: 12px;
-    top: 8px;
+    font-size: 20px;
   }
   .snippet pre {
-    padding-top: 32px;
+    min-height: 250px;
+    padding-top: 10px;
   }
-  [hidden] {
-    display: none;
+  .copy-button {
+    position: absolute;
+    top: -44px;
+    right: 8px;
+    min-height: 40px;
+    padding: 0 12px;
+    border: 0;
+    border-radius: 5px;
+    background: transparent;
+    color: var(--red);
+    font: 400 18px/1.4 var(--written);
+    cursor: pointer;
+  }
+  .copy-button:hover {
+    background: var(--tab);
+  }
+  @media (max-width: 420px) {
+    .example-tabs {
+      gap: 14px;
+      padding-inline: 14px;
+    }
+    .example-tabs button {
+      font-size: 14px;
+    }
+    .snippet pre {
+      padding-inline: 14px;
+    }
+    .copy-button {
+      right: 2px;
+      padding-inline: 8px;
+    }
   }
 </style>

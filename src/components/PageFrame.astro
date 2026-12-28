@@ -3,32 +3,50 @@ const { hasSidebar, entry } = Astro.locals.starlightRoute;
 const label = Astro.locals.t('sidebarNav.accessibleLabel');
 ---
 
-<header class="docs-bar"><slot name="header" /></header>
+<header class="masthead">
+  <slot name="header" />
+</header>
 <div class:list={['docs-shell', { 'no-sidebar': !hasSidebar }]}>
-  {
-    hasSidebar && (
-      <>
-        <button type="button" class="docs-menu-button" aria-expanded="false" aria-controls="docs-sidebar">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M4 7h16M4 12h16M4 17h10" />
-          </svg>
-          <span>{entry.data.title}</span>
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="m6 9 6 6 6-6" />
-          </svg>
-        </button>
-        <nav id="docs-sidebar" class="docs-sidebar" aria-label={label}>
-          <slot name="sidebar" />
-        </nav>
-      </>
-    )
-  }
+  {hasSidebar && (
+    <>
+      <button
+        type="button"
+        class="docs-menu-button written"
+        aria-expanded="false"
+        aria-controls="docs-sidebar"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 7h16M4 12h16M4 17h10" />
+        </svg>
+        <span>{entry.data.title}</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="m6 9 6 6 6-6" />
+        </svg>
+      </button>
+      <nav id="docs-sidebar" class="docs-sidebar" aria-label={label}>
+        <slot name="sidebar" />
+      </nav>
+    </>
+  )}
   <slot />
 </div>
-<noscript><style>.docs-menu-button + .docs-sidebar { display: block !important; }</style></noscript>
+<noscript>
+  <style>
+    .docs-menu-button + .docs-sidebar {
+      display: block !important;
+    }
+  </style>
+</noscript>
 <script>
   const button = document.querySelector<HTMLButtonElement>('.docs-menu-button');
   button?.addEventListener('click', () => {
     button.setAttribute('aria-expanded', String(button.getAttribute('aria-expanded') !== 'true'));
   });
+  // 目录比窗口长时，让当前页的标签露出来。
+  const list = document.querySelector<HTMLElement>('.docs-sidebar');
+  const current = list?.querySelector<HTMLElement>('[aria-current]');
+  if (list && current) {
+    const top = current.getBoundingClientRect().top - list.getBoundingClientRect().top;
+    if (top > list.clientHeight - 80) list.scrollTop = top - list.clientHeight / 2;
+  }
 </script>

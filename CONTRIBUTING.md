@@ -14,6 +14,7 @@ npm run check
 npm run build
 npm run check:links
 npm run check:assets
+npm run check:font
 ```
 
 Preview the affected routes in both themes at a narrow and wide viewport.

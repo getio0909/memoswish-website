@@ -1,0 +1,505 @@
+---
+// 首页上可以真的翻、真的滑的一叠卡片，动作和 App 里一样。
+interface Props {
+  zh: boolean;
+}
+interface Card {
+  fresh: boolean;
+  tag: string;
+  front: string;
+  lang: string;
+  code?: boolean;
+  hint: string;
+  answer: string;
+  rows: string[];
+}
+const { zh } = Astro.props;
+const t = (en: string, cn: string) => (zh ? cn : en);
+const command = {
+  fresh: false,
+  tag: '#linux',
+  front: 'du -sh *',
+  lang: 'en',
+  code: true,
+  hint: t('What does this command show?', '这条命令显示什么？'),
+  answer: t('The size of everything here', '当前目录下各项的大小'),
+  rows: zh
+    ? ['-s 汇总每个文件或文件夹。', '-h 用易读的单位显示。']
+    : ['-s adds up each file or folder.', '-h prints sizes people can read.'],
+};
+const cards: Card[] = zh
+  ? [
+      {
+        fresh: true,
+        tag: '#词汇',
+        front: 'serendipity',
+        lang: 'en',
+        hint: '不期而遇的美好。',
+        answer: '意外发现',
+        rows: ['They found the cafe by pure serendipity.', 'Serendipity led her to the job she loves.'],
+      },
+      {
+        fresh: false,
+        tag: '#句型',
+        front: 'It turns out that',
+        lang: 'en',
+        hint: '说出意外的结果',
+        answer: '原来……',
+        rows: ['It turns out that he was right.', '原来他是对的。'],
+      },
+      {
+        fresh: true,
+        tag: '#地理',
+        front: '堪培拉',
+        lang: 'zh-CN',
+        hint: '它是哪个国家的首都？',
+        answer: '澳大利亚',
+        rows: ['1908 年选定，是悉尼和墨尔本之间的折中。'],
+      },
+      command,
+    ]
+  : [
+      {
+        fresh: true,
+        tag: '#english',
+        front: 'serendipity',
+        lang: 'en',
+        hint: 'Finding something good by chance',
+        answer: 'A happy accident',
+        rows: [
+          'Good luck in finding things you were not looking for.',
+          'They found the cafe by pure serendipity.',
+          'Serendipity led her to the job she loves.',
+        ],
+      },
+      {
+        fresh: false,
+        tag: '#chinese',
+        front: '学习',
+        lang: 'zh-CN',
+        hint: 'xuéxí',
+        answer: 'to study, to learn',
+        rows: ['我在学习汉语。', 'I am learning Chinese.'],
+      },
+      {
+        fresh: true,
+        tag: '#geography',
+        front: 'Canberra',
+        lang: 'en',
+        hint: 'Which country is it the capital of?',
+        answer: 'Australia',
+        rows: ['Chosen in 1908 as a compromise between Sydney and Melbourne.'],
+      },
+      command,
+    ];
+const han = (text: string) => (!zh && /\p{Script=Han}/u.test(text) ? 'zh-CN' : undefined);
+---
+
+<div class="study" role="group" aria-label={t('Sample cards', '示例卡片')}>
+  <div class="pile">
+    {cards.map((card, i) => (
+      <div class="card" data-place={i < 2 ? i : 'under'}>
+        <div class="turn">
+          <div class="face front paper">
+            <p class="card-top">
+              <b>{card.fresh ? t('New', '新卡') : t('Review', '复习')}</b>
+              <span>{card.tag}</span>
+            </p>
+            <div class="card-prompt">
+              <p
+                class:list={[
+                  'prompt',
+                  card.code ? 'prompt-code' : 'written',
+                  { 'prompt-long': card.front.length > 14 },
+                ]}
+                lang={card.lang}
+              >
+                {card.front}
+              </p>
+              <p>{card.hint}</p>
+            </div>
+            <div class="blank" />
+          </div>
+          <div class="face back paper" aria-hidden="true">
+            <p class:list={['card-top', { written: !card.code }]} lang={card.lang}>
+              {card.front}
+            </p>
+            <p class="answer written">{card.answer}</p>
+            {card.rows.map((row) => (
+              <p lang={han(row)}>{row}</p>
+            ))}
+            <div class="blank" />
+          </div>
+        </div>
+        <svg class="ribbon" viewBox="0 0 18 40" aria-hidden="true">
+          <path d="M0-12h18v50l-9-8-9 8z" />
+        </svg>
+        <svg class="heart" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 21C5 15.5 2 12 2 8a5.4 5.4 0 0 1 10-2.8A5.4 5.4 0 0 1 22 8c0 4-3 7.5-10 13Z" />
+        </svg>
+      </div>
+    ))}
+  </div>
+  <div class="dock" hidden>
+    <button type="button" class="dock-side" data-act="save" aria-pressed="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 20.3C5.6 15.3 3 12 3 8.3a4.6 4.6 0 0 1 9-1.6 4.6 4.6 0 0 1 9 1.6c0 3.7-2.6 7-9 12Z"></path>
+      </svg>
+      <span data-saved={t('Saved', '已收藏')}>{t('Save', '收藏')}</span>
+    </button>
+    <button type="button" class="button written" data-act="flip">
+      {t('Flip', '翻转')}
+    </button>
+    <button type="button" class="dock-side" data-act="next">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 20V5m-6 6 6-6 6 6"></path>
+      </svg>
+      <span>{t('Next card', '下一张')}</span>
+    </button>
+  </div>
+  <p class="sr-only" role="status"></p>
+</div>
+<script>
+  const study = document.querySelector<HTMLElement>('.study')!;
+  const pile = study.querySelector<HTMLElement>('.pile')!;
+  const dock = study.querySelector<HTMLElement>('.dock')!;
+  const status = study.querySelector<HTMLElement>('[role=status]')!;
+  const save = dock.querySelector<HTMLElement>('[data-act=save]')!;
+  const saveLabel = save.querySelector('span')!;
+  const labels = { save: saveLabel.textContent!, saved: saveLabel.dataset.saved! };
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  // 第一张在最上面。
+  const order = Array.from(pile.querySelectorAll<HTMLElement>('.card'));
+  let leaving = false;
+
+  const turned = (card: HTMLElement) => card.classList.contains('turned');
+  const face = (card: HTMLElement, back: boolean) =>
+    card.querySelector<HTMLElement>(back ? '.back' : '.front')!;
+
+  function arrange(announce = false) {
+    order.forEach((card, i) => {
+      card.dataset.place = i < 2 ? String(i) : 'under';
+      card.inert = i > 0;
+    });
+    const top = order[0];
+    const saved = top.classList.contains('saved');
+    save.setAttribute('aria-pressed', String(saved));
+    saveLabel.textContent = saved ? labels.saved : labels.save;
+    if (announce) status.textContent = face(top, turned(top)).innerText;
+  }
+
+  function show(card: HTMLElement, back: boolean) {
+    card.classList.toggle('turned', back);
+    face(card, true).ariaHidden = String(!back);
+    face(card, false).ariaHidden = String(back);
+  }
+
+  function flip() {
+    if (leaving) return;
+    const card = order[0];
+    show(card, !turned(card));
+    if (!calm.matches) {
+      card.animate({ scale: ['1', '1.04', '1'] }, { duration: 280, easing: 'ease-in-out' });
+    }
+    arrange(true);
+  }
+
+  function toggleSaved() {
+    if (leaving) return;
+    const card = order[0];
+    const saved = card.classList.toggle('saved');
+    if (saved && !calm.matches) {
+      card.querySelector('.heart')!.animate(
+        [
+          { opacity: 1, scale: '0.5' },
+          { opacity: 1, scale: '1.1', offset: 0.3 },
+          { opacity: 1, scale: '1', offset: 0.6 },
+          { opacity: 0, scale: '1.15', translate: '0 -20px' },
+        ],
+        { duration: 700, easing: 'ease-out' },
+      );
+    }
+    arrange();
+  }
+
+  // 卡片从一叠上滑走，再从下面放回去。
+  async function leave(x = 0, y = -1) {
+    if (leaving) return;
+    const card = order[0];
+    if (!calm.matches) {
+      leaving = true;
+      const length = Math.hypot(x, y) || 1;
+      const away = {
+        translate: `${(x / length) * card.offsetWidth * 1.12}px ${(y / length) * card.offsetHeight * 1.08}px`,
+        rotate: `${x ? Math.sign(x) * 9 : -4}deg`,
+      };
+      await card.animate(away, { duration: 240, easing: 'cubic-bezier(0.3, 0, 0.8, 0.6)', fill: 'forwards' })
+        .finished;
+      card.getAnimations().forEach((animation) => animation.cancel());
+      card.style.translate = card.style.rotate = '';
+      card.classList.add('returning');
+      card
+        .animate([away, { translate: '0 0', rotate: '0deg' }], {
+          duration: 300,
+          easing: 'cubic-bezier(0.2, 0.7, 0.3, 1)',
+        })
+        .finished.finally(() => {
+          card.classList.remove('returning');
+          show(card, false);
+        });
+      leaving = false;
+    } else {
+      card.style.translate = card.style.rotate = '';
+      show(card, false);
+    }
+    order.push(order.shift()!);
+    arrange(true);
+  }
+
+  // 拖动最上面的卡片：鼠标往哪边都行，触屏只管左右，上下留给页面滚动。
+  let grip: { id: number; x: number; y: number; at: number; touch: boolean; moved: boolean } | undefined;
+  pile.addEventListener('pointerdown', (event) => {
+    const card = (event.target as Element).closest('.card');
+    if (leaving || grip || event.button || card !== order[0]) return;
+    grip = {
+      id: event.pointerId,
+      x: event.clientX,
+      y: event.clientY,
+      at: event.timeStamp,
+      touch: event.pointerType === 'touch',
+      moved: false,
+    };
+  });
+  pile.addEventListener('pointermove', (event) => {
+    if (event.pointerId !== grip?.id) return;
+    const dx = event.clientX - grip.x;
+    const dy = grip.touch ? 0 : event.clientY - grip.y;
+    if (!grip.moved && Math.hypot(dx, dy) < 6) return;
+    if (!grip.moved) {
+      grip.moved = true;
+      pile.setPointerCapture(event.pointerId);
+    }
+    order[0].style.translate = `${dx}px ${dy}px`;
+    order[0].style.rotate = `${dx * 0.03}deg`;
+  });
+  function release(event: PointerEvent) {
+    if (event.pointerId !== grip?.id) return;
+    const { x, y, at, touch, moved } = grip;
+    grip = undefined;
+    const card = order[0];
+    const dx = event.clientX - x;
+    const dy = touch ? 0 : event.clientY - y;
+    const distance = Math.hypot(dx, dy);
+    const flick = distance > 24 && distance / (event.timeStamp - at) > 0.5;
+    if (event.type === 'pointerup' && !moved) return flip();
+    if (event.type === 'pointerup' && (distance > 90 || flick)) return void leave(dx, dy);
+    const from = { translate: card.style.translate, rotate: card.style.rotate };
+    card.style.translate = card.style.rotate = '';
+    if (!calm.matches) {
+      card.animate([from, { translate: '0 0', rotate: '0deg' }], {
+        duration: 260,
+        easing: 'cubic-bezier(0.2, 1.3, 0.4, 1)',
+      });
+    }
+  }
+  pile.addEventListener('pointerup', release);
+  pile.addEventListener('pointercancel', release);
+
+  dock.addEventListener('click', (event) => {
+    const act = (event.target as Element).closest<HTMLElement>('[data-act]')?.dataset.act;
+    if (act === 'save') toggleSaved();
+    if (act === 'flip') flip();
+    if (act === 'next') void leave();
+  });
+  dock.hidden = false;
+  arrange();
+</script>
+<style>
+  .study {
+    display: grid;
+    gap: 22px;
+    width: 100%;
+    max-width: 372px;
+    margin-inline: auto;
+  }
+  .pile {
+    position: relative;
+    display: grid;
+    min-height: 456px;
+    perspective: 1100px;
+    isolation: isolate;
+  }
+  /* 压在下面、略微歪斜的两张。 */
+  .pile::before,
+  .pile::after {
+    content: '';
+    grid-area: 1 / 1;
+    background: var(--card);
+    border: var(--edge-width) solid var(--edge);
+    border-radius: 7px;
+    rotate: 2.2deg;
+  }
+  .pile::after {
+    rotate: -1.5deg;
+    order: -1;
+  }
+  .card {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-area: 1 / 1;
+    touch-action: pan-y;
+    user-select: none;
+    cursor: pointer;
+  }
+  .card[data-place='1'] {
+    z-index: 1;
+  }
+  .card[data-place='under'] {
+    z-index: 0;
+    visibility: hidden;
+  }
+  .card.returning {
+    z-index: -1;
+    visibility: visible;
+  }
+  .turn {
+    display: grid;
+    transform-style: preserve-3d;
+    transition: transform 0.28s cubic-bezier(0.65, 0, 0.35, 1);
+  }
+  .turned .turn {
+    transform: rotateY(180deg);
+  }
+  .face {
+    grid-area: 1 / 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    overflow: hidden;
+    backface-visibility: hidden;
+  }
+  .back {
+    transform: rotateY(180deg);
+  }
+  .face > p {
+    padding: 11px 18px;
+    border-bottom: 1px solid var(--rule);
+    color: var(--muted);
+    font-size: 16px;
+    line-height: 1.5;
+  }
+  .face > .card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 50px;
+    padding-inline-end: 52px;
+    border-bottom: 2px solid var(--red);
+    font-size: 14px;
+  }
+  .card-top b {
+    color: var(--red);
+  }
+  .back > .card-top {
+    color: var(--ink);
+    font-size: 21px;
+  }
+  .back > .card-top:not(.written) {
+    font: 700 17px/1.5 var(--mono);
+  }
+  .card-prompt {
+    padding: 26px 18px 18px;
+    border-bottom: 1px solid var(--rule);
+    color: var(--muted);
+    font-size: 16px;
+    line-height: 1.5;
+  }
+  .prompt {
+    margin-bottom: 8px;
+    color: var(--ink);
+    font-size: clamp(46px, 14vw, 58px);
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+  }
+  .prompt-long {
+    font-size: 38px;
+    line-height: 1.25;
+  }
+  .prompt-code {
+    font: 700 34px/1.4 var(--mono);
+  }
+  .face > .answer {
+    padding-block: 16px 14px;
+    color: var(--ink);
+    font-size: 29px;
+    line-height: 1.3;
+  }
+  .ribbon {
+    position: absolute;
+    top: 0;
+    right: 18px;
+    width: 18px;
+    height: 40px;
+    fill: var(--red);
+    clip-path: inset(0 0 100% 0);
+    translate: 0 -40px;
+    transition:
+      translate 0.32s cubic-bezier(0.34, 1.4, 0.64, 1),
+      clip-path 0.32s;
+  }
+  .saved .ribbon {
+    clip-path: inset(0);
+    translate: 0 0;
+  }
+  .heart {
+    position: absolute;
+    inset: 0;
+    width: 96px;
+    margin: auto;
+    fill: var(--red);
+    opacity: 0;
+    pointer-events: none;
+  }
+  .dock {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 10px;
+  }
+  .dock .button {
+    min-width: 118px;
+  }
+  .dock-side {
+    display: grid;
+    justify-items: center;
+    gap: 3px;
+    min-height: 48px;
+    padding: 4px;
+    border: 0;
+    border-radius: 5px;
+    background: transparent;
+    color: var(--ink);
+    font: 400 14px/1.4 var(--body);
+    cursor: pointer;
+  }
+  .dock-side:hover {
+    background: var(--tab);
+  }
+  .dock-side svg {
+    width: 22px;
+    height: 22px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .dock-side[aria-pressed='true'] {
+    font-weight: 700;
+  }
+  .dock-side[aria-pressed='true'] svg {
+    fill: var(--red);
+    stroke: var(--red);
+  }
+</style>
