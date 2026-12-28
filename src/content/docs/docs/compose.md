@@ -3,7 +3,7 @@ title: "Run with Compose"
 description: "Set up a private workspace and run the server image locally or behind Caddy."
 ---
 
-The GHCR images for `linux/amd64` and `linux/arm64` are **Tier 2, best effort, outside E4 qualification**. The recipe defaults to the current release, `MEMOSWISH_VERSION=1.6.0`. An existing `.env` keeps its own version, so change it there when you upgrade. To pin the published index, use `1.6.0@sha256:1dfe52b819d0a6e4276fbcc8d0187894e4985df3e4410ec0cd828fb14c8b89f3`. The [Compose directory](https://github.com/getio0909/memoswish/tree/main/deploy/compose) is published on main. Copy the **entire directory** to a dedicated installation directory. That includes `.env.example`, `config/`, the shell scripts and the YAML overlays. For the current public tarball, see [Install the server](../install-server/).
+The GHCR images for `linux/amd64` and `linux/arm64` are **Tier 2, best effort, outside E4 qualification**. The recipe defaults to the current release, `MEMOSWISH_VERSION=1.7.0`. An existing `.env` keeps its own version, so change it there when you upgrade. To pin the published index, use `1.7.0@sha256:f7196f9f68c2a680ecd7e2b403ae39da36dbd5f35f4299c210350328a68c3764`. The [Compose directory](https://github.com/getio0909/memoswish/tree/main/deploy/compose) is published on main. Copy the **entire directory** to a dedicated installation directory. That includes `.env.example`, `config/`, the shell scripts and the YAML overlays. For the current public tarball, see [Install the server](../install-server/).
 
 ## Initialize the installation
 
