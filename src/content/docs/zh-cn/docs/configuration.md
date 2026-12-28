@@ -35,7 +35,7 @@ default_engine = "unconfigured"
 | `data_dir` | `"data"` | 安装数据 |
 | `mode` | `"single_user"` | 以本机所有者身份访问 |
 | `registration_open` | `false` | 开放自助注册 |
-| `seed_demo` | `true` | 在没有卡组时写入演示内容 |
+| `seed_demo` | `false` | 在没有卡组时写入中英混合的演示内容；1.9.0 之前默认为 `true` |
 | `tts.default_engine` | `"unconfigured"` | 语音合成 |
 | `feed.desired_retention` | `0.9` | 目标记忆保持率 |
 

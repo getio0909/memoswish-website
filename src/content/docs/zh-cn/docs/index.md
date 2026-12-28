@@ -11,7 +11,7 @@ Flutter 客户端显示卡片正面，翻到背面就能读完整答案。学习
 
 - [浏览公共社区](../community/)，以访客身份试学卡组。
 - [了解刷卡手势和操作](study/)。
-- 在本机[试刷演示卡组](quick-start/)。
+- 在本机[学第一个卡组](quick-start/)。
 - [安装 Android 客户端](android/)，默认打开公共实例，也可以[连接自己的服务器](connect/)。
 - [导入卡组](decks/)，或通过 [MCP 客户端](mcp/)编写卡片。
 - 使用 SQLite 或 PostgreSQL [部署单实例服务](install-server/)。

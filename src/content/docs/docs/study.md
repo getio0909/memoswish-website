@@ -7,15 +7,19 @@ description: "Review what’s due, know when you’re done, and use pronunciatio
 
 Swipe up for the next card or down for the previous one. A short, light flick can move one card. If you start inside a scrollable card back, the answer scrolls first, and once you reach its end, you can keep swiping to move on. Tap the face or use **Flip** to switch sides. When you return to a card that is still in the loaded feed, Study restores the face and reading position where you left it.
 
-In portrait mode, **Save · Flip · More** appear at the bottom on both sides. Tap **Save** or double-tap the card to add it to your favorites. To find it again, open **My space → Library → Saved**, where tapping a card opens the full text. From there you can edit the card or open its deck. On the back, the title stays at the top. The full answer and examples share one scroll area, with attribution at the end when available. The thin scrollbar hides when you stop scrolling.
+In portrait mode, **Save · Flip · More** appear under the front of a card, and **Forgot · Got it · More** under the back. Tap **Save** or double-tap the card to add it to your favorites; on the back, **Save** is under **More**. To find it again, open **My space → Library → Saved**, where tapping a card opens the full text. From there you can edit the card or open its deck. On the back, the title stays at the top. The full answer and examples share one scroll area, with attribution at the end when available. The thin scrollbar hides when you stop scrolling.
 
 Since 1.8.0, cards look and move like paper index cards: they turn over, slide off the pile and come back, and a saved card has a red ribbon in its corner. If your phone is set to reduce motion, cards change without these movements.
 
 While you drag, a label shows what letting go will do, such as **Release for the next card**.
 
+## Start with a ready-made deck
+
+When you have no cards yet, Study offers **Pick a ready-made deck**. There are six, three explained in English and three in Chinese: First words in Spanish, Capital cities and How to remember more come first when the app is in English. Tap **Add and study** and you’re studying it. You can find them later under **My content → Add a deck → Pick a ready-made deck**. Servers before 1.9.0 have one deck, in Chinese.
+
 ## Finish for the day
 
-Study shows your own cards and the decks you’ve added: first the ones that are due, then today’s new cards. The number of cards left is under the deck name at the top. When nothing is left, you see today’s reviews, your streak and when your next review is due.
+Study shows your own cards and the decks you’ve added: first the ones that are due, then today’s new cards. The number of cards left is under the deck name at the top. When nothing is left, you see today’s reviews, your streak and when there are cards to study again.
 
 Everything due today is ready from 4 am on your device’s clock, and once you’ve finished, no more reviews turn up until the next day. This needs a 1.4.0 server. On 1.3.0, reviews become due by the exact hour.
 
@@ -35,15 +39,19 @@ Tap the deck name at the top of Study to see your decks with their due and new c
 
 To keep a deck but stop seeing it in **All decks**, switch it off in that list. Its progress stays as it is, and you can switch it on again at any time. This needs a 1.3.0 server.
 
-## Say when you’ve forgotten
+## Answer a card
 
-If you turn a card over and didn’t remember the answer, tap **Forgot** on the back. The card comes back after about 10 minutes, or sooner if you have nothing else to study. You can undo it until you leave the card.
+Turn the card over, then tap **Got it** if you remembered it or **Forgot** if you didn’t. Either one takes you to the next card. Swiping up after you’ve seen the answer counts as **Got it**. A forgotten card comes back after about 10 minutes, or sooner if you have nothing else to study.
 
-Holding a card opens its key points. The server counts that as a hard recall, not a forgotten one, so tap **Forgot** as well when you didn’t remember. Before 1.2.0, holding a card counted as forgotten. **Forgot** needs a 1.2.0 server, and coming back after 10 minutes needs 1.3.0.
+Take as long as you like: since 1.9.0, the time you spend on a card doesn’t change your answer. Opening the key points counts as a hard recall, not a forgotten one, so tap **Forgot** as well when you didn’t remember.
+
+When you’ve forgotten a card 5 times or more, its back suggests a shorter question or an example of your own, with a link to edit it. This needs the 1.9.0 app and a 1.9.0 server.
+
+In app versions before 1.9.0, **Forgot** marks the card and you swipe on yourself. **Forgot** needs a 1.2.0 server, and coming back after 10 minutes needs 1.3.0.
 
 ## Undo your last answer
 
-Swiped on too soon? For a few seconds, **Undo last answer** takes you back to the previous card as if you hadn’t answered. It appears after cards where you saw the back or tapped **Forgot**, and only while the answer is still on your phone.
+Swiped on too soon? For a few seconds, **Undo last answer** takes you back to the previous card as if you hadn’t answered. It appears after cards where you saw the back, and only while the answer is still on your phone.
 
 ## See your study activity
 
@@ -57,7 +65,7 @@ This needs the 1.4.0 app and a 1.3.0 server or later.
 
 ## Get a daily reminder
 
-On Android, turn on **My space → Settings → Daily reminder** and choose a time. The phone reminds you once a day and stays quiet on days you’ve already studied. It’s off by default, and your phone asks for permission when you turn it on.
+On Android, turn on **My space → Settings → Daily reminder** and choose a time. The phone reminds you once a day. It stays quiet on days you’ve already studied and, since 1.9.0, on days when nothing is waiting. It’s off by default, and your phone asks for permission when you turn it on.
 
 ## Language and text size
 

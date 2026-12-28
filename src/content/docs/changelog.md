@@ -3,6 +3,27 @@ title: "Changelog"
 description: "Community and Study updates, protocol changes, and public release notes."
 ---
 
+## 1.9.0
+
+1.9.0 makes studying take less of your time.
+
+- **Cards you know come back less often:** until now, a card you turned over counted as a struggle once it had been on screen for 8 seconds, even when you knew it. A card you always remember came up about 12 times in its first year. Now it’s about 5.
+- **Forgot and Got it:** two buttons on the back answer the card and move on. Swiping up still counts as remembered. Save and flip back are under **More**.
+- **Spread-out reviews:** cards you learned on one day no longer all come back on one day.
+- **Six ready-made decks:** three in English and three in Chinese. When you have no cards yet, picking one is the first button in Study.
+- **New cards a day counts right:** only cards you study for the first time today count, without yesterday’s leftovers on top. When today’s are done, the app says there are more tomorrow.
+- **Cards you keep forgetting:** after 5 lapses, the back suggests rewriting the card and links to the editor.
+- **Quieter reminders:** the daily reminder skips days when nothing is waiting.
+- **A demo in your language**, with a way to sign in or connect at the end.
+
+| Component | Version |
+| --- | --- |
+| Server (`memoswishd`) | `1.9.0` |
+| Android (`com.memoswish.app`) | `versionName 1.9.0`, `versionCode 18` (Flutter `1.9.0+18`) |
+| HTTP JSON protocol | `2.45.0` |
+
+Update both the server and the app. The schedule, the ready-made decks and the new-card count are in the server, and older apps get them too. The app updates 1.0.3 and later in place and works with servers from 1.0.3 onwards. There is no database change; see [Upgrading](../docs/upgrading/).
+
 ## 1.8.0
 
 1.8.0 has a new look: the whole app is drawn as a box of index cards.
@@ -156,7 +177,7 @@ The Android app updates 1.0.3 and later in place and works with servers from 1.0
 
 - **Forgot:** tap **Forgot** on the back of a card and it comes back soon. You can undo it before you leave the card.
 - **Holding a card:** opening the key points now counts as a hard recall instead of a forgotten one, so the card comes back later than it used to.
-- **Study schedule:** set **New cards per day**, and see a suggested target recall based on your own reviews.
+- **Study schedule:** set **New cards a day**, and see a suggested target recall based on your own reviews.
 - **Study activity:** **Study statistics and favorites** shows your streak, recent reviews and the cards due in the next week.
 - **Decks:** paste a word list to create a deck, or delete a whole deck.
 - **AI:** more examples and sentence checks also work through the study server when its AI is enabled and you’ve agreed to it.

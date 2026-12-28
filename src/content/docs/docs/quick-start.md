@@ -1,19 +1,19 @@
 ---
 title: "Quick start"
-description: "Run the server and review your first demo cards on a Linux desktop."
+description: "Run the server and study your first cards on a Linux desktop."
 ---
 
 ## Start the server
 
-Follow the [download and verification steps for 1.8.0](../../download/#verify-the-server-download). In the `server-1.8.0` directory, run the commands below for Linux x86_64. For Linux aarch64, use the verified aarch64 filename instead. For a systemd service, follow [Install the server](../install-server/).
+Follow the [download and verification steps for 1.9.0](../../download/#verify-the-server-download). In the `server-1.9.0` directory, run the commands below for Linux x86_64. For Linux aarch64, use the verified aarch64 filename instead. For a systemd service, follow [Install the server](../install-server/).
 
 ~~~sh title="Terminal"
-mkdir server && tar -xzf memoswishd-1.8.0-x86_64-unknown-linux-gnu.tar.gz -C server
+mkdir server && tar -xzf memoswishd-1.9.0-x86_64-unknown-linux-gnu.tar.gz -C server
 cd server
 ./memoswishd --data-dir ./data serve
 ~~~
 
-Starting with an empty `./data` creates a SQLite database and demo decks. Leave the server running. In another terminal, run the commands below. The first should return JSON and the second should return `ok`.
+Starting with an empty `./data` creates a SQLite database. Leave the server running. In another terminal, run the commands below. The first should return JSON and the second should return `ok`.
 
 ~~~sh title="Terminal"
 curl --fail http://127.0.0.1:8787/v1/server-info
@@ -33,7 +33,7 @@ flutter pub get
 flutter run -d linux
 ~~~
 
-Choose the self-hosted connection and enter `http://127.0.0.1:8787`. Open a deck, swipe to the next card and tap to flip it. To use a phone, follow the [Android build](../android/) and [connection guide](../connect/).
+Choose the self-hosted connection and enter `http://127.0.0.1:8787`. Tap **Pick a ready-made deck** and add one, then tap a card to flip it. To use a phone, follow the [Android build](../android/) and [connection guide](../connect/).
 
 :::note
 Single-user mode treats an unauthenticated caller as the local owner. Keep this server on loopback. Use the [HTTPS setup](../https/) before offering access to other people.

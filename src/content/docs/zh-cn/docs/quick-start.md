@@ -1,19 +1,19 @@
 ---
 title: "快速开始"
-description: "在 Linux 桌面上启动服务端，并用演示卡组完成第一次复习。"
+description: "在 Linux 桌面上启动服务端，并完成第一次学习。"
 ---
 
 ## 启动服务端
 
-先按 [1.8.0 的下载与验证步骤](../../download/#验证服务端下载)取得并校验文件。在 `server-1.8.0` 目录中执行下列命令，示例适用于 Linux x86_64。使用 Linux aarch64 时，请换成已校验的 aarch64 文件名。配置 systemd 服务请参见[安装服务端](../install-server/)。
+先按 [1.9.0 的下载与验证步骤](../../download/#验证服务端下载)取得并校验文件。在 `server-1.9.0` 目录中执行下列命令，示例适用于 Linux x86_64。使用 Linux aarch64 时，请换成已校验的 aarch64 文件名。配置 systemd 服务请参见[安装服务端](../install-server/)。
 
 ~~~sh title="Terminal"
-mkdir server && tar -xzf memoswishd-1.8.0-x86_64-unknown-linux-gnu.tar.gz -C server
+mkdir server && tar -xzf memoswishd-1.9.0-x86_64-unknown-linux-gnu.tar.gz -C server
 cd server
 ./memoswishd --data-dir ./data serve
 ~~~
 
-首次启动时，空的 `./data` 目录会写入 SQLite 数据库和演示卡组。保持服务端运行，另开一个终端，确认两条命令依次返回 JSON 和 `ok`。
+首次启动时，空的 `./data` 目录会写入 SQLite 数据库。保持服务端运行，另开一个终端，确认两条命令依次返回 JSON 和 `ok`。
 
 ~~~sh title="Terminal"
 curl --fail http://127.0.0.1:8787/v1/server-info
@@ -33,7 +33,7 @@ flutter pub get
 flutter run -d linux
 ~~~
 
-选择自托管连接，输入 `http://127.0.0.1:8787`。打开卡组后，上滑切换卡片，轻点翻面。手机用户请参阅 [Android 构建](../android/)和[连接指南](../connect/)。
+选择自托管连接，输入 `http://127.0.0.1:8787`。点**选现成的卡组**加入一个，然后轻点卡片翻面。手机用户请参阅 [Android 构建](../android/)和[连接指南](../connect/)。
 
 :::note
 单用户模式会将未经认证的调用者视为本机所有者。请保留回环监听。向其他人开放前，请先完成 [HTTPS 配置](../https/)。
