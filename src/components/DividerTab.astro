@@ -1,0 +1,18 @@
+---
+// 卡片盒里隔页上凸出的标签，形状和 App 社区页的一样。
+const { label } = Astro.props;
+---
+
+<span class="divider-tab" aria-hidden="true">
+  <svg viewBox="0 0 136 30">
+    <path
+      d="M0 28.6Q8 28.6 10 21.6L14 6.6Q16 .6 22 .6H114Q120 .6 122 6.6L126 21.6Q128 28.6 136 28.6V30H0Z"
+      stroke="none"
+    ></path>
+    <path
+      d="M0 28.6Q8 28.6 10 21.6L14 6.6Q16 .6 22 .6H114Q120 .6 122 6.6L126 21.6Q128 28.6 136 28.6"
+      fill="none"
+    ></path>
+  </svg>
+  {label}
+</span>

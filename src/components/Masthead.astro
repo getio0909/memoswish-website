@@ -1,0 +1,36 @@
+---
+import ThemeSwitch from './ThemeSwitch.astro';
+import { href, rootPath, nav, projectRepo } from '../lib/site';
+interface Props {
+  zh: boolean;
+  /** 当前页面的路径，不带语言前缀。 */
+  path?: string;
+  /** 另一种语言的同一页。 */
+  pair: string;
+}
+const { zh, path = '', pair } = Astro.props;
+---
+
+<div class="masthead-inner">
+  <a class="wordmark written" href={href(zh)}>
+    <img src={rootPath + '/favicon.svg'} alt="" width="28" height="28" />
+    Memoswish
+  </a>
+  <nav class="tabs written" aria-label={zh ? '网站' : 'Site'}>
+    {nav.map(([target, en, cn]) => (
+      <a href={href(zh, target)} aria-current={path.startsWith(target) ? 'location' : undefined}>
+        {zh ? cn : en}
+      </a>
+    ))}
+  </nav>
+  <div class="masthead-tools">
+    <slot />
+    <a class="locale-link" href={pair} lang={zh ? 'en' : 'zh-CN'} hreflang={zh ? 'en' : 'zh-CN'}>
+      {zh ? 'EN' : '中文'}
+    </a>
+    <a class="git-link" href={projectRepo}>
+      GitHub ↗
+    </a>
+    <ThemeSwitch zh={zh} />
+  </div>
+</div>

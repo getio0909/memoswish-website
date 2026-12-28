@@ -15,27 +15,27 @@ const screens = [
 <div class="phone-stage">
   <div class="phone">
     <ul class="phone-screens" tabindex="0" aria-label={zh ? '应用截图' : 'App screenshots'}>
-      {
-        screens.map(([name, alt], i) => (
-          <li id={'screen-' + name}>
-            {['light', 'dark'].map((theme) => (
-              <img
-                class={'only-' + theme}
-                src={`${rootPath}/screens/${name}-${lang}-${theme}.webp`}
-                alt={alt}
-                width="720"
-                height="1520"
-                loading={i ? 'lazy' : 'eager'}
-                decoding="async"
-              />
-            ))}
-          </li>
-        ))
-      }
+      {screens.map(([name, alt], i) => (
+        <li id={'screen-' + name}>
+          {['light', 'dark'].map((theme) => (
+            <img
+              class={'only-' + theme}
+              src={`${rootPath}/screens/${name}-${lang}-${theme}.webp`}
+              alt={alt}
+              width="720"
+              height="1520"
+              loading="lazy"
+              decoding="async"
+            />
+          ))}
+        </li>
+      ))}
     </ul>
   </div>
   <div class="phone-dots" hidden>
-    {screens.map(([, alt]) => <button type="button" aria-label={alt} />)}
+    {screens.map(([, alt]) => (
+      <button type="button" aria-label={alt} />
+    ))}
   </div>
 </div>
 <script>
@@ -56,3 +56,67 @@ const screens = [
   mark();
   dots.hidden = false;
 </script>
+<style>
+  .phone-stage {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+  }
+  .phone {
+    width: 292px;
+    max-width: 100%;
+    padding: 7px;
+    border: var(--edge-width) solid var(--edge);
+    border-radius: 36px;
+    background: var(--card);
+  }
+  .phone-screens {
+    display: flex;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+    border: var(--edge-width) solid var(--edge);
+    border-radius: 29px;
+    background: var(--desk);
+  }
+  .phone-screens li {
+    flex: 0 0 100%;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+  }
+  .phone-screens img {
+    vertical-align: bottom;
+    width: 100%;
+    height: auto;
+  }
+  .phone-dots {
+    display: flex;
+  }
+  .phone-dots button {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 32px;
+    padding: 0;
+    border: 0;
+    border-radius: 5px;
+    background: transparent;
+    cursor: pointer;
+  }
+  /* 三张小卡片，当前这张是白色、带红线。 */
+  .phone-dots button::before {
+    content: '';
+    width: 26px;
+    height: 16px;
+    border: var(--edge-width) solid var(--edge);
+    border-radius: 3px;
+    background: var(--tab);
+  }
+  .phone-dots button[aria-current]::before {
+    background: linear-gradient(var(--red), var(--red)) 0 4px / 100% 2px no-repeat var(--card);
+  }
+</style>

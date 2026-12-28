@@ -7,7 +7,6 @@ export const appApk = `${projectApp}/releases/download/v${releaseBadge}/memoswis
 export const appApkSize = '95 MB';
 export const publicSignupUrl = 'https://www.nextarete.com/memoswish/signup';
 export const nav = [
-  ['', 'Home', '首页'],
   ['docs/', 'Docs', '文档'],
   ['download/', 'Download', '下载'],
   ['community/', 'Community', '社区'],

@@ -7,13 +7,14 @@ const group = sidebar.find(
 );
 ---
 
-<nav class="crumbs" aria-label={zh ? '面包屑' : 'Breadcrumb'}>
-  <a href={href(zh)}>{zh ? '首页' : 'Home'}</a> / <a href={href(zh, 'docs/')}>{zh ? '文档' : 'Docs'}</a>{
-    group && <> / {group.label}</>
-  }
-</nav>
+<div class="article-top">
+  <nav class="crumbs" aria-label={zh ? '面包屑' : 'Breadcrumb'}>
+    <a href={href(zh)}>{zh ? '首页' : 'Home'}</a> / <a href={href(zh, 'docs/')}>{zh ? '文档' : 'Docs'}</a>
+    {group && <> / {group.label}</>}
+  </nav>
+  <span>
+    {zh ? 'Apache-2.0 开源' : 'Apache-2.0 open source'} · {releaseBadge}
+  </span>
+</div>
 <h1 id="_top">{entry.data.title}</h1>
 <p class="article-lede">{entry.data.description}</p>
-<div class="article-meta">
-  <span>{zh ? 'Apache-2.0 开源' : 'Apache-2.0 open source'}</span><span>{releaseBadge}</span>
-</div>

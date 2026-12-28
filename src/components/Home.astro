@@ -1,10 +1,13 @@
 ---
 import '../styles/home.css';
 import Phone from './Phone.astro';
+import Pile from './Pile.astro';
+import Masthead from './Masthead.astro';
+import PageAssets from './PageAssets.astro';
+import DividerTab from './DividerTab.astro';
 import ClientExample from './ClientExample.astro';
-import ThemeSwitch from './ThemeSwitch.astro';
 import ThemeProvider from '@astrojs/starlight/components/ThemeProvider.astro';
-import { href, rootPath, nav, projectRepo, publicSignupUrl } from '../lib/site';
+import { href, rootPath, projectRepo, publicSignupUrl } from '../lib/site';
 interface Props {
   zh: boolean;
 }
@@ -41,7 +44,6 @@ const steps = [
 ];
 const features = [
   [
-    'M4 5h11a2 2 0 0 1 2 2v12H6a2 2 0 0 1-2-2zM20 8v11a2 2 0 0 1-2 2H8',
     t('Read, listen, remember', '看、听、记'),
     t(
       'Big, calm cards with examples and spoken pronunciation. Mark what you forgot and it comes back sooner.',
@@ -49,7 +51,6 @@ const features = [
     ),
   ],
   [
-    'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Zm3.5 5.5-2 5-5 2 2-5z',
     t('Decks ready to go', '卡组现成可用'),
     t(
       'Browse the community as a guest, try a few cards, and add the decks you like to your study.',
@@ -57,7 +58,6 @@ const features = [
     ),
   ],
   [
-    'M12 3 5 6v5c0 4.6 2.9 8 7 10 4.1-2 7-5.4 7-10V6zM9 12l2 2 4-4',
     t('Yours to keep', '数据归你'),
     t(
       'Study without a connection, and move your decks and progress to your own server whenever you like.',
@@ -66,310 +66,268 @@ const features = [
   ],
 ];
 const deckFacts = [
-  ['20', t('English vocabulary decks', '套英语词汇卡组')],
-  ['3', t('English sentence decks', '套英语句型卡组')],
-  ['10', t('HSK 1 decks with recordings', '套带录音的 HSK 一级卡组')],
+  [t('20', '20 套'), t('English vocabulary decks', '英语词汇卡组')],
+  [t('3', '3 套'), t('English sentence decks', '英语句型卡组')],
+  [t('10', '10 套'), t('HSK 1 decks with recordings', '带录音的 HSK 一级卡组')],
 ];
 ---
 
 <!doctype html>
 <html lang={zh ? 'zh-CN' : 'en'}>
   <head>
-    <meta charset="utf-8" /><meta
-      name="viewport"
-      content="width=device-width,initial-scale=1,viewport-fit=cover"
-    />
-    <title>{title}</title><meta name="description" content={description} />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
     <link rel="canonical" href={new URL(url(), Astro.site)} />
     <link rel="alternate" hreflang="en" href={new URL(href(false), Astro.site)} />
     <link rel="alternate" hreflang="zh-CN" href={new URL(href(true), Astro.site)} />
-    <meta property="og:type" content="website" /><meta property="og:title" content={title} />
-    <meta property="og:description" content={description} /><meta
-      property="og:url"
-      content={new URL(url(), Astro.site)}
-    />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={new URL(url(), Astro.site)} />
     <meta property="og:image" content={new URL(rootPath + '/social.png', Astro.site)} />
-    <meta name="theme-color" content="#faf8f6" media="(prefers-color-scheme: light)" /><meta
-      name="theme-color"
-      content="#121012"
-      media="(prefers-color-scheme: dark)"
-    />
-    <link rel="icon" href={rootPath + '/favicon.svg'} /><link
-      rel="apple-touch-icon"
-      href={rootPath + '/apple-touch-icon.png'}
-    /><ThemeProvider />
+    <PageAssets zh={zh} />
+    <link rel="icon" href={rootPath + '/favicon.svg'} />
+    <link rel="apple-touch-icon" href={rootPath + '/apple-touch-icon.png'} />
+    <ThemeProvider />
   </head>
   <body>
-    <a class="skip-link" href="#main">{t('Skip to content', '跳到正文')}</a>
-    <div class="outer">
-      <header class="site-header">
-        <div class="container header-inner">
-          <a class="brand" href={url()}
-            ><img class="mark" src={rootPath + '/favicon.svg'} alt="" width="24" height="24" />Memoswish</a
-          >
-          <nav aria-label={t('Site', '网站')}>
-            {nav.slice(1).map(([path, en, cn]) => <a href={url(path)}>{t(en, cn)}</a>)}
-          </nav>
-          <div class="language-toggle">
-            <a lang="en" hreflang="en" aria-current={!zh ? 'page' : undefined} href={href(false)}>EN</a
-            ><span class="language-divider">/</span><a
-              lang="zh-CN"
-              hreflang="zh-CN"
-              aria-current={zh ? 'page' : undefined}
-              href={href(true)}>中文</a>
-          </div>
-          <ThemeSwitch zh={zh} />
-        </div>
-      </header>
-      <main id="main" class="container" data-pagefind-body>
+    <a class="skip-link" href="#main">
+      {t('Skip to content', '跳到正文')}
+    </a>
+    <header class="masthead">
+      <div class="container">
+        <Masthead zh={zh} pair={href(!zh)} />
+      </div>
+    </header>
+    <main id="main" data-pagefind-body>
+      <div class="container">
         <section class="hero" aria-labelledby="hero-title">
           <div class="hero-copy">
-            <div class="status">{t('Free and open source', '免费开源')}</div>
             <h1 id="hero-title">
-              {t('Learn in swipes.', '刷着刷着，')}<br />{t('Remember for good.', '就学会了。')}
+              {t('Learn in swipes.', '刷着刷着，')}
+              <br />
+              {t('Remember for good.', '就学会了。')}
             </h1>
             <p class="lede">
-              {
-                t(
-                  'Swipe through flashcards the way you swipe through a feed. Memoswish remembers how each one went and brings it back when it’s time to review.',
-                  '像刷短视频一样刷卡片。Memoswish 会记住每张卡片你学得怎么样，到该复习的时候再推给你。',
-                )
-              }
+              {t(
+                'Swipe through flashcards the way you swipe through a feed. Memoswish remembers how each one went and brings it back when it’s time to review.',
+                '像刷短视频一样刷卡片。Memoswish 会记住每张卡片你学得怎么样，到该复习的时候再推给你。',
+              )}
             </p>
             <div class="hero-actions">
-              <a class="button button-primary" href={url('download/')}
-                >{t('Get the Android app', '下载 Android 版')}</a
-              >
-              <a class="button button-secondary" href={publicSignupUrl}
-                >{t('Create an account', '注册账户')} <span aria-hidden="true">↗</span></a
-              >
+              <a class="button button-primary written" href={url('download/')}>
+                {t('Get the Android app', '下载 Android 版')}
+              </a>
+              <a class="button written" href={publicSignupUrl}>
+                {t('Create an account', '注册账户')} <span aria-hidden="true">↗</span>
+              </a>
             </div>
             <p class="hero-note">
+              <span>{t('Free and open source', '免费开源')}</span>
               <a href={url('community/')}>{t('About the community', '了解社区')}</a>
               <a href={url('docs/install-server/')}>{t('Host it yourself', '自己部署')}</a>
             </p>
           </div>
-          <Phone zh={zh} />
+          <Pile zh={zh} />
         </section>
-        <div class="brand-rule"></div>
-        <section class="band" id="features">
-          <h2 class="features-heading">
-            {t('It feels like a feed. It works like a memory coach.', '像刷短视频，却在帮你记住。')}
-          </h2>
-          <ul class="feature-grid">
-            {
-              features.map(([icon, label, body]) => (
-                <li>
-                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-                    <path d={icon} />
-                  </svg>
-                  <h3>{label}</h3>
-                  <p>{body}</p>
-                </li>
-              ))
-            }
-          </ul>
-          <dl class="deck-facts" aria-label={t('On the public server', '公共服务器上的卡组')}>
-            {
-              deckFacts.map(([count, label]) => (
+        <section class="band tour" id="features">
+          <div class="paper sheet">
+            <h2>{t('It feels like a feed. It works like a memory coach.', '像刷短视频，却在帮你记住。')}</h2>
+            {features.map(([label, body]) => (
+              <div class="row">
+                <h3>{label}</h3>
+                <p>{body}</p>
+              </div>
+            ))}
+            <dl class="deck-facts" aria-label={t('On the public server', '公共服务器上的卡组')}>
+              {deckFacts.map(([count, label]) => (
                 <div>
                   <dt>{label}</dt>
-                  <dd>{count}</dd>
+                  <dd class="written">{count}</dd>
                 </div>
-              ))
-            }
-          </dl>
-          <p class="features-links">
-            <a class="text-link" href={url('docs/study/')}>{t('Study guide', '刷卡学习指南')} →</a>
-            <a class="text-link" href={url('docs/decks/')}>{t('Make your own decks', '制作自己的卡组')} →</a>
-          </p>
+              ))}
+            </dl>
+            <p class="links">
+              <a href={url('docs/study/')}>{t('Study guide', '刷卡学习指南')} →</a>
+              <a href={url('docs/decks/')}>{t('Make your own decks', '制作自己的卡组')} →</a>
+            </p>
+          </div>
+          <Phone zh={zh} />
         </section>
-        <section class="band">
-          <h2>{t('How it works', '工作方式')}</h2><ol class="steps">
-            {
-              steps.map(([label, body], i) => (
-                <li>
-                  <>
-                    <span class="step-number" aria-hidden="true">
-                      0{i + 1}
-                    </span>
-                    <h3>{label}</h3>
-                    <p>{body}</p>
-                  </>
-                </li>
-              ))
-            }
+        <section class="band how">
+          <h2>{t('How it works', '工作方式')}</h2>
+          <ol class="box">
+            {steps.map(([label, body], i) => (
+              <li class="divider">
+                <DividerTab label={String(i + 1)} />
+                <h3>{label}</h3>
+                <p>{body}</p>
+              </li>
+            ))}
           </ol>
         </section>
-        <section class="band split" id="agents">
-          <div>
-            <h2>{t('Built for AI agents', '用 MCP 制作学习材料')}</h2><p class="section-copy">
-              {
-                t(
-                  'Connect an MCP client over stdio or Streamable HTTP to turn notes into drafts, write up to 200 cards per batch with card_upsert, add speech and export portable decks.',
-                  '通过 stdio 或 Streamable HTTP 连接 MCP 客户端，可以将笔记拆成草稿，用 card_upsert 每批最多写入 200 张卡片，添加语音或导出便携卡组。',
-                )
-              }
-            </p>
-            <div class="tool-chips">
-              {
-                [
-                  'deck_create',
-                  'card_upsert',
-                  'material_slice',
-                  'tts_submit',
-                  'bgm_match',
-                  'feed_preview',
-                ].map((name) => <code>{name}</code>)
-              }
+        <div class="paper sheet long">
+          <section id="agents">
+            <h2>{t('Built for AI agents', '用 MCP 制作学习材料')}</h2>
+            <div class="halves">
+              <div>
+                <p>
+                  {t(
+                    'Connect an MCP client over stdio or Streamable HTTP to turn notes into drafts, write up to 200 cards per batch with card_upsert, add speech and export portable decks.',
+                    '通过 stdio 或 Streamable HTTP 连接 MCP 客户端，可以将笔记拆成草稿，用 card_upsert 每批最多写入 200 张卡片，添加语音或导出便携卡组。',
+                  )}
+                </p>
+                <div class="tool-chips">
+                  {[
+                    'deck_create',
+                    'card_upsert',
+                    'material_slice',
+                    'tts_submit',
+                    'bgm_match',
+                    'feed_preview',
+                  ].map((name) => (
+                    <code>{name}</code>
+                  ))}
+                </div>
+                <p class="links">
+                  <a href={url('docs/tools/')}>{t('Browse all MCP tools', '查看全部 MCP 工具')} →</a>
+                </p>
+              </div>
+              <ClientExample zh={zh} />
             </div>
-            <a class="text-link" href={url('docs/tools/')}
-              >{t('Browse all MCP tools', '查看全部 MCP 工具')} →</a>
-          </div>
-          <ClientExample zh={zh} />
-          <p class="agent-note">
-            {
-              t(
+            <p class="fine">
+              {t(
                 'The built-in card explanation works locally. To use a remote explanation provider, configure its endpoint and spending limits and obtain the learner’s consent. Remote MCP clients can use OAuth when enabled.',
                 '内置卡片解析可在本机运行。使用外部解析服务时，应配置接口和预算限制，并取得学习者同意。启用 OAuth 后，远程 MCP 客户端可使用授权登录。',
-              )
-            }
-          </p>
-        </section>
-        <section class="band" id="self-host">
-          <h2 class="self-host-title">{t('Run it on your own machine', '在自己的电脑上运行')}</h2><div
-            class="self-host-grid"
-          >
-            <div class="code-panel terminal">
-              <div class="panel-toolbar">
-                <span class="terminal-label">›_ memoswish</span>
-              </div><pre tabindex="0"><code>{`git clone ${projectRepo}.git\ncd memoswish\nmake run-server`}</code></pre>
-            </div>
-            <div>
-              <ul class="notes">
-                <li>
-                  {
-                    t(
+              )}
+            </p>
+          </section>
+          <section id="self-host">
+            <h2>{t('Run it on your own machine', '在自己的电脑上运行')}</h2>
+            <div class="halves">
+              <div class="strip">
+                <pre tabindex="0"><code>{`git clone ${projectRepo}.git\ncd memoswish\nmake run-server`}</code></pre>
+              </div>
+              <div>
+                <ul class="notes">
+                  <li>
+                    {t(
                       'Build from source with Rust and a native toolchain. Start with SQLite and local assets, or configure a dedicated PostgreSQL database.',
                       '用 Rust 和本机编译工具从源码构建。默认使用 SQLite 和本地媒体，也可以配置专用 PostgreSQL 数据库。',
-                    )
-                  }
-                </li><li>
-                  {
-                    t(
+                    )}
+                  </li>
+                  <li>
+                    {t(
                       'Speech starts unconfigured. Install eSpeak NG and select it for offline synthesis, or configure a command or HTTP provider.',
                       '默认未配置语音引擎。安装并选用 eSpeak NG 即可离线合成，也可以配置命令行或 HTTP 提供方。',
-                    )
-                  }
-                </li>
-              </ul><a class="text-link" href={url('docs/install-server/')}
-                >{t('Read the self-hosting guide', '阅读自托管指南')} →</a>
+                    )}
+                  </li>
+                </ul>
+                <p class="links">
+                  <a href={url('docs/install-server/')}>
+                    {t('Read the self-hosting guide', '阅读自托管指南')} →
+                  </a>
+                </p>
+              </div>
             </div>
-          </div>
-        </section>
-        <section class="band privacy">
-          <h2>{t('Your data stays yours', '数据由你掌管')}</h2><div class="privacy-statements">
-            <p>
-              {
-                t(
+          </section>
+          <section>
+            <h2>{t('Your data stays yours', '数据由你掌管')}</h2>
+            <div class="rows">
+              <p>
+                {t(
                   'Keep decks, media and review history on the server you operate.',
                   '在自己管理的服务器上保存卡组、媒体和复习历史。',
-                )
-              }
-            </p>
-            <p>
-              {
-                t(
+                )}
+              </p>
+              <p>
+                {t(
                   'When the server uses external AI or speech services, each needs your separate consent. If you configure a provider on your phone, its API key stays in the device’s secure storage.',
                   '服务端使用外部 AI 或语音服务时，每项都需要你单独授权。如果你在手机上配置自己的服务，API 密钥会保存在设备的安全存储中。',
-                )
-              }
-            </p>
-            <p>
-              {
-                t(
+                )}
+              </p>
+              <p>
+                {t(
                   'Move cards and their media together with a portable DeckPack.',
                   '使用便携 DeckPack 一起迁移卡片和媒体。',
-                )
-              }
-            </p>
-            <p>
-              <a class="text-link" href={url('docs/privacy/')}
-                >{t('Privacy, exports and deletion', '隐私、导出和删除')} →</a>
-            </p>
-          </div>
-        </section>
-        <section class="band">
-          <h2 class="editions-heading">{t('Get the source', '获取源码')}</h2><div class="editions">
-            <div class="edition">
-              <h3>{t('Memoswish server', 'Memoswish 服务端')}</h3><ul>
-                <li>
-                  {
-                    t(
+                )}
+              </p>
+              <p class="links">
+                <a href={url('docs/privacy/')}>{t('Privacy, exports and deletion', '隐私、导出和删除')} →</a>
+              </p>
+            </div>
+          </section>
+          <section>
+            <h2>{t('Get the source', '获取源码')}</h2>
+            <div class="halves">
+              <div>
+                <h3>{t('Memoswish server', 'Memoswish 服务端')}</h3>
+                <ul>
+                  <li>
+                    {t(
                       'One Rust daemon for decks, media, review scheduling and MCP.',
                       '一个 Rust 服务进程，管理卡组、媒体、复习调度和 MCP。',
-                    )
-                  }
-                </li><li>
-                  {
-                    t(
+                    )}
+                  </li>
+                  <li>
+                    {t(
                       'Start privately on loopback or configure multi-tenant sign-in behind HTTPS.',
                       '可在本机使用，也可以通过 HTTPS 提供需要登录的多租户服务。',
-                    )
-                  }
-                </li>
-              </ul><div class="project-links">
-                <a class="text-link" href={projectRepo + '/tree/main/server'}>GitHub ↗</a><a
-                  class="text-link"
-                  href={url('docs/backup/')}>{t('Backups', '备份与恢复')} →</a>
+                    )}
+                  </li>
+                </ul>
+                <p class="links">
+                  <a href={projectRepo + '/tree/main/server'}>GitHub ↗</a>
+                  <a href={url('docs/backup/')}>{t('Backups', '备份与恢复')} →</a>
+                </p>
               </div>
-            </div>
-            <div class="edition">
-              <h3>{t('Memoswish app', 'Memoswish 客户端')}</h3><ul>
-                <li>
-                  {
-                    t(
+              <div>
+                <h3>{t('Memoswish app', 'Memoswish 客户端')}</h3>
+                <ul>
+                  <li>
+                    {t(
                       'The signed community Android app opens the public instance by default. You can browse as a guest or connect to your own server. When registration is open, you can sign up on the web or in the app.',
                       'Android 社区签名版默认打开公共实例。你可以以访客身份浏览，也可以连接自己部署的服务器。开放注册时，可以在网页或客户端注册。',
-                    )
-                  }
-                </li><li>
-                  {
-                    t(
+                    )}
+                  </li>
+                  <li>
+                    {t(
                       'Review previously cached cards offline. Pending feedback can sync when the connection returns.',
                       '离线时可以复习已缓存的卡片。恢复连接后，待提交的反馈可以同步到服务端。',
-                    )
-                  }
-                </li>
-              </ul><div class="project-links">
-                <a class="text-link" href={projectRepo + '/tree/main/apps/mobile'}>GitHub ↗</a><a
-                  class="text-link"
-                  href={url('docs/android/')}>{t('Install or build the app', '安装或构建客户端')} →</a>
+                    )}
+                  </li>
+                </ul>
+                <p class="links">
+                  <a href={projectRepo + '/tree/main/apps/mobile'}>GitHub ↗</a>
+                  <a href={url('docs/android/')}>{t('Install or build the app', '安装或构建客户端')} →</a>
+                </p>
               </div>
             </div>
-          </div>
-          <p class="edition-note">
-            {
-              t(
+            <p class="fine">
+              {t(
                 'Memoswish is developed in public under Apache-2.0. Check GitHub Releases for the signed Android APK and server packages.',
                 'Memoswish 采用 Apache-2.0 许可，持续公开开发。签名 Android APK 和服务端安装包请到 GitHub Releases 查看。',
-              )
-            }
-          </p>
-        </section>
-      </main>
-      <footer class="container site-footer">
-        <div class="footer-top">
-          <a class="footer-brand" href={url()}
-            ><img width="24" height="24" src={rootPath + '/favicon.svg'} alt="" />Memoswish</a
-          >
-          <div class="footer-links">
-            <a href={projectRepo}>GitHub ↗</a><a href={url('community/')}
-              >{t('Community', '社区')}</a
-            ><a href={url('community/') + t('#report-a-vulnerability-privately', '#私下报告安全问题')}>{t('Report a vulnerability', '私下报告漏洞')}</a><a
-              href={projectRepo + '/blob/main/LICENSE'}>Apache-2.0</a>
-          </div>
+              )}
+            </p>
+          </section>
         </div>
-      </footer>
-    </div></body>
+      </div>
+    </main>
+    <footer class="container site-footer">
+      <a class="wordmark written" href={url()}>
+        <img width="28" height="28" src={rootPath + '/favicon.svg'} alt="" />
+        Memoswish
+      </a>
+      <div class="footer-links">
+        <a href={projectRepo}>GitHub ↗</a>
+        <a href={url('community/')}>{t('Community', '社区')}</a>
+        <a href={url('community/') + t('#report-a-vulnerability-privately', '#私下报告安全问题')}>
+          {t('Report a vulnerability', '私下报告漏洞')}
+        </a>
+        <a href={projectRepo + '/blob/main/LICENSE'}>Apache-2.0</a>
+      </div>
+    </footer>
+  </body>
 </html>

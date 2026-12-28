@@ -1,0 +1,12 @@
+---
+// 每一页的 <head> 都要的：浏览器界面颜色，和首屏标题用的手写字体。
+import latin from '../fonts/wenkai-latin.woff2?url';
+import chinese from '../fonts/wenkai-zh.woff2?url';
+const { zh } = Astro.props;
+---
+
+<meta name="theme-color" content="#bcd7f0" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#0e1630" media="(prefers-color-scheme: dark)" />
+{(zh ? [latin, chinese] : [latin]).map((font) => (
+  <link rel="preload" href={font} as="font" type="font/woff2" crossorigin />
+))}

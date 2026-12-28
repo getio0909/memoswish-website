@@ -6,6 +6,7 @@ const base = '/' + (process.env.BASE_PATH ?? '/memoswish-website').split('/').fi
 const asset = (name) => new URL(base.replace(/\/$/, '') + '/' + name, site).href;
 const group = (label, zh, items) => ({ label, translations: { 'zh-CN': zh }, items });
 const overrides = [
+  'Head',
   'Header',
   'PageFrame',
   'TwoColumnContent',
@@ -32,9 +33,7 @@ export default defineConfig({
       ],
       editLink: { baseUrl: 'https://github.com/getio0909/memoswish-website/edit/main/' },
       customCss: ['./src/styles/docs.css'],
-      components: Object.fromEntries(
-        overrides.map((name) => [name, './src/components/' + name + '.astro']),
-      ),
+      components: Object.fromEntries(overrides.map((name) => [name, './src/components/' + name + '.astro'])),
       sidebar: [
         group('Start here', '入门', ['docs', 'docs/quick-start']),
         group(
@@ -71,16 +70,24 @@ export default defineConfig({
       expressiveCode: {
         themes: ['github-dark', 'github-light'],
         styleOverrides: {
-          borderColor: 'var(--line)',
-          borderRadius: '10px',
-          codeBackground: 'var(--sunken)',
+          borderWidth: '0px',
+          borderRadius: '5px',
+          codeBackground: 'var(--strip)',
           codeFontFamily: 'var(--mono)',
           codeFontSize: '0.84rem',
           frames: {
-            terminalBackground: 'var(--sunken)',
+            frameBoxShadowCssValue: 'none',
+            terminalBackground: 'var(--strip)',
+            terminalTitlebarBackground: 'var(--tab)',
+            terminalTitlebarBorderBottomColor: 'transparent',
+            terminalTitlebarForeground: 'var(--ink)',
+            terminalTitlebarDotsOpacity: '0',
+            editorActiveTabBackground: 'var(--tab)',
             editorActiveTabForeground: 'var(--ink)',
-            editorTabBarBackground: 'var(--surface)',
-            terminalTitlebarBackground: 'var(--surface)',
+            editorActiveTabIndicatorTopColor: 'transparent',
+            editorActiveTabIndicatorBottomColor: 'transparent',
+            editorTabBarBackground: 'var(--tab)',
+            editorTabBarBorderBottomColor: 'transparent',
           },
         },
       },
