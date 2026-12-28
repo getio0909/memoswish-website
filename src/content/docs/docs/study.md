@@ -7,13 +7,15 @@ description: "Review what’s due, know when you’re done, and use pronunciatio
 
 Swipe up for the next card or down for the previous one. A short, light flick can move one card. If you start inside a scrollable card back, the answer scrolls first, and once you reach its end, you can keep swiping to move on. Tap the face or use **Flip** to switch sides. When you return to a card that is still in the loaded feed, Study restores the face and reading position where you left it.
 
-In portrait mode, **Save · Flip · More** appear at the bottom on both sides. Tap **Save** or double-tap the card to add it to your favorites. To find it again, open **My space → Library → Saved**, where tapping a card opens the full text. From there you can edit the card or open its deck. On the back, the title and reading progress stay at the top. The full answer and examples share one scroll area, with attribution at the end when available. The thin scrollbar hides when you stop scrolling.
+In portrait mode, **Save · Flip · More** appear at the bottom on both sides. Tap **Save** or double-tap the card to add it to your favorites. To find it again, open **My space → Library → Saved**, where tapping a card opens the full text. From there you can edit the card or open its deck. On the back, the title stays at the top. The full answer and examples share one scroll area, with attribution at the end when available. The thin scrollbar hides when you stop scrolling.
+
+Since 1.8.0, cards look and move like paper index cards: they turn over, slide off the pile and come back, and a saved card has a red ribbon in its corner. If your phone is set to reduce motion, cards change without these movements.
 
 While you drag, a label shows what letting go will do, such as **Release for the next card**.
 
 ## Finish for the day
 
-Study shows your own cards and the decks you’ve added: first the ones that are due, then today’s new cards. The deck button at the top counts how many are left. When nothing is left, you see today’s reviews, your streak and when your next review is due.
+Study shows your own cards and the decks you’ve added: first the ones that are due, then today’s new cards. The number of cards left is under the deck name at the top. When nothing is left, you see today’s reviews, your streak and when your next review is due.
 
 Everything due today is ready from 4 am on your device’s clock, and once you’ve finished, no more reviews turn up until the next day. This needs a 1.4.0 server. On 1.3.0, reviews become due by the exact hour.
 

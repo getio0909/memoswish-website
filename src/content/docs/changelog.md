@@ -3,6 +3,25 @@ title: "Changelog"
 description: "Community and Study updates, protocol changes, and public release notes."
 ---
 
+## 1.8.0
+
+1.8.0 has a new look: the whole app is drawn as a box of index cards.
+
+- **Index cards everywhere:** white cards on a blue desk, with the title above a red line and blue rules in the empty space. Titles, deck names, prompts and buttons are handwritten, in English and Chinese. In dark mode the desk and cards are navy.
+- **Cards that move like cards:** they turn over, slide off the pile and come back, and a saved card gets a red ribbon. None of this plays when your phone is set to reduce motion.
+- **Study:** the deck’s name is the title. Tap it to change decks, and see how many cards are left underneath.
+- **Community:** each deck looks like a divider in a card box, with its language on the tab and its author on the card.
+- **Settings:** the icons and stacked panels are gone, and there’s a new page with the open-source licenses.
+- **Fixed:** the Library shows your cards at once, the card behind a panel stays where it is, and the bottom tabs keep one letter size when your phone’s text is large.
+
+| Component | Version |
+| --- | --- |
+| Server (`memoswishd`) | `1.8.0` |
+| Android (`com.memoswish.app`) | `versionName 1.8.0`, `versionCode 17` (Flutter `1.8.0+17`) |
+| HTTP JSON protocol | `2.44.0` |
+
+Everything new is in the app, so updating the app is enough. It updates 1.0.3 and later in place and works with servers from 1.0.3 onwards. The download is larger because it includes the handwriting font, LXGW WenKai Lite. The 1.8.0 server does the same as 1.7.0 and has no database change; see [Upgrading](../docs/upgrading/).
+
 ## 1.7.0
 
 1.7.0 makes your cards easier to look after.
