@@ -75,7 +75,7 @@ Continue with [Install the server](../docs/install-server/) or the [loopback qui
 Use the same `verify` function as above. Authenticate your container client to `ghcr.io` with package read access, separately from the GitHub CLI login. The digest identifies the 1.9.1 multi-platform index.
 
 ~~~sh title="Terminal"
-image=ghcr.io/getio0909/memoswish-server@sha256:SET_FROM_THE_1.9.1_RELEASE_NOTES
+image=ghcr.io/getio0909/memoswish-server@sha256:750ae533cfc9e11b8de4da705a91fb70e95bf8c7374a2d8cb7d8e6ac34a5eedc
 verify "oci://$image" --bundle-from-oci && docker pull "$image"
 ~~~
 
