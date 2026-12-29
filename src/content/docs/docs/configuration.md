@@ -35,7 +35,7 @@ From the repository root, run the following commands, using the path to your own
 | `data_dir` | `"data"` | Installation files |
 | `mode` | `"single_user"` | Local owner access |
 | `registration_open` | `false` | Self-registration |
-| `seed_demo` | `true` | Seed an empty deck collection |
+| `seed_demo` | `false` | Fill an empty deck collection with mixed-language samples; the default was `true` before 1.9.0 |
 | `tts.default_engine` | `"unconfigured"` | Speech synthesis |
 | `feed.desired_retention` | `0.9` | Target recall probability |
 
