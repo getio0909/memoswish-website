@@ -3,6 +3,24 @@ title: "Changelog"
 description: "Community and Study updates, protocol changes, and public release notes."
 ---
 
+## 1.9.1
+
+1.9.1 tidies up the look of the app.
+
+- **Bottom tabs:** Study, Community and My space are small cards with an outline on all four sides, further from the study buttons. In dark mode, the open tab is brighter than the other two.
+- **Backgrounds you can see:** Rose, Ocean and Forest are real desk colors behind the white cards, and your own photo shows more clearly. The default blue is called Sky.
+- **No more white strip:** some phones showed one behind the gesture bar. The desk now reaches the bottom of the screen.
+- **Tidy cards:** titles, cards, buttons and tabs line up on both sides, the blue lines run evenly to the bottom, and the credit sits on the last line.
+- **Fixed:** deck tabs in Community have their whole outline, and answers you gave offline count on the right day when your phone’s clock runs ahead.
+
+| Component | Version |
+| --- | --- |
+| Server (`memoswishd`) | `1.9.1` |
+| Android (`com.memoswish.app`) | `versionName 1.9.1`, `versionCode 19` (Flutter `1.9.1+19`) |
+| HTTP JSON protocol | `2.45.0` |
+
+For the new look, updating the app is enough. It updates 1.0.3 and later in place and works with servers from 1.0.3 onwards. Only the last fix, counting offline answers on the right day, needs a 1.9.1 server. There is no database change; see [Upgrading](../docs/upgrading/).
+
 ## 1.9.0
 
 1.9.0 makes studying take less of your time.
