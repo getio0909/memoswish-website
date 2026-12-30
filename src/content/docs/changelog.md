@@ -3,6 +3,26 @@ title: "Changelog"
 description: "Community and Study updates, protocol changes, and public release notes."
 ---
 
+## 1.9.2
+
+1.9.2 lets you practice writing and saying the words you’re learning.
+
+- **Dictation:** hear a word and write it with your finger on a whiteboard, with squares for Chinese characters. The phone reads your writing and marks the letters that are off. If it misreads you, tap **I wrote it right**. You can also type.
+- **Say it aloud:** tap once and say the word. English is checked sound by sound and Mandarin by syllable and tone. The ones that were off turn red, with what they sounded like. Play the example and your own voice to compare.
+- **Rounds of 10:** the words you’re most likely to forget come first, and you can repeat the ones you missed. Practice doesn’t change when cards come back.
+- **All on your phone:** it works without a connection, and your handwriting and voice are never saved or sent.
+- **Smaller download:** about 80 MB instead of 95. Once installed, the app takes about 50 MB more, for the parts that read and listen.
+
+See [Write and say the words](../docs/study/#write-and-say-the-words) for the languages it can check.
+
+| Component | Version |
+| --- | --- |
+| Server (`memoswishd`) | `1.9.2` |
+| Android (`com.memoswish.app`) | `versionName 1.9.2`, `versionCode 20` (Flutter `1.9.2+20`) |
+| HTTP JSON protocol | `2.45.0` |
+
+Updating the app is enough: everything new is in the app and works with servers from 1.0.3 onwards. It updates 1.0.3 and later in place. The app asks for the microphone the first time you tap to speak. The 1.9.2 server is the 1.9.1 server with a new version number, and there is no database change; see [Upgrading](../docs/upgrading/).
+
 ## 1.9.1
 
 1.9.1 tidies up the look of the app.

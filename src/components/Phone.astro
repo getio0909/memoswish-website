@@ -8,6 +8,10 @@ const lang = zh ? 'zh' : 'en';
 const screens = [
   ['front', zh ? '学习页，卡片正面是一个单词' : 'Study screen with a word on the front of a card'],
   ['back', zh ? '翻到背面查看释义和例句' : 'The back of the card with its meaning and examples'],
+  [
+    'write',
+    zh ? '听写页，手写的 thought 旁边打了红勾' : 'Dictation with 中午 written by hand in two squares and a red tick',
+  ],
   ['community', zh ? '社区页，可以把卡组加入学习' : 'Community screen with decks to add to your study'],
 ];
 ---
@@ -107,7 +111,7 @@ const screens = [
     background: transparent;
     cursor: pointer;
   }
-  /* 三张小卡片，当前这张是白色、带红线。 */
+  /* 小卡片，当前这张是白色、带红线。 */
   .phone-dots button::before {
     content: '';
     width: 26px;

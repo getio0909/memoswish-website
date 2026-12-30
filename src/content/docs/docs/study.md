@@ -75,6 +75,22 @@ The app follows your system language by default. To choose **中文** or **Engli
 
 Tap a title, text passage or quote with pronunciation enabled. At launch, the public instance plays the deck recording when available and otherwise tries your device’s text-to-speech. On a self-hosted instance with server speech enabled, the app can also fall back to server speech. In Android Study, you can turn on **Settings → Read cards aloud** to hear marked text as you review. It’s off by default. See [how server speech uses consent and limits](../privacy/#server-speech).
 
+## Write and say the words
+
+In a deck with words of another language, the pen at the top of Study opens **Write and say**. You can also practice one word from the card’s **More** menu. This needs the 1.9.2 Android app and works without a connection.
+
+- **Dictation** plays a word. Write it on the whiteboard, then tap **Check**. The phone compares your writing with the word and marks what’s off. Tap **I wrote it right** if it misread you, or the keyboard to type instead. If your phone has no voice for the language, you write the word from its meaning.
+- **Say it aloud** shows a word. Tap the microphone and say it; listening stops by itself. Each sound that was off turns red with what it sounded like. The app checks which sounds you said. It doesn’t grade your accent or give a score.
+
+| | Checked by the phone | You compare |
+| --- | --- | --- |
+| Writing | Languages with Latin letters, Chinese, Japanese | Other scripts, such as Korean or Russian |
+| Speaking | English, Mandarin | Other languages: play the example and your own voice |
+
+A round has up to 10 words, the ones you’re most likely to forget first. Practice doesn’t count as a review, so your schedule stays the same. If the app finds no words in a deck where both sides use the same letters, such as Spanish and English, open the card’s **More** menu, tap **Write and say the words** and choose the language once. On older 32-bit phones you compare for yourself.
+
+See [what happens to your handwriting and voice](../privacy/#handwriting-and-voice).
+
 ## Use your own AI provider
 
 **Settings → Advanced → Use your own AI** is off by default. To use it, configure an OpenAI-compatible provider and consent to sending card text to it. From the card’s **More** menu, open **Key points**, where you can ask about the card, get more examples or check a sentence you write. The phone contacts your provider directly and keeps the API key in its secure storage. See [what is sent and how to withdraw consent](../privacy/#phone-direct-ai).
