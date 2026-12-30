@@ -19,6 +19,10 @@ Card explanations can use a built-in engine on the server. An operator can confi
 
 **Use your own AI** is off by default. If you enable it and consent, your phone sends the relevant card text and your input directly to the OpenAI-compatible provider you configured. The API key stays in your device’s secure storage. The provider’s privacy and billing terms apply to those requests. In **Settings → Advanced → Use your own AI**, you can withdraw consent to turn it off. You can also delete the key and settings from the device.
 
+### Handwriting and voice
+
+**Write and say** checks your handwriting and pronunciation on the phone, with models that come with the app. Nothing you write or say there is saved, uploaded or used for anything else. The app asks for the microphone the first time you tap to speak, listens only until you finish the word, and stops when you leave the page. If you say no, dictation still works. The spoken example follows the same rules as [other pronunciation](../study/#hear-a-word-or-sentence).
+
 ### Server speech
 
 ElevenLabs is disabled on the public instance at launch. Self-hosting operators can enable ElevenLabs for pronunciation of approved public card content. New synthesis requires the learner’s separate external-speech consent and is subject to a monthly character cap for the instance and a daily cap per account. Check your instance’s privacy notice for its providers and retention practices.

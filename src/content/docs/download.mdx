@@ -13,7 +13,7 @@ Open the file on your phone and allow the install when Android asks. The app sta
 
 ### Verify the APK
 
-To check the file before you install it, save the APK (`memoswish-1.9.1-community.apk`, package `com.memoswish.app`) and its `SHA256SUMS` manifest from the same [App release](https://github.com/getio0909/memoswish-app/releases/latest) in a new directory. The provenance bundle `memoswish-1.9.1.sigstore.json` is there too. In that directory, use GitHub CLI with attestation support to verify the manifest and check the downloaded files.
+To check the file before you install it, save the APK (`memoswish-1.9.2-community.apk`, package `com.memoswish.app`) and its `SHA256SUMS` manifest from the same [App release](https://github.com/getio0909/memoswish-app/releases/latest) in a new directory. The provenance bundle `memoswish-1.9.2.sigstore.json` is there too. In that directory, use GitHub CLI with attestation support to verify the manifest and check the downloaded files.
 
 ~~~sh title="Terminal"
 gh attestation verify SHA256SUMS --repo getio0909/memoswish-app &&
@@ -24,11 +24,11 @@ The signer certificate SHA-256 must be `02d225adfd0e613904aa73a0838c281b535e87e2
 
 ## Self-hosted server
 
-Find the 1.9.1 Linux tarballs `memoswishd-1.9.1-x86_64-unknown-linux-gnu.tar.gz` and `memoswishd-1.9.1-aarch64-unknown-linux-gnu.tar.gz` on [Server Releases](https://github.com/getio0909/memoswish-server/releases/latest), along with matching deployment and recovery tools, checksums, CycloneDX SBOMs and provenance. Use the release’s own inventory to verify the matching files. Keep the app and server in separate download directories, since both use a manifest named `SHA256SUMS`.
+Find the 1.9.2 Linux tarballs `memoswishd-1.9.2-x86_64-unknown-linux-gnu.tar.gz` and `memoswishd-1.9.2-aarch64-unknown-linux-gnu.tar.gz` on [Server Releases](https://github.com/getio0909/memoswish-server/releases/latest), along with matching deployment and recovery tools, checksums, CycloneDX SBOMs and provenance. Use the release’s own inventory to verify the matching files. Keep the app and server in separate download directories, since both use a manifest named `SHA256SUMS`.
 
-<div class="doc-table" tabindex="0" role="region" aria-label="1.9.1 support tiers">
+<div class="doc-table" tabindex="0" role="region" aria-label="1.9.2 support tiers">
 
-| Artifact | 1.9.1 support scope |
+| Artifact | 1.9.2 support scope |
 | --- | --- |
 | Linux x86_64 tarball | Tier 1 for a single instance with SQLite or PostgreSQL and local assets. |
 | Linux aarch64 tarball | Tier 2, best effort. |
@@ -37,15 +37,15 @@ Find the 1.9.1 Linux tarballs `memoswishd-1.9.1-x86_64-unknown-linux-gnu.tar.gz`
 
 </div>
 
-Deployment and recovery materials follow the support tier of their server artifact. See the [1.9.1 release notes](../changelog/) for upgrade information.
+Deployment and recovery materials follow the support tier of their server artifact. See the [1.9.2 release notes](../changelog/) for upgrade information.
 
 ### Verify the server download
 
 Start in an empty directory. The release assets can be downloaded anonymously. The example fetches the x86_64 archive and the deployment helpers; substitute the aarch64 filename if needed.
 
 ~~~sh title="Terminal"
-mkdir server-1.9.1 && cd server-1.9.1
-version=1.9.1
+mkdir server-1.9.2 && cd server-1.9.2
+version=1.9.2
 base=https://github.com/getio0909/memoswish-server/releases/download/v$version
 for file in SHA256SUMS provenance.sigstore.json "memoswishd-$version-x86_64-unknown-linux-gnu.tar.gz" \
   memoswish-deployment-helpers.tar.gz; do
@@ -57,8 +57,8 @@ In the same shell, use a recent GitHub CLI with attestation support and sign in 
 
 ~~~sh title="Terminal"
 repo=getio0909/memoswish-server
-ref=refs/tags/v1.9.1
-commit=f0efaa626d7b62b12bc8b31c080a326f941de879
+ref=refs/tags/v1.9.2
+commit=92c982e41d29b3109047d5345562db25da935b14
 verify() {
   gh attestation verify "$@" --repo "$repo" \
     --cert-identity "https://github.com/$repo/.github/workflows/release.yml@$ref" \
@@ -72,10 +72,10 @@ Continue with [Install the server](../docs/install-server/) or the [loopback qui
 
 ### Verify the container image by digest
 
-Use the same `verify` function as above. Authenticate your container client to `ghcr.io` with package read access, separately from the GitHub CLI login. The digest identifies the 1.9.1 multi-platform index.
+Use the same `verify` function as above. Authenticate your container client to `ghcr.io` with package read access, separately from the GitHub CLI login. The digest identifies the 1.9.2 multi-platform index.
 
 ~~~sh title="Terminal"
-image=ghcr.io/getio0909/memoswish-server@sha256:750ae533cfc9e11b8de4da705a91fb70e95bf8c7374a2d8cb7d8e6ac34a5eedc
+image=ghcr.io/getio0909/memoswish-server@sha256:SET_FROM_THE_1.9.2_RELEASE_NOTES
 verify "oci://$image" --bundle-from-oci && docker pull "$image"
 ~~~
 
