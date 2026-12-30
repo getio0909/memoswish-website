@@ -58,7 +58,7 @@ In the same shell, use a recent GitHub CLI with attestation support and sign in 
 ~~~sh title="Terminal"
 repo=getio0909/memoswish-server
 ref=refs/tags/v1.9.2
-commit=0565057e2ed15c9de9701eca278b6ff95640c5e8
+commit=92c982e41d29b3109047d5345562db25da935b14
 verify() {
   gh attestation verify "$@" --repo "$repo" \
     --cert-identity "https://github.com/$repo/.github/workflows/release.yml@$ref" \
