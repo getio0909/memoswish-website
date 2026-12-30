@@ -11,7 +11,7 @@ description: "Community and Study updates, protocol changes, and public release 
 - **Say it aloud:** tap once and say the word. English is checked sound by sound and Mandarin by syllable and tone. The ones that were off turn red, with what they sounded like. Play the example and your own voice to compare.
 - **Rounds of 10:** the words you’re most likely to forget come first, and you can repeat the ones you missed. Practice doesn’t change when cards come back.
 - **All on your phone:** it works without a connection, and your handwriting and voice are never saved or sent.
-- **Smaller download:** about 80 MB instead of 95. Once installed, the app takes about 50 MB more, for the parts that read and listen.
+- **Smaller download:** about 77 MB instead of 95. Once installed, the app takes about 45 MB more, for the parts that read and listen.
 
 See [Write and say the words](../docs/study/#write-and-say-the-words) for the languages it can check.
 
